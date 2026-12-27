@@ -8,6 +8,12 @@ This repository studies that difference for ordered outputs, finite-state progra
 
 [中文研究导读](notes/findings.md) · [Model and notation](notes/model.md) · [Exact budget classification](notes/budget.md) · [Verification](#verification)
 
+## Streaming decisions
+
+For a fixed finite menu where each event adds rational scores or permanently removes actions, [the state theorem](notes/memory.md) derives the leading term of optimal memory from the event table. Its lower bound allows arbitrary tie breaking. [The compiler](checks/ranks.py) builds the corresponding update and readout rules. [The audit](evidence/rank_check.json) checks 70,385 streams on 1,548 menus.
+
+The same partial matrix gives [the cost of fixed rational counters](notes/fixed.md). [Products](notes/products.md) distinguishes two ways of combining incomplete tables. [Nested domains](notes/chains.md) gives a construction for strict powers, and [the reading notes](notes/reading.md) identify external dependencies and prior formulations.
+
 ## Two meanings of a storage budget
 
 A dictionary entry must be read whole. Consider minimizing the total number of reads over explicitly listed rows. Each row has its own boundaries. A letter can either be available for free or earn a storage credit when omitted.

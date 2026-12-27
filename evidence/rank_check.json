@@ -1,0 +1,91 @@
+{
+  "seed": 6482,
+  "exact": {
+    "choice_suffixes": 1029,
+    "longest_suffix": 146173,
+    "menus": 1548,
+    "minor_tests": 4509,
+    "space_comparisons": 30420,
+    "streams": 70385,
+    "value_suffixes": 5086
+  },
+  "examples": [
+    {
+      "counters": 1,
+      "current": 0,
+      "peak_local": 1,
+      "future": 1,
+      "distinct": 3
+    },
+    {
+      "counters": 2,
+      "current": 0,
+      "peak_local": 1,
+      "future": 2,
+      "distinct": 9
+    },
+    {
+      "counters": 3,
+      "current": 0,
+      "peak_local": 1,
+      "future": 3,
+      "distinct": 27
+    },
+    {
+      "counters": 4,
+      "current": 0,
+      "peak_local": 1,
+      "future": 4,
+      "distinct": 81
+    },
+    {
+      "counters": 5,
+      "current": 0,
+      "peak_local": 1,
+      "future": 5,
+      "distinct": 243
+    }
+  ],
+  "graphs": [
+    {
+      "vertices": 1,
+      "clique_sizes": {
+        "1": 1
+      }
+    },
+    {
+      "vertices": 2,
+      "clique_sizes": {
+        "1": 1,
+        "2": 1
+      }
+    },
+    {
+      "vertices": 3,
+      "clique_sizes": {
+        "1": 1,
+        "2": 6,
+        "3": 1
+      }
+    },
+    {
+      "vertices": 4,
+      "clique_sizes": {
+        "1": 1,
+        "2": 40,
+        "3": 22,
+        "4": 1
+      }
+    },
+    {
+      "vertices": 5,
+      "clique_sizes": {
+        "1": 1,
+        "2": 387,
+        "3": 570,
+        "4": 65,
+        "5": 1
+      }
+    }
+  ]
+}

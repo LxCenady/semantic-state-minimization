@@ -1,0 +1,35 @@
+{
+  "latest_only": 1,
+  "select_later": 2,
+  "votes": [
+    "A red",
+    "A blue",
+    "B red",
+    "B blue"
+  ],
+  "derived_margin_rows": [
+    [
+      1,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      -1
+    ]
+  ],
+  "example_margins": [
+    2,
+    -1
+  ],
+  "selected": [
+    "A red",
+    "B blue"
+  ],
+  "prefix_count": 64,
+  "distinct_states": 64,
+  "common_suffix_separations": 2016
+}

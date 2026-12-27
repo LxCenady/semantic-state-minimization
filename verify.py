@@ -16,7 +16,7 @@ PROOFS = {"Core": "lean-check", "Monitor": "Monitor-check",
 CHECKS = {"check": "checks", **{n: n for n in (
     "plans", "witnesses", "threshold", "monitor", "copies", "learning",
     "learning-copies", "synthesis", "repetitions", "width", "budget_check",
-    "interaction", "marginals", "factors")}}
+    "interaction", "marginals", "factors", "rank_check", "scoreboard", "products", "chains")}}
 TOOLCHAIN = "4.19.0"
 
 

@@ -1,0 +1,127 @@
+{
+  "embedding": {
+    "seed": 9301,
+    "matrices": 799,
+    "mode_completion_checks": 7191
+  },
+  "priority": [
+    [
+      1,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      2,
+      2,
+      4
+    ],
+    [
+      3,
+      1,
+      3,
+      2,
+      6
+    ],
+    [
+      4,
+      1,
+      4,
+      2,
+      8
+    ],
+    [
+      5,
+      1,
+      5,
+      2,
+      10
+    ],
+    [
+      6,
+      1,
+      6,
+      2,
+      12
+    ],
+    [
+      7,
+      1,
+      7,
+      2,
+      14
+    ],
+    [
+      8,
+      1,
+      8,
+      2,
+      16
+    ],
+    [
+      9,
+      1,
+      9,
+      2,
+      18
+    ]
+  ],
+  "pentagon": {
+    "single_q": 2,
+    "single_completion": 3,
+    "strict_square_q": 4,
+    "strict_square_completion": 5,
+    "absorbing_square_q": 5,
+    "diagonal_indices": [
+      0,
+      7,
+      14,
+      16,
+      23
+    ],
+    "absorbing_square_completion": 8,
+    "cover_corners": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "lifted_square_q": 4
+  },
+  "products": {
+    "seed": 7631,
+    "paired_products": 140,
+    "strictly_larger": 1
+  }
+}
