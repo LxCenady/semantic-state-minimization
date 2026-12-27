@@ -1,2 +1,5 @@
 'Width.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Width.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width.edge_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width.path_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width.factor_query' depends on axioms: [propext, Classical.choice, Quot.sound]

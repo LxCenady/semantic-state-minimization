@@ -1,0 +1,169 @@
+{
+  "bridges": [
+    [
+      3,
+      2,
+      -1
+    ],
+    [
+      5,
+      3,
+      -1
+    ],
+    [
+      7,
+      4,
+      -1
+    ],
+    [
+      9,
+      5,
+      -1
+    ],
+    [
+      11,
+      6,
+      -1
+    ],
+    [
+      13,
+      7,
+      -1
+    ],
+    [
+      15,
+      8,
+      -1
+    ],
+    [
+      17,
+      9,
+      -1
+    ]
+  ],
+  "pairs": {
+    "seed": 14057,
+    "cases": 120,
+    "consistent": 250,
+    "excluded": 20214
+  },
+  "unbounded": {
+    "templates": 114,
+    "checked_words": 116280,
+    "examples": [
+      {
+        "template": [
+          [
+            0,
+            0
+          ]
+        ],
+        "states": 4,
+        "arity": 1,
+        "witness": [
+          0,
+          0
+        ],
+        "coefficient": 1,
+        "span": null
+      },
+      {
+        "template": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "states": 23,
+        "arity": 2,
+        "witness": [
+          0,
+          1,
+          2
+        ],
+        "coefficient": -1,
+        "span": 3
+      },
+      {
+        "template": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "states": 128,
+        "arity": 3,
+        "witness": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "coefficient": -1,
+        "span": 5
+      },
+      {
+        "template": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "states": 329,
+        "arity": 2,
+        "witness": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "coefficient": -2,
+        "span": 5
+      },
+      {
+        "template": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "states": 13,
+        "arity": 1,
+        "witness": [
+          0,
+          1
+        ],
+        "coefficient": 1,
+        "span": null
+      }
+    ]
+  }
+}

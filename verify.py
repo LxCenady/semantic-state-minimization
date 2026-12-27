@@ -12,10 +12,11 @@ ROOT = Path(__file__).resolve().parent
 LOGS = ROOT / "evidence"
 PROOFS = {"Core": "lean-check", "Monitor": "Monitor-check",
           "Projection": "Projection-check", "Width": "Width-check",
-          "Budget": "Budget-check"}
+          "Budget": "Budget-check", "Interaction": "Interaction-check"}
 CHECKS = {"check": "checks", **{n: n for n in (
     "plans", "witnesses", "threshold", "monitor", "copies", "learning",
-    "learning-copies", "synthesis", "repetitions", "width", "budget_check")}}
+    "learning-copies", "synthesis", "repetitions", "width", "budget_check",
+    "interaction", "marginals", "factors")}}
 TOOLCHAIN = "4.19.0"
 
 
@@ -70,6 +71,7 @@ def main():
     check_links()
     if args.mip_only:
         compare("budget_mip", "budget_mip")
+        compare("flip_mip", "flip_mip")
     else:
         if not args.python_only:
             proofs()

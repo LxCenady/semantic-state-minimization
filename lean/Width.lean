@@ -125,3 +125,140 @@ theorem necessary {d : Nat} (pos : d > 0) :
 #print axioms sufficient
 #print axioms necessary
 end Width
+
+namespace Width
+
+-- A conjunction of tests of presence and absence, counting repeats in the bound.
+abbrev Query := List (Nat × Bool)
+
+def Holds (r : Row) (q : Query) : Prop :=
+  ∀ t ∈ q, r t.1 ↔ t.2 = true
+
+theorem both (r : Row) (a b : Query) :
+    Holds r (a ++ b) ↔ Holds r a ∧ Holds r b := by
+  simp [Holds, List.mem_append, or_imp, forall_and]
+
+def forbid (s : List Nat) (x y : Nat) : Query :=
+  (s.filter (fun z => decide (x < z ∧ z < y))).map (fun z => (z,false))
+
+theorem forbidden {r : Row} {x y : Nat} {s : List Nat} :
+    Holds r (forbid s x y) ↔ ∀ z ∈ s, x < z → z < y → ¬ r z := by
+  simp [Holds, forbid]
+  constructor
+  · exact fun f z hz lo hi => f z z hz lo hi rfl
+  · rintro f _ z hz lo hi rfl
+    exact f z hz lo hi
+
+theorem forbid_len (s : List Nat) (x y : Nat) :
+    (forbid s x y).length ≤ s.length := by
+  simp only [forbid, List.length_map]
+  exact List.length_filter_le _ _
+
+-- A future point at or beyond y is known to be present. One query slot
+-- per transition can therefore be saved, including on internal edges.
+theorem edge_guard {F : Family} {d x y : Nat} (dg : DegreeLE F d)
+    (edge : Edge F x y) :
+    ∃ q : Query, q.length ≤ d-1 ∧
+      ∀ r, F r → r x → (∃ v, y ≤ v ∧ r v) → (Holds r q ↔ Adj r x y) := by
+  have xy : x < y := by obtain ⟨_,_,h⟩ := edge; exact h.1
+  obtain ⟨s,ls,cover⟩ := dg x
+  have hy := cover y edge
+  have l := List.length_erase_of_mem hy
+  have get : ∀ r, F r → r x → (∃ v, y ≤ v ∧ r v) →
+      ∃ z ∈ s, Adj r x z := by
+    rintro r hr rx ⟨v,yv,rv⟩
+    obtain ⟨z,_,a⟩ := first (by omega : x < v) rx rv
+    exact ⟨z,cover z ⟨r,hr,a⟩,a⟩
+  by_cases later : ∃ u ∈ s, y < u
+  · obtain ⟨u,hu,yu⟩ := later
+    have iu := (List.mem_erase_of_ne (by omega : u ≠ y)).mpr hu
+    let rest := (s.erase y).erase u
+    refine ⟨(y,true)::forbid rest x y,?_,?_⟩
+    · have f := forbid_len rest x y
+      have le : rest.length = (s.erase y).length - 1 := List.length_erase_of_mem iu
+      have lp := List.length_pos_of_mem iu
+      simp only [List.length_cons]
+      omega
+    intro r hr rx ahead
+    change Holds r ([(y,true)] ++ forbid rest x y) ↔ _
+    rw [both, forbidden]
+    constructor
+    · rintro ⟨yes,no⟩
+      have ry : r y := (yes (y,true) (by simp)).mpr rfl
+      obtain ⟨z,hz,adj⟩ := get r hr rx ahead
+      have zy : z ≤ y := Nat.le_of_not_gt (fun h => adj.2.2.2 y xy h ry)
+      by_cases eq : z = y
+      · exact eq ▸ adj
+      have inside : z ∈ rest := (List.mem_erase_of_ne (by omega : z ≠ u)).mpr
+        ((List.mem_erase_of_ne eq).mpr hz)
+      exact False.elim (no z inside adj.1 (by omega) adj.2.2.1)
+    · intro adj
+      exact ⟨by simp [Holds,adj.2.2.1],fun i _ => adj.2.2.2 i⟩
+  · refine ⟨forbid (s.erase y) x y,?_,?_⟩
+    · have f := forbid_len (s.erase y) x y
+      omega
+    intro r hr rx ahead
+    rw [forbidden]
+    constructor
+    · intro no
+      obtain ⟨z,hz,adj⟩ := get r hr rx ahead
+      have zy : z ≤ y := Nat.le_of_not_gt (fun h => later ⟨z,hz,h⟩)
+      by_cases eq : z = y
+      · exact eq ▸ adj
+      exact False.elim (no z ((List.mem_erase_of_ne eq).mpr hz) adj.1 (by omega) adj.2.2.1)
+    · exact fun adj i _ => adj.2.2.2 i
+
+def Chain (rel : Nat → Nat → Prop) (last : Nat) : Nat → List Nat → Prop
+  | x, [] => x = last
+  | x, y :: ys => rel x y ∧ Chain rel last y ys
+
+theorem forward {F : Family} {x last : Nat} {ys : List Nat}
+    (path : Chain (Edge F) last x ys) : x ≤ last := by
+  induction ys generalizing x with
+  | nil => exact Nat.le_of_eq path
+  | cons y ys ih =>
+    obtain ⟨⟨_,_,adj⟩,tail⟩ := path
+    exact Nat.le_trans (Nat.le_of_lt adj.1) (ih tail)
+
+theorem path_guard {F : Family} {d x last : Nat} {ys : List Nat}
+    (dg : DegreeLE F d) (path : Chain (Edge F) last x ys) :
+    ∃ q : Query, q.length ≤ ys.length*(d-1) ∧
+      ∀ r, F r → r x → r last → (Holds r q ↔ Chain (Adj r) last x ys) := by
+  induction ys generalizing x with
+  | nil =>
+    refine ⟨[],by simp,?_⟩
+    intro r _ _ _
+    simp [Chain,Holds,show x = last from path]
+  | cons y ys ih =>
+    obtain ⟨edge,tail⟩ := path
+    obtain ⟨a,ha,front⟩ := edge_guard dg edge
+    obtain ⟨b,hb,back⟩ := ih tail
+    refine ⟨a ++ b,?_,?_⟩
+    · rw [List.length_append,List.length_cons,Nat.succ_mul]
+      omega
+    intro r hr rx rl
+    rw [both,front r hr rx ⟨last,forward tail,rl⟩,Chain]
+    exact ⟨fun ⟨adj,h⟩ => ⟨adj,(back r hr adj.2.2.1 rl).mp h⟩,
+           fun ⟨adj,h⟩ => ⟨adj,(back r hr adj.2.2.1 rl).mpr h⟩⟩
+
+theorem factor_query {F : Family} {d x last a b : Nat} {ys : List Nat}
+    (dg : DegreeLE F d) (path : Chain (Edge F) last x ys)
+    (left : ∀ r, F r → r a → r x) (right : ∀ r, F r → r b → r last) :
+    ∃ q : Query, q.length ≤ 2 + ys.length*(d-1) ∧
+      ∀ r, F r → (Holds r q ↔ r a ∧ r b ∧ Chain (Adj r) last x ys) := by
+  obtain ⟨g,len,h⟩ := path_guard dg path
+  refine ⟨[(a,true),(b,true)] ++ g,?_,?_⟩
+  · rw [List.length_append]; simp; omega
+  intro r hr
+  have bothyes : Holds r [(a,true),(b,true)] ↔ r a ∧ r b := by simp [Holds]
+  rw [both,bothyes]
+  constructor
+  · rintro ⟨⟨ha,hb⟩,v⟩
+    exact ⟨ha,hb,(h r hr (left r hr ha) (right r hr hb)).mp v⟩
+  · rintro ⟨ha,hb,v⟩
+    exact ⟨⟨ha,hb⟩,(h r hr (left r hr ha) (right r hr hb)).mpr v⟩
+
+#print axioms edge_guard
+#print axioms path_guard
+#print axioms factor_query
+end Width

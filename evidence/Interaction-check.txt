@@ -1,0 +1,4 @@
+'Interaction.intervals' depends on axioms: [propext, Quot.sound]
+'Interaction.cut_cancels' depends on axioms: [propext, Quot.sound]
+'Interaction.missing_zero' depends on axioms: [propext, Quot.sound]
+'Interaction.nonzero_requires_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -20,6 +20,12 @@ A dictionary entry must be read whole. Consider minimizing the total number of r
 
 The table refers to exact selection in the fixed-order model. Hard instances use a growing alphabet, distinct rows and no repeated letter within a row. Every substring is admissible. The [proofs and limitations](notes/budget.md) separate parameterized hardness from claims about the exponent of a running time.
 
+## Two different interaction bounds
+
+The **input statistic** must retain enough to score every permitted dictionary. On ordered rows without repeated labels, take an integer spelling budget $B\ge2$ and a credit $0\le\rho\le1$ for each omitted singleton. Ordinary contiguous factor counts through length $\lfloor B+2\rho\rfloor$ suffice. If each position has at most $d\ge1$ possible immediate successors, joint presence counts through order $2+(B-1)(d-1)$ suffice instead. [Both cutoffs are sharp](notes/marginals.md) even if the only task is to return any optimal dictionary.
+
+The **objective** can be compiled into tables on selected entries. When letters are free and the equality pattern of the selected words is fixed, rows of length at most $L\ge2$ need at most $\lceil L/2\rceil$ entries per additive term, with examples attaining this bound. [The compiler and proof](notes/interaction.md) explain why pair tables suffice for four positions but can fail for five, and how to compute the exact bound for a given template.
+
 ## From semantics to physical choices
 
 |Question|Result or construction|Evidence|
@@ -51,6 +57,8 @@ python3 -m venv .venv
 ```
 
 On Windows use `.venv\Scripts\python.exe` for that interpreter. The [MILP oracle](checks/budget_mip.py) gets only the rows, the pricing rule and the cap. It checks solver bounds and decodes the chosen dictionary again. The [reference run](evidence/budget_mip.json) contains 1,188 instances including both positive and negative cases. The solver is numerical. The general classification rests on the mathematical proofs.
+
+An additional [72 full-vocabulary cases](evidence/flip_mip.json) audit the optimization lower bounds for both statistics. The default tests use only the Python standard library and Lean.
 
 ## Scope and attribution
 
