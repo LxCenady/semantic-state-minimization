@@ -1,0 +1,9 @@
+{
+  "projection_cases": 36019,
+  "macro_families": {
+    "('abc', 'abd')": 512,
+    "('abab',)": 128
+  },
+  "tight_constructions": 16,
+  "padded_graph_thresholds": 192
+}

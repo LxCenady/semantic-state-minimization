@@ -1,0 +1,6 @@
+'Projection.exists_best' depends on axioms: [propext, Quot.sound]
+'Projection.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.count_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.trim_ok' depends on axioms: [propext, Quot.sound]
+'Projection.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]

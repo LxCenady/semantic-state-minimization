@@ -1,0 +1,21 @@
+{
+  "fixed": {
+    "seed": 947,
+    "checked": 1100,
+    "pruned_one_word_cases": 48,
+    "maximum_search_states": 521
+  },
+  "reclaimed": {
+    "checked": 15360,
+    "high_degree": {
+      "components": 5000,
+      "kept": 7,
+      "isolated": 0
+    }
+  },
+  "constructions": {
+    "graph_budget_instances": 1140,
+    "explicit_yes_witnesses": 684,
+    "path_masks": 512
+  }
+}

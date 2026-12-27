@@ -1,0 +1,59 @@
+# Future Observations
+
+**Which distinctions must survive today so that every allowed future can still be served?**
+
+Suppose a client can request `a` or `ab`. A dictionary storing `[a]` and `[b]` uses two positions. One additional position lets it store `[a]` and `[ab]` instead, reducing the second request to one read. Add a third request, `b`, and the same improvement costs two additional positions. The possible adjacency graph has stayed the same. The set of requests that can separate the endpoints has changed.
+
+This repository studies that difference for ordered outputs, finite-state programs and flat dictionaries. It grew out of work on versioned training corpora. All examples and test instances here are synthetic.
+
+[中文研究导读](notes/findings.md) · [Model and notation](notes/model.md) · [Exact budget classification](notes/budget.md) · [Verification](#verification)
+
+## Two meanings of a storage budget
+
+A dictionary entry must be read whole. Consider minimizing the total number of reads over explicitly listed rows. Each row has its own boundaries. A letter can either be available for free or earn a storage credit when omitted.
+
+|Budget parameter|Fixed-parameter algorithm|First W[1]-complete row cap|
+|---|---|---|
+|New word count, letters free|Row length at most 3|4|
+|New spelling length, letters free|Row length at most 3|4|
+|Spelling length with any fixed positive credit up to one per omitted letter|Row length at most 2|3|
+
+The table refers to exact selection in the fixed-order model. Hard instances use a growing alphabet, distinct rows and no repeated letter within a row. Every substring is admissible. The [proofs and limitations](notes/budget.md) separate parameterized hardness from claims about the exponent of a running time.
+
+## From semantics to physical choices
+
+|Question|Result or construction|Evidence|
+|---|---|---|
+|Can a history be forgotten?|Future observations induce an equivalence relation. A control policy may still have to distinguish histories with the same set of possible outputs.|[Model](notes/model.md), [online example](notes/monitor.md), [Core](lean/Core.lean)|
+|Can an optimal layout split a forced block?|A representative chosen from each block preserves every legal output while weakly reducing all copy counts and per-output reads.|[Projection argument](notes/copies.md), [Lean](lean/Projection.lean)|
+|What is the first extra position worth?|A minimum over adjacent pairs gives the first useful budget. With implicit DFA input, the threshold decision changes from NL-complete at one to PSPACE-complete at two.|[Threshold](notes/threshold.md), [solver](checks/synthesis.py)|
+|How much joint information is enough?|With known maximum outdegree at most d, joint supports through order d+1 determine the adjacency graph. Order d can fail.|[Boundaries](notes/width.md), [Lean](lean/Width.lean)|
+|How much evidence preserves every choice?|Small samples for one layout and samples preserving all compatible dictionaries have different worst cases.|[Learning](notes/learning.md), [copies](notes/learning-copies.md), [relabeling](notes/repetitions.md)|
+
+The initial semantical and combinatorial notes are in Chinese. New algorithm notes include English proofs. These are research notes with open questions and an explicit record of corrections, including the withdrawal of a time claim that used ETH. No peer review or priority claim is implied.
+
+## Verification
+
+Use Python 3.12 and Lean 4.19.0 with its standard library. With elan installed, the [toolchain file](lean-toolchain) selects the version. Run from the repository root.
+
+```sh
+python3 -B verify.py
+```
+
+For a partial replay use `--python-only` or `--lean-only`. Set the environment variable `LEAN` to a specific executable if needed. The verifier compares JSON values and the exact Lean axiom reports with the files in [evidence](evidence/). It checks local Markdown links. It does not fetch training data or require a GPU.
+
+For the optional, independent full-vocabulary integer-program audit use a separate environment.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-mip.txt
+.venv/bin/python -B verify.py --mip-only
+```
+
+On Windows use `.venv\Scripts\python.exe` for that interpreter. The [MILP oracle](checks/budget_mip.py) gets only the rows, the pricing rule and the cap. It checks solver bounds and decodes the chosen dictionary again. The [reference run](evidence/budget_mip.json) contains 1,188 instances including both positive and negative cases. The solver is numerical. The general classification rests on the mathematical proofs.
+
+## Scope and attribution
+
+The Lean files formalize selected lemmas. In particular, [Budget.lean](lean/Budget.lean) checks the tight counting arguments in the reductions. It does not derive the string constructions or prove W[1] completeness. Methods, counterexamples, code and prose were developed with substantial AI assistance. Several claims remain candidates for independent checking. Reproduction reports and small counterexamples are welcome.
+
+For citations, use **LxCenady, Future Observations**, with the specific note and Git revision. Source code and Lean proofs use [MIT](LICENSES/MIT.txt). Notes and result records use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [license scope](LICENSE.md).

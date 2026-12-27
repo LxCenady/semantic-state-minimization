@@ -1,0 +1,79 @@
+{
+  "layout": {
+    "keys": 4,
+    "families": 32768,
+    "legal_partitions_checked": 33274,
+    "orders": 24
+  },
+  "reduction": {
+    "instances": 720,
+    "input_rows": 21938,
+    "retained_rows": 5500
+  },
+  "conflicts": [
+    {
+      "n": 3,
+      "k": 0,
+      "d": 0,
+      "max_irredundant": 2,
+      "helly": 2,
+      "minimal_conflicts": 28
+    },
+    {
+      "n": 3,
+      "k": 0,
+      "d": 1,
+      "max_irredundant": 2,
+      "helly": 2,
+      "minimal_conflicts": 142
+    },
+    {
+      "n": 3,
+      "k": 0,
+      "d": 2,
+      "max_irredundant": 3,
+      "helly": 2,
+      "minimal_conflicts": 193
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "d": 0,
+      "max_irredundant": 4,
+      "helly": 4,
+      "minimal_conflicts": 12
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "d": 1,
+      "max_irredundant": 6,
+      "helly": 6,
+      "minimal_conflicts": 429
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "d": 0,
+      "max_irredundant": 8,
+      "helly": 8,
+      "minimal_conflicts": 1
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "d": 0,
+      "max_irredundant": 8,
+      "helly": 8,
+      "minimal_conflicts": 130
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "d": 1,
+      "max_irredundant": 12,
+      "helly": 12,
+      "minimal_conflicts": 555042
+    }
+  ]
+}

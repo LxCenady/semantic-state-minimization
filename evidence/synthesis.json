@@ -1,0 +1,36 @@
+{
+  "implicit": {
+    "slots": 79,
+    "bits": 40,
+    "reachable_lower_bound": 1099511627776,
+    "atoms": 40,
+    "edges": 39,
+    "delta": 1,
+    "price": 3,
+    "certificate": [
+      3,
+      0,
+      1,
+      true,
+      true,
+      [
+        0,
+        1,
+        40
+      ]
+    ],
+    "statistics": {
+      "bfs": 1639,
+      "max_arity": 2,
+      "states_visited": 12985
+    }
+  },
+  "small": {
+    "1": 227,
+    "None": 143,
+    "2": 100,
+    "3": 21,
+    "5": 3,
+    "4": 6
+  }
+}

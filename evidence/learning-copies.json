@@ -1,0 +1,77 @@
+{
+  "exhaustive": [
+    {
+      "n": 1,
+      "dictionaries": 1,
+      "by_budget": [
+        {
+          "VC": 0,
+          "irredundant": 0
+        },
+        {
+          "VC": 0,
+          "irredundant": 0
+        },
+        {
+          "VC": 0,
+          "irredundant": 0
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "dictionaries": 5,
+      "by_budget": [
+        {
+          "VC": 1,
+          "irredundant": 1
+        },
+        {
+          "VC": 2,
+          "irredundant": 2
+        },
+        {
+          "VC": 2,
+          "irredundant": 2
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "dictionaries": 35,
+      "by_budget": [
+        {
+          "VC": 2,
+          "irredundant": 2
+        },
+        {
+          "VC": 3,
+          "irredundant": 4
+        },
+        {
+          "VC": 4,
+          "irredundant": 4
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "dictionaries": 245,
+      "by_budget": [
+        {
+          "VC": 3,
+          "irredundant": 3
+        },
+        {
+          "VC": 4,
+          "irredundant": 6
+        },
+        {
+          "VC": 5,
+          "irredundant": 6
+        }
+      ]
+    }
+  ],
+  "grid": 64
+}

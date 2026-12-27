@@ -1,0 +1,7 @@
+'Monitor.charge_positive' depends on axioms: [propext, Quot.sound]
+'Monitor.references_lower_bound' depends on axioms: [propext, Quot.sound]
+'Monitor.reference_lengths_attain' depends on axioms: [propext, Quot.sound]
+'Monitor.separated' depends on axioms: [propext, Quot.sound]
+'Monitor.decode' depends on axioms: [propext, Quot.sound]
+'Monitor.memory_injection' depends on axioms: [propext, Quot.sound]
+'Monitor.constant_when_relaxed' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,2 @@
+'Width.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Width.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

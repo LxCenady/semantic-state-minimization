@@ -1,0 +1,46 @@
+{
+  "small": [
+    {
+      "n": 1,
+      "vocabularies": 1,
+      "families": 1,
+      "first_improvement": {
+        "None": 1
+      }
+    },
+    {
+      "n": 2,
+      "vocabularies": 5,
+      "families": 5,
+      "first_improvement": {
+        "None": 2,
+        "1": 2,
+        "2": 1
+      }
+    },
+    {
+      "n": 3,
+      "vocabularies": 55,
+      "families": 109,
+      "first_improvement": {
+        "None": 5,
+        "1": 58,
+        "2": 44,
+        "3": 2
+      }
+    },
+    {
+      "n": 4,
+      "vocabularies": 1143,
+      "families": 32297,
+      "first_improvement": {
+        "None": 15,
+        "1": 9253,
+        "2": 23005,
+        "3": 21,
+        "4": 3
+      }
+    }
+  ],
+  "gap_cases": 819
+}

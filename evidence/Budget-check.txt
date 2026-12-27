@@ -1,0 +1,6 @@
+'Budget.fourLocal' does not depend on any axioms
+'Budget.threeLocal' depends on axioms: [propext]
+'Budget.tightSum' depends on axioms: [propext, Quot.sound]
+'Budget.forceMiddle' depends on axioms: [propext, Quot.sound]
+'Budget.fourTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.threeTight' depends on axioms: [propext, Classical.choice, Quot.sound]

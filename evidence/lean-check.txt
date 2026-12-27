@@ -1,0 +1,11 @@
+'FutureObs.join_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureObs.coarsest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FutureObs.no_split' does not depend on any axioms
+'FutureObs.residual' does not depend on any axioms
+'FutureObs.necessary' depends on axioms: [propext]
+'FutureObs.sufficient' does not depend on any axioms
+'FutureObs.reconstruct' depends on axioms: [propext, Quot.sound]
+'FutureObs.observations_iff_pairs' depends on axioms: [propext, Quot.sound]
+'FutureObs.safe_iff_block' does not depend on any axioms
+'FutureObs.survives' does not depend on any axioms
+'FutureObs.cost_quotient' depends on axioms: [propext, Quot.sound]

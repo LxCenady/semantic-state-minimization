@@ -1,0 +1,41 @@
+{
+  "balance_checks": 196605,
+  "binary_shifts": {
+    "state_basis": 16,
+    "masks": 16,
+    "witnesses": 10,
+    "tests": 7776,
+    "active_true": 0,
+    "vacuous_true": 816,
+    "false": 6960
+  },
+  "aliases": {
+    "state_basis": 7,
+    "masks": 3,
+    "witnesses": 3,
+    "tests": 7776,
+    "active_true": 112,
+    "vacuous_true": 816,
+    "false": 6848
+  },
+  "random_cases": {
+    "seed": 19073,
+    "instances": 64,
+    "empty_domains": 17,
+    "rejected_start_with_nonzero_witness": 15,
+    "tests": 269568,
+    "active_true": 2080,
+    "vacuous_true": 113868,
+    "false": 153620
+  },
+  "fixed_labels": {
+    "slots": 24,
+    "indispensable": 92
+  },
+  "group_construction": {
+    "slots": 30,
+    "groups": 6,
+    "ordinary_per_group": 4,
+    "indispensable": 240
+  }
+}

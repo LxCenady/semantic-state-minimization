@@ -1,0 +1,11 @@
+{
+  "families": 32768,
+  "one_row_extensions": 245760,
+  "worst_minimum_by_blocks": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "set_cover_subfamilies": 4228
+}

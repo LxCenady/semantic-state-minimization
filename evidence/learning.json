@@ -1,0 +1,83 @@
+[
+  {
+    "n": 1,
+    "fixed": true,
+    "layouts": 1,
+    "rows": 1,
+    "irredundant_samples": 1,
+    "VC": 0,
+    "dimension": 0
+  },
+  {
+    "n": 2,
+    "fixed": true,
+    "layouts": 2,
+    "rows": 3,
+    "irredundant_samples": 3,
+    "VC": 1,
+    "dimension": 1
+  },
+  {
+    "n": 3,
+    "fixed": true,
+    "layouts": 5,
+    "rows": 7,
+    "irredundant_samples": 22,
+    "VC": 2,
+    "dimension": 2
+  },
+  {
+    "n": 4,
+    "fixed": true,
+    "layouts": 15,
+    "rows": 15,
+    "irredundant_samples": 171,
+    "VC": 3,
+    "dimension": 3
+  },
+  {
+    "n": 5,
+    "fixed": true,
+    "layouts": 52,
+    "rows": 31,
+    "irredundant_samples": 1976,
+    "VC": 4,
+    "dimension": 4
+  },
+  {
+    "n": 1,
+    "fixed": false,
+    "layouts": 1,
+    "rows": 1,
+    "irredundant_samples": 1,
+    "VC": 0,
+    "dimension": 0
+  },
+  {
+    "n": 2,
+    "fixed": false,
+    "layouts": 3,
+    "rows": 4,
+    "irredundant_samples": 6,
+    "VC": 1,
+    "dimension": 2
+  },
+  {
+    "n": 3,
+    "fixed": false,
+    "layouts": 13,
+    "rows": 15,
+    "irredundant_samples": 105,
+    "VC": 3,
+    "dimension": 3
+  },
+  {
+    "n": 4,
+    "fixed": false,
+    "layouts": 73,
+    "rows": 64,
+    "irredundant_samples": 3630,
+    "VC": 4,
+    "dimension": 4
+  }
+]
