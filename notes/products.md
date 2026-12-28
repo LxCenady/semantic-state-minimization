@@ -55,7 +55,10 @@ Take the cycle on five vertices, numbered modulo five.
 |One copy|2|3|
 |Two strict copies|4|5|
 |Two absorbing copies|5|8|
+|Asymptotic rate per strict factor|2|2|
 |Asymptotic rate per absorbing factor|$\sqrt5$|$5/2$|
+
+For the strict rate see [the ordered construction](powers.md). For more general rate bounds and the distinction from fractional minimal rank see [block certificates](amplify.md).
 
 For the absorbing square the five pairs $(i,2i\bmod5)$ are independent. [Lovász's pentagon theorem](https://people.orie.cornell.edu/miketodd/cornellonly/or637/lovshannon.pdf) gives the matching capacity bound. The two-copy fixed upper bound is the eight-clique cover in [Bukh and Cox, Proposition 9](https://arxiv.org/pdf/1802.00476), with an explicit cover also checked [here](../checks/products.py). Each vertex is assigned a single covering clique. The matrix indicating equal assigned colors is a completion of rank at most the number of cliques.
 

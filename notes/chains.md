@@ -53,4 +53,6 @@ For the absorbing product, even the scalar example behaves differently. Two dist
 
 [chains.py](../checks/chains.py) constructs the row and column factors without a completion solver and checks every required product entry. The [run record](../evidence/chains.json) covers 405 powers of 135 random small matrices, 56,839 prescribed entries, four path lower bounds and rejection of an incomparable pair of domains. For $m=5,n=3$ the separate fixed bases would give $125$ coordinates. The constructed basis has $13$, a monotone path proves optimality, and the adaptive exponent is one.
 
-The nested hypothesis is used to make the row operations valid on the whole later prefix and to prevent cancellation of interval displacements. Whether an analogous exponent equality persists for general strict products is a separate question.
+The nested hypothesis makes the row operations valid on the whole later prefix and prevents cancellation of interval displacements. [An unbalanced six-cycle](powers.md) disproves exponent equality for general strict products.
+
+[Levels.lean](../lean/Levels.lean) verifies the equality-of-sums argument used for each tuple of colors. The [block lower and upper certificates](amplify.md) distinguish strict powers from identity amplifications.

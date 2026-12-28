@@ -1,0 +1,97 @@
+{
+  "classification": {
+    "ternary_3_3": {
+      "constant": 8473,
+      "exponential": 7836,
+      "linear": 2862,
+      "zero": 512
+    },
+    "seed": 4523,
+    "rational_4_4": {
+      "constant": 3,
+      "exponential": 443,
+      "linear": 4
+    }
+  },
+  "low": {
+    "seed": 167,
+    "powers": 288,
+    "prescriptions": 33062,
+    "triangles": 87
+  },
+  "cycles": {
+    "single_cycle_tests": 36,
+    "powers": [
+      {
+        "rows": 3,
+        "power": 1,
+        "mask_rank": 2,
+        "weighted_rank": 3,
+        "cover": 2,
+        "verified": 6
+      },
+      {
+        "rows": 3,
+        "power": 2,
+        "mask_rank": 4,
+        "weighted_rank": 9,
+        "cover": 3,
+        "verified": 36
+      },
+      {
+        "rows": 3,
+        "power": 3,
+        "mask_rank": 8,
+        "weighted_rank": 27,
+        "cover": 6,
+        "verified": 216
+      },
+      {
+        "rows": 3,
+        "power": 4,
+        "mask_rank": 16,
+        "weighted_rank": 81,
+        "cover": 9,
+        "verified": 1296
+      },
+      {
+        "rows": 3,
+        "power": 5,
+        "mask_rank": 32,
+        "weighted_rank": 243,
+        "cover": 16,
+        "verified": 7776
+      },
+      {
+        "rows": 4,
+        "power": 3,
+        "mask_rank": 27,
+        "weighted_rank": 64,
+        "cover": 4,
+        "verified": 512
+      },
+      {
+        "rows": 5,
+        "power": 3,
+        "mask_rank": 64,
+        "weighted_rank": 125,
+        "cover": 4,
+        "verified": 1000
+      }
+    ]
+  },
+  "pentagon": [
+    {
+      "power": 1,
+      "prescribed": 15
+    },
+    {
+      "power": 2,
+      "prescribed": 225
+    },
+    {
+      "power": 3,
+      "prescribed": 3375
+    }
+  ]
+}

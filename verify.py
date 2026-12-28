@@ -14,12 +14,12 @@ PROOFS = {"Core": "lean-check", "Monitor": "Monitor-check",
           "Projection": "Projection-check", "Width": "Width-check",
           "Budget": "Budget-check", "Interaction": "Interaction-check",
           "Separation": "Separation-check", "Cutoffs": "Cutoffs-check",
-          "Moments": "Moments-check"}
+          "Moments": "Moments-check", "Levels": "Levels-check"}
 CHECKS = {"check": "checks", **{n: n for n in (
     "plans", "witnesses", "threshold", "monitor", "copies", "learning",
     "learning-copies", "synthesis", "repetitions", "width", "budget_check",
     "interaction", "marginals", "factors", "rank_check", "scoreboard", "products", "chains",
-    "horizon_check", "moment_check")}}
+    "horizon_check", "moment_check", "power_check", "amplify_check")}}
 TOOLCHAIN = "4.19.0"
 
 

@@ -1,0 +1,4 @@
+'Levels.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levels.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levels.width' depends on axioms: [propext, Quot.sound]
+'Levels.matchesAll' depends on axioms: [propext, Classical.choice, Quot.sound]

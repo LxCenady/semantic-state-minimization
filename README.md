@@ -20,7 +20,7 @@ How many states must a deterministic device already have used by step $N$ if it 
 
 For a fixed finite menu where each event adds rational scores or permanently removes actions, [the state theorem](notes/memory.md) derives the leading term of optimal memory from the event table. Its lower bound allows arbitrary tie breaking. [The compiler](checks/ranks.py) builds the corresponding update and readout rules. [The audit](evidence/rank_check.json) checks 70,385 streams on 1,548 menus.
 
-The same partial matrix gives [the cost of fixed rational counters](notes/fixed.md). [Products](notes/products.md) distinguishes two ways of combining incomplete tables. [Nested domains](notes/chains.md) gives a construction for strict powers, and [the reading notes](notes/reading.md) identify external dependencies and prior formulations.
+The same partial matrix gives [the cost of fixed rational counters](notes/fixed.md). [Products](notes/products.md) distinguishes two ways of combining incomplete tables. For strict products [the growth theorem](notes/powers.md) classifies the fixed cost as constant, linear or exponential for every nonzero table. [Nested domains](notes/chains.md) give sharp examples. [Block certificates](notes/amplify.md) show how equality of the rates can coexist with a gap on every finite power, and how a graph on 18 vertices can separate even the rates. [The reading notes](notes/reading.md) identify external dependencies and prior formulations.
 
 ## Two meanings of a storage budget
 
