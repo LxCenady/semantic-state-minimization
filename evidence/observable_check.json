@@ -1,0 +1,73 @@
+{
+  "seed": 211995,
+  "audit": {
+    "machines": 48,
+    "pullback_values": 564,
+    "rank_2": 329,
+    "brute_pairs": 864,
+    "rank_0": 42,
+    "rank_1": 61
+  },
+  "probes": {
+    "corridors": 14,
+    "rotations": [
+      {
+        "m": 2,
+        "n": 3,
+        "dimension": 5,
+        "tests": 8,
+        "first": 5,
+        "gap_millionths": 5633
+      },
+      {
+        "m": 3,
+        "n": 4,
+        "dimension": 7,
+        "tests": 15,
+        "first": 11,
+        "gap_millionths": 5296
+      },
+      {
+        "m": 4,
+        "n": 5,
+        "dimension": 9,
+        "tests": 24,
+        "first": 19,
+        "gap_millionths": 5171
+      },
+      {
+        "m": 5,
+        "n": 7,
+        "dimension": 12,
+        "tests": 40,
+        "first": 34,
+        "gap_millionths": 5092
+      },
+      {
+        "m": 7,
+        "n": 8,
+        "dimension": 15,
+        "tests": 63,
+        "first": 55,
+        "gap_millionths": 5054
+      },
+      {
+        "m": 8,
+        "n": 9,
+        "dimension": 17,
+        "tests": 80,
+        "first": 71,
+        "gap_millionths": 5040
+      }
+    ]
+  },
+  "stream": {
+    "raw": 4,
+    "rank": 2,
+    "basis": 3,
+    "rounds": 900,
+    "distinct_states": 66,
+    "worst_millionths": 10379,
+    "bound": "3/32"
+  }
+}

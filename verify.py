@@ -25,7 +25,8 @@ CHECKS = {"check": "checks", **{n: n for n in (
     "diagonal_check", "colors_check", "period_check", "positive_check",
     "sideinfo_check", "decision_check", "inverse_check",
     "locality_check", "saturation_check", "elicitation_check", "session_check",
-    "border_check", "bigram_check", "support_check", "sampling_check")}}
+    "border_check", "bigram_check", "support_check", "sampling_check",
+    "async_check", "digit_check", "gated_check", "leak_check", "observable_check")}}
 TOOLCHAIN = "4.19.0"
 
 

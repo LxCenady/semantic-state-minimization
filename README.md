@@ -4,9 +4,17 @@
 
 Suppose a client can request `a` or `ab`. A dictionary storing `[a]` and `[b]` uses two positions. One additional position lets it store `[a]` and `[ab]` instead, reducing the second request to one read. Add a third request, `b`, and the same improvement costs two additional positions. The possible adjacency graph has stayed the same. The set of requests that can separate the endpoints has changed.
 
-This repository studies future observations in streaming computation and ordered dictionary optimization. It grew out of work on versioned training corpora. All examples and test instances here are synthetic.
+This repository studies future observations in streaming computation, recurrent memory and ordered dictionary optimization. It grew out of work on versioned training corpora. All examples and test instances here are synthetic.
 
 [中文研究导读](notes/findings.md) · [Model and notation](notes/model.md) · [Exact budget classification](notes/budget.md) · [Verification](#verification)
+
+## How many bits does a recurrent head need?
+
+Halve every entry in a 64-address vector at each step, then optionally add one half at one address. With error at most 1/32, the same stream requires [four bits to read the total or 25 bits to read any address](notes/digits.md). These are optimal persistent state counts for a restricted deterministic model.
+
+* [Independent writes](notes/leak.md) give a sharp maintenance cost for leaky scalar cells. A [product argument](notes/asynchronous.md) explains when joint encodings cannot improve the count.
+* [Shared decay](notes/gated.md) changes the answer. With full overwrites and reciprocal-integer decay an [explicit ranker](checks/gated.py) achieves the snapshot optimum online. Other decay factors can force a gap.
+* [Normalized reads](notes/observable.md) admit a finite family of future tests. Under uniform observable forgetting, the covering number of the reachable test answers gives the state count to within constant factors. The [shortest distinguishing experiment](notes/probes.md) can have quadratic length.
 
 ## What do short counts leave out?
 
