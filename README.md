@@ -8,6 +8,19 @@ This repository studies future observations in streaming computation and ordered
 
 [中文研究导读](notes/findings.md) · [Model and notation](notes/model.md) · [Exact budget classification](notes/budget.md) · [Verification](#verification)
 
+## What do short counts leave out?
+
+Suppose a one-pass algorithm gets all short substring counts for free. How much **additional** memory does it need to answer a query exactly? For a strongly connected deterministic machine adding a vector on each transition, [the state theorem](notes/sideinfo.md) gives
+
+$$
+h\log_2(1+N)+(r_K-h)\log_2(1+N/K)+O(1)
+$$
+
+bits through length $N$ with counts of lengths through $K$. This holds for $K$ up to a machine-dependent positive fraction of $N$, and at all windows when $h=0$. It covers full scores, the best value, a single winner and every tie. The [algorithm](checks/filtration.py) finds all the ranks from the transition table. For $q$ states they stabilize by $K=q$. [Lean](lean/Past.lean) checks the partition cutoff.
+
+* [Short probes](notes/short.md) give a smallest set of word pairs testing bounded-error representability for every assignment of transition weights.
+* [Inverse design](notes/inverse.md) characterizes the possible rank sequences at a fixed alphabet size and gives the exact minimum controller size when $h=0$.
+
 ## Memory with and without a deadline
 
 How many states must a deterministic device already have used by step $N$ if it must answer every word through step $H$? [The state-count construction](notes/affine.md) treats integer-register programs with finite control, finitely many products of their linear updates and a prescribed Presburger readout. One bounded machine attains the minimum at every cutoff simultaneously. [Lean](lean/Cutoffs.lean) checks this argument.

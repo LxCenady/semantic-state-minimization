@@ -1,0 +1,101 @@
+{
+  "seed": 784879,
+  "stats": {
+    "choice_separations": 137,
+    "clipped": 4440,
+    "decodes": 14664,
+    "max_test_length": 9360,
+    "mixtures": 7,
+    "no_representative_won": 2102,
+    "plans": 332,
+    "random": 54,
+    "ties": 1292,
+    "unique_winner_dominated_on_cycles": 109,
+    "unique_winner_outside_representatives": 1917,
+    "value_separations": 156
+  },
+  "example": {
+    "exposed": [
+      0,
+      1
+    ],
+    "streams": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "suffix": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "scores": [
+      [
+        44,
+        36,
+        40,
+        44,
+        0
+      ],
+      [
+        36,
+        44,
+        40,
+        36,
+        0
+      ]
+    ],
+    "extra_dimensions": {
+      "choice": [
+        1,
+        [
+          1
+        ]
+      ],
+      "value": [
+        1,
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

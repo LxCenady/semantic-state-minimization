@@ -1,0 +1,6 @@
+'Past.image' depends on axioms: [propext, Quot.sound]
+'Past.finer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
