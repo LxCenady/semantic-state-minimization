@@ -1,0 +1,5 @@
+'Periods.catCross' depends on axioms: [propext, Quot.sound]
+'Periods.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periods.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periods.no_cancellation' depends on axioms: [propext, Quot.sound]
+'Periods.saturation' depends on axioms: [propext, Quot.sound]

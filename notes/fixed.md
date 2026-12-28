@@ -45,6 +45,8 @@ The construction allows signed payoffs. The priority example needs only zero and
 
 ## 4. A conditional consequence of a recent preprint
 
+The following argument uses three fixed counters and a three-dimensional adaptive lower bound. A [separate reduction to two fixed counters](positive.md) now works even at adaptive exponent one. It uses a different construction.
+
 The following implication separates an elementary equivalence from a substantial external theorem. No result about the decidability of rational equations is proved in this repository.
 
 1. [Shitov, *How hard is the tensor rank?*, Theorem 7 and Section 4](https://arxiv.org/pdf/1611.01559#page=4) reduces simultaneous polynomial equations to rank-three completion. The constructed partial matrix contains a prescribed identity of size three. On these instances **at most three** and **exactly three** are equivalent. Take integer coefficients and completions over the rationals.

@@ -1,0 +1,103 @@
+{
+  "seed": 759,
+  "tiny": {
+    "triples": 1331,
+    "accepted": {
+      "add": 55,
+      "mul": 38
+    }
+  },
+  "gates": {
+    "assignments": 64,
+    "cycles": 3136,
+    "repeated_label": 8
+  },
+  "endpoints": [
+    [
+      "0",
+      384
+    ],
+    [
+      "2/3",
+      6016
+    ]
+  ],
+  "loops": [
+    [
+      1,
+      2,
+      64,
+      4,
+      4,
+      8
+    ],
+    [
+      2,
+      4,
+      128,
+      4,
+      8,
+      16
+    ],
+    [
+      3,
+      6,
+      192,
+      4,
+      12,
+      24
+    ],
+    [
+      5,
+      10,
+      320,
+      4,
+      20,
+      40
+    ],
+    [
+      11,
+      22,
+      704,
+      4,
+      44,
+      88
+    ]
+  ],
+  "heights": {
+    "attempted": 7776,
+    "legal": 6
+  },
+  "small": {
+    "cases": 24,
+    "cells": 333234,
+    "inactive": 3
+  },
+  "square": {
+    "binary_entries": 362,
+    "positive_entries": 2700,
+    "sparse_output": {
+      "rows": 53456,
+      "columns": 53456,
+      "entries": 216524,
+      "degree": [
+        5,
+        5
+      ],
+      "balanced_rectangles_2x2": 106912
+    },
+    "decoded_x": -1,
+    "scalar_labels": 28,
+    "six_cycles": 23
+  },
+  "identity_three": {
+    "rows": 1872,
+    "columns": 1872,
+    "entries": 7581,
+    "degree": [
+      5,
+      5
+    ],
+    "balanced_rectangles_2x2": 3744
+  }
+}

@@ -22,9 +22,15 @@ For a fixed finite menu where each event adds rational scores or permanently rem
 
 The same partial matrix gives [the cost of fixed rational counters](notes/fixed.md). [Products](notes/products.md) distinguishes two ways of combining incomplete tables. For strict products [the growth theorem](notes/powers.md) classifies the fixed cost as constant, linear or exponential for every nonzero table. [Nested domains](notes/chains.md) give sharp examples. [Block certificates](notes/amplify.md) show how equality of the rates can coexist with a gap on every finite power, and how a graph on 18 vertices can separate even the rates. [The reading notes](notes/reading.md) identify external dependencies and prior formulations.
 
+## Can a fixed plan drop one counter?
+
+For [positive sparse tables](notes/positive.md) with only 1 and 2 specified and at most five observations per row and column, the adaptive exponent can be one and a three-counter plan can be supplied, yet deciding whether **two** fixed counters suffice is equivalent to solving polynomial systems over the rationals. The reduction uses a periodic array whose two-dimensional solutions must reproduce exact copies. The [end-to-end check](evidence/positive_check.json) compiles an equation, extends a known solution and reads it back after changing coordinates. The undecidability consequence uses the external arithmetic results linked in the note.
+
+For a [strict product of connected factors](notes/periods.md) with positive entries and at least two inconsistent factors the same width-two question is polynomial-time solvable from the factors. Allow signs and this product decision is NP-complete. A [dimension lower bound](notes/dimension.md) explains how the same pattern can require either two or $n+1$ fixed coordinates, even when the fractional costs coincide and approach one.
+
 ## What can Cartesian reuse cost?
 
-For a cycle of nonzero prescriptions with inconsistent alternating products, a Cartesian row group pays one coordinate exactly when it omits a letter in each position. With $n$ letters in $n$ positions, the [diagonal covering argument](notes/diagonal.md) gives a minimum of $n+\log_2 n+\tfrac12\log_2\log_2 n+O(1)$ groups. A linear construction uses $n+2$ coordinates. The comparison is specific to this grouping rule. The same proof gives a sharp asymptotic capacity for skirting sets. [Finite certificates and small cases](notes/traces.md) include an eight-row cover beating the binary construction at $n=5$.
+For a cycle of nonzero prescriptions with inconsistent alternating products, a Cartesian row group pays one coordinate exactly when it omits a letter in each position. With $n$ letters in $n$ positions, the [diagonal covering argument](notes/diagonal.md) gives a minimum of $n+\log_2 n+\tfrac12\log_2\log_2 n+O(1)$ groups. With identical gains of two a [non-Cartesian construction](notes/dimension.md#4-revisiting-the-diagonal) uses at most five linear coordinates. The same covering argument gives a sharp asymptotic capacity for skirting sets. [Finite certificates and small cases](notes/traces.md) include an eight-row cover beating the binary construction at $n=5$.
 
 ## Two meanings of a storage budget
 

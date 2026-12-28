@@ -32,6 +32,8 @@ Each nonempty admissible box omits at least one letter in every dimension. Other
 
 The [block transfer](amplify.md) uses unrestricted linear combinations. For the same nonzero cycle it constructs widths $h_0=1$ and $h_{i+1}=\lceil qh_i/(q-1)\rceil$. For $q=n\ge3$ this gives $h_i=i+1$ through $i=n-1$ and $h_n=n+2$. The same recurrence is a lower bound for box covers, by discarding all rows with a most frequent letter in one position and projecting the remaining rows to the other positions. The diagonal shows how much rounding that bound misses. The **constructed** linear width saves $\log n+\tfrac12\log\log n+O(1)$ coordinates compared with an optimal Cartesian cover. We have not proved that $n+2$ is a minimum linear width, or bounded the cost of arbitrary non-Cartesian groupings by the skirting number.
 
+A sharper comparison is now available. The [dimension and common-gain constructions](dimension.md#4-revisiting-the-diagonal) use at most **five** linear coordinates on the diagonal with identical gains of two. For independent prime gains they give a lower bound of $n+1$. The Cartesian minimum is unchanged in the two cases.
+
 ## 2. Turning the problem into a selection from partitions
 
 Use exactly $n+p$ rows, padding with duplicates as necessary. In column $i$ record the non-singleton equality classes as a collection $\mathcal P_i$ of disjoint sets of row IDs. Call each such set a cell and give it weight $|C|-1$. The sum of the weights is at least $p$ because the number of letters is at most $n$. Call a choice of $r$ cells from **distinct** columns with union of size at least $p+r$ a certificate.
