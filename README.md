@@ -1,5 +1,7 @@
 # Future Observations
 
+[**Memory Bounds for Future Queries on Data Streams**](papers/2026-12-28_v001_paper.pdf) · Research manuscript · PDF · v001 · 28 December 2026
+
 **Which distinctions must survive today so that every allowed future can still be served?**
 
 Suppose a client can request `a` or `ab`. A dictionary storing `[a]` and `[b]` uses two positions. One additional position lets it store `[a]` and `[ab]` instead, reducing the second request to one read. Add a third request, `b`, and the same improvement costs two additional positions. The possible adjacency graph has stayed the same. The set of requests that can separate the endpoints has changed.
