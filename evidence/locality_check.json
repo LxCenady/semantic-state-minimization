@@ -1,0 +1,318 @@
+{
+  "seed": 72135,
+  "stats": {
+    "direct_word_scores": 37973,
+    "paired_inputs": 124,
+    "unique_winner_flips": 41,
+    "residue_decodes": 192,
+    "modulus_one": 24,
+    "maximal_choice": 64,
+    "compared_curves": 21,
+    "joint_comparisons": 126
+  },
+  "cases": [
+    {
+      "m": 2,
+      "k": 1,
+      "L": 3,
+      "actions": 13,
+      "maximal": 12,
+      "disjoint": 181,
+      "merged": 47,
+      "tail_dims": [
+        21,
+        20,
+        18,
+        14,
+        10,
+        10
+      ],
+      "second_dims": [
+        16,
+        14,
+        10
+      ],
+      "ranks": {
+        "all": [
+          12,
+          12,
+          10,
+          6
+        ],
+        "value": [
+          12,
+          12,
+          10,
+          6
+        ],
+        "choice": [
+          11,
+          11,
+          10,
+          6
+        ]
+      },
+      "joint_states": 97
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "L": 2,
+      "actions": 11,
+      "maximal": 6,
+      "disjoint": 95,
+      "merged": 33,
+      "tail_dims": [
+        13,
+        12,
+        10,
+        8,
+        8
+      ],
+      "second_dims": [
+        8,
+        6
+      ],
+      "ranks": {
+        "all": [
+          9,
+          9,
+          7
+        ],
+        "value": [
+          6
+        ],
+        "choice": [
+          5
+        ]
+      },
+      "joint_states": 31
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "L": 2,
+      "actions": 15,
+      "maximal": 4,
+      "disjoint": 139,
+      "merged": 55,
+      "tail_dims": [
+        19,
+        18,
+        16,
+        14,
+        14
+      ],
+      "second_dims": [
+        14,
+        12
+      ],
+      "ranks": {
+        "all": [
+          13,
+          13,
+          11
+        ],
+        "value": [
+          4
+        ],
+        "choice": [
+          3
+        ]
+      },
+      "joint_states": 73
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "L": 2,
+      "actions": 10,
+      "maximal": 9,
+      "disjoint": 91,
+      "merged": 23,
+      "tail_dims": [
+        13,
+        12,
+        9,
+        3,
+        3
+      ],
+      "second_dims": [
+        6,
+        3
+      ],
+      "ranks": {
+        "all": [
+          9,
+          9,
+          3
+        ],
+        "value": [
+          9,
+          9,
+          3
+        ],
+        "choice": [
+          8,
+          8,
+          3
+        ]
+      },
+      "joint_states": 28
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "L": 2,
+      "actions": 46,
+      "maximal": 36,
+      "disjoint": 511,
+      "merged": 108,
+      "tail_dims": [
+        37,
+        36,
+        33,
+        27,
+        21,
+        21
+      ],
+      "second_dims": [
+        24,
+        21,
+        15
+      ],
+      "ranks": {
+        "all": [
+          30,
+          30,
+          24,
+          18
+        ],
+        "value": [
+          30,
+          30,
+          24,
+          18
+        ],
+        "choice": [
+          29,
+          29,
+          24,
+          18
+        ]
+      },
+      "joint_states": 94
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "L": 3,
+      "actions": 79,
+      "maximal": 66,
+      "disjoint": 1767,
+      "merged": 373,
+      "tail_dims": [
+        117,
+        116,
+        114,
+        110,
+        104,
+        96,
+        92,
+        88,
+        88
+      ],
+      "second_dims": [
+        98,
+        96,
+        92,
+        86,
+        82,
+        78
+      ],
+      "ranks": {
+        "all": [
+          61,
+          61,
+          59,
+          54,
+          50,
+          50,
+          46
+        ],
+        "value": [
+          61,
+          61,
+          59,
+          54,
+          50,
+          50,
+          46
+        ],
+        "choice": [
+          60,
+          60,
+          59,
+          54,
+          50,
+          50,
+          46
+        ]
+      },
+      "joint_states": 2765
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "L": 3,
+      "actions": 299,
+      "maximal": 220,
+      "disjoint": 9259,
+      "merged": 2165,
+      "tail_dims": [
+        567,
+        566,
+        564,
+        560,
+        554,
+        546,
+        542,
+        538,
+        538
+      ],
+      "second_dims": [
+        506,
+        504,
+        500,
+        494,
+        490,
+        486
+      ],
+      "ranks": {
+        "all": [
+          209,
+          209,
+          207,
+          201,
+          197,
+          197,
+          193
+        ],
+        "value": [
+          199,
+          199,
+          197,
+          191,
+          187
+        ],
+        "choice": [
+          199,
+          199,
+          197,
+          191,
+          187
+        ]
+      }
+    }
+  ]
+}

@@ -20,6 +20,13 @@ bits through length $N$ with counts of lengths through $K$. This holds for $K$ u
 
 * [Short probes](notes/short.md) give a smallest set of word pairs testing bounded-error representability for every assignment of transition weights.
 * [Inverse design](notes/inverse.md) characterizes the possible rank sequences at a fixed alphabet size and gives the exact minimum controller size when $h=0$.
+* [Access timing](notes/sampling.md) matters even for keeping the last 100 bits. With all substring counts through length 100, the updater needs one extra bit if it sees the table throughout and 100 if only the decoder sees it.
+
+## Can a vocabulary be reselected after discarding the text?
+
+The [row theorem](notes/locality.md) computes the extra memory exponent from mixed endpoint differences of optimal segmentation scores. It permits repeated letters, arbitrary appends, reselection and arbitrary tie breaking. For broad vocabulary families even a single decision can [force retention of all scores](notes/saturation.md). There are formulas for [one extra word](notes/borders.md), [bigram dictionaries](notes/bigrams.md) and [varying alphabet size](notes/support.md).
+
+An [experiment with binary answers](notes/elicitation.md) recovers the relevant information. Restarting from the same original stream can reduce the appended text cost exponentially. One [exact example](notes/sessions.md) takes seven binary answers and 105 appended letters with resets or 1,905 letters in a single ongoing session.
 
 ## Memory with and without a deadline
 

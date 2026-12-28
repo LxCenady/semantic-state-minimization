@@ -1,0 +1,5 @@
+'Sessions.grow' depends on axioms: [propext, Quot.sound]
+'Sessions.bound' depends on axioms: [propext, Quot.sound]
+'Sessions.attain' depends on axioms: [propext, Quot.sound]
+'Sessions.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sessions.balance' depends on axioms: [propext, Quot.sound]

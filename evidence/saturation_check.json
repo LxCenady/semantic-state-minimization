@@ -1,0 +1,96 @@
+{
+  "seed": 24251,
+  "identity": 9841,
+  "tests": [
+    {
+      "alphabet": 4,
+      "mode": "count",
+      "budget": 2,
+      "length": 3,
+      "exhaustive": true,
+      "decodes": 3241,
+      "distinct_maximal_queries": 3160
+    },
+    {
+      "alphabet": 4,
+      "mode": "spelling",
+      "budget": 4,
+      "length": 4,
+      "exhaustive": true,
+      "decodes": 457,
+      "distinct_maximal_queries": 440
+    },
+    {
+      "alphabet": 6,
+      "mode": "count",
+      "budget": 2,
+      "length": 5,
+      "exhaustive": false,
+      "decodes": 222,
+      "distinct_maximal_queries": 179
+    },
+    {
+      "alphabet": 6,
+      "mode": "count",
+      "budget": 3,
+      "length": 3,
+      "exhaustive": false,
+      "decodes": 222,
+      "distinct_maximal_queries": 178
+    },
+    {
+      "alphabet": 11,
+      "mode": "count",
+      "budget": 4,
+      "length": 4,
+      "exhaustive": false,
+      "decodes": 222,
+      "distinct_maximal_queries": 216
+    },
+    {
+      "alphabet": 26,
+      "mode": "count",
+      "budget": 7,
+      "length": 5,
+      "exhaustive": false,
+      "decodes": 222,
+      "distinct_maximal_queries": 340
+    },
+    {
+      "alphabet": 5,
+      "mode": "spelling",
+      "budget": 5,
+      "length": 5,
+      "exhaustive": false,
+      "decodes": 222,
+      "distinct_maximal_queries": 151
+    },
+    {
+      "alphabet": 6,
+      "mode": "spelling",
+      "budget": 6,
+      "length": 6,
+      "exhaustive": false,
+      "decodes": 222,
+      "distinct_maximal_queries": 178
+    },
+    {
+      "alphabet": 9,
+      "mode": "spelling",
+      "budget": 9,
+      "length": 9,
+      "exhaustive": false,
+      "decodes": 222,
+      "distinct_maximal_queries": 202
+    },
+    {
+      "alphabet": 19,
+      "mode": "spelling",
+      "budget": 19,
+      "length": 19,
+      "exhaustive": false,
+      "decodes": 222,
+      "distinct_maximal_queries": 235
+    }
+  ]
+}
