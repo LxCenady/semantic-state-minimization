@@ -1,0 +1,4 @@
+'Colors.local_count' does not depend on any axioms
+'Colors.comparable' depends on axioms: [propext, Quot.sound]
+'Colors.same' depends on axioms: [propext, Quot.sound]
+'Colors.last_visit' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,4 @@
+'Traces.adjacent' depends on axioms: [propext, Quot.sound]
+'Traces.sum_binom' depends on axioms: [propext, Quot.sound]
+'Traces.one_step' depends on axioms: [propext, Quot.sound]
+'Traces.trace_bound' depends on axioms: [propext, Quot.sound]

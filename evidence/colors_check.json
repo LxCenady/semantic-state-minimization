@@ -1,0 +1,98 @@
+{
+  "seed": 19793,
+  "near_miss": {
+    "two_columns_block": false,
+    "third_column_block": true,
+    "same_column_can_recur": true
+  },
+  "all_two": {
+    "equal": 426,
+    "strict": 5056
+  },
+  "exchanges": {
+    "exact_copies": 7215,
+    "forward": 310,
+    "fresh_tips": 7215,
+    "reverse": 1138,
+    "third": 4792
+  },
+  "chain_counts": {
+    "columns": [
+      "p",
+      "binary_capacity",
+      "expected_visits",
+      "hit_probability"
+    ],
+    "binary": [
+      [
+        2,
+        3,
+        "1",
+        "1"
+      ],
+      [
+        3,
+        4,
+        "4/5",
+        "4/5"
+      ],
+      [
+        4,
+        10,
+        "1",
+        "1"
+      ],
+      [
+        5,
+        15,
+        "6/7",
+        "6/7"
+      ],
+      [
+        6,
+        35,
+        "1",
+        "1"
+      ],
+      [
+        7,
+        56,
+        "8/9",
+        "8/9"
+      ],
+      [
+        8,
+        126,
+        "1",
+        "1"
+      ],
+      [
+        9,
+        210,
+        "10/11",
+        "10/11"
+      ],
+      [
+        10,
+        462,
+        "1",
+        "1"
+      ],
+      [
+        11,
+        792,
+        "12/13",
+        "12/13"
+      ]
+    ],
+    "repeat": [
+      "16/105",
+      "1/7"
+    ]
+  },
+  "downsets": {
+    "all_on_four": 168,
+    "random": 192,
+    "layer_checks": 696
+  }
+}

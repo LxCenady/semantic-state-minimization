@@ -22,6 +22,10 @@ For a fixed finite menu where each event adds rational scores or permanently rem
 
 The same partial matrix gives [the cost of fixed rational counters](notes/fixed.md). [Products](notes/products.md) distinguishes two ways of combining incomplete tables. For strict products [the growth theorem](notes/powers.md) classifies the fixed cost as constant, linear or exponential for every nonzero table. [Nested domains](notes/chains.md) give sharp examples. [Block certificates](notes/amplify.md) show how equality of the rates can coexist with a gap on every finite power, and how a graph on 18 vertices can separate even the rates. [The reading notes](notes/reading.md) identify external dependencies and prior formulations.
 
+## What can Cartesian reuse cost?
+
+For a cycle of nonzero prescriptions with inconsistent alternating products, a Cartesian row group pays one coordinate exactly when it omits a letter in each position. With $n$ letters in $n$ positions, the [diagonal covering argument](notes/diagonal.md) gives a minimum of $n+\log_2 n+\tfrac12\log_2\log_2 n+O(1)$ groups. A linear construction uses $n+2$ coordinates. The comparison is specific to this grouping rule. The same proof gives a sharp asymptotic capacity for skirting sets. [Finite certificates and small cases](notes/traces.md) include an eight-row cover beating the binary construction at $n=5$.
+
 ## Two meanings of a storage budget
 
 A dictionary entry must be read whole. Consider minimizing the total number of reads over explicitly listed rows. Each row has its own boundaries. A letter can either be available for free or earn a storage credit when omitted.
