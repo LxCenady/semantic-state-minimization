@@ -1,96 +1,152 @@
-# Future Observations
+# Semantic State Minimization
 
-[**Memory Bounds for Future Queries on Data Streams**](papers/2026-12-28_v001_paper.pdf) · Research manuscript · PDF · v001 · 28 December 2026
+*Minimal Sufficient State under Future Operation Semantics*
 
-**Which distinctions must survive today so that every allowed future can still be served?**
+**What must a system remember about its past to answer every permitted future query?**
 
-Suppose a client can request `a` or `ab`. A dictionary storing `[a]` and `[b]` uses two positions. One additional position lets it store `[a]` and `[ab]` instead, reducing the second request to one read. Add a third request, `b`, and the same improvement costs two additional positions. The possible adjacency graph has stayed the same. The set of requests that can separate the endpoints has changed.
+[Read the paper (PDF)](papers/2026-12-28_v001_paper.pdf) · [Try the example](#a-vocabulary-decision) · [Verify the results](#verification) · [中文研究笔记](notes/model.md)
 
-This repository studies future observations in streaming computation, recurrent memory and ordered dictionary optimization. It grew out of work on versioned training corpora. All examples and test instances here are synthetic.
+## From corpus updates to memory bounds
 
-[中文研究导读](notes/findings.md) · [Model and notation](notes/model.md) · [Exact budget classification](notes/budget.md) · [Verification](#verification)
+This question grew out of **Prometheus Corpus Repository (PCR)**, a system for versioning training data curation rules separately from the underlying documents.
 
-## How many bits does a recurrent head need?
+Suppose a document's quality score changes from 2 to 3. A filter with a threshold of 4 still excludes it. The compiler can reuse the current output. Can it also forget the correction?
 
-Halve every entry in a 64-address vector at each step, then optionally add one half at one address. With error at most 1/32, the same stream requires [four bits to read the total or 25 bits to read any address](notes/digits.md). These are optimal persistent state counts for a restricted deterministic model.
+If the only future operation is to read that output, yes. If the threshold can later fall to 3, the two scores lead to different answers. If an editor can withdraw an annotation layer, even the score hidden underneath an override can matter. The cost of forgetting depends on what the system may be asked to do and what it can still read elsewhere.
 
-* [Independent writes](notes/leak.md) give a sharp maintenance cost for leaky scalar cells. A [product argument](notes/asynchronous.md) explains when joint encodings cannot improve the count.
-* [Shared decay](notes/gated.md) changes the answer. With full overwrites and reciprocal-integer decay an [explicit ranker](checks/gated.py) achieves the snapshot optimum online. Other decay factors can force a gap.
-* [Normalized reads](notes/observable.md) admit a finite family of future tests. Under uniform observable forgetting, the covering number of the reachable test answers gives the state count to within constant factors. The [shortest distinguishing experiment](notes/probes.md) can have quadratic length.
+This repository studies that question for deterministic streaming algorithms, finite automata and recurrent memories. The proofs and executable examples here use mathematical models and synthetic inputs. PCR provides the motivation.
 
-## What do short counts leave out?
+## A vocabulary decision
 
-Suppose a one-pass algorithm gets all short substring counts for free. How much **additional** memory does it need to answer a query exactly? For a strongly connected deterministic machine adding a vector on each transition, [the state theorem](notes/sideinfo.md) gives
+Imagine keeping all within-row substring counts through length four, then discarding the text. We can add one two-letter token to a vocabulary of single letters. The goal is to use as few tokens as possible, without crossing row boundaries.
+
+| Original rows | Count of `a` | `aa` | `aaa` | `aaaa` | Disjoint `aa` tokens |
+|---|---:|---:|---:|---:|---:|
+| `aaaaa` and `aaa` | 8 | 6 | 4 | 2 | 3 |
+| `aaaa` and `aaaa` | 8 | 6 | 4 | 2 | 4 |
+
+Both histories favour `aa`. The counts allow overlap, while a segmentation can use each letter only once.
+
+Now start with **two copies** of each pair of rows and append the same seven rows of `bb` to each history. The first history saves six tokens with `aa` and seven with `bb`. The second saves eight with `aa` and seven with `bb`. The stored counts still agree, yet the optimal choices are now opposite.
+
+The [row theorem](notes/locality.md) turns this example into a quantitative result. For a fixed finite menu of dictionaries, it computes how many extra bits a one-pass algorithm needs, up to an additive constant, to choose an optimal dictionary after any append. [Reproduce the example and rank calculations](checks/locality_check.py) · [Recorded results](evidence/locality_check.json)
+
+<details>
+<summary>Run the example with Python from the repository root</summary>
+
+```sh
+python3 -B - <<'PY'
+import sys
+sys.path.insert(0, "checks")
+from locality import gain, statistic
+
+first = ["aaaaa", "aaa"] * 2
+second = ["aaaa", "aaaa"] * 2
+for suffix in ([], ["bb"] * 7):
+    assert statistic(first + suffix, 4) == statistic(second + suffix, 4)
+    for rows in (first, second):
+        savings = {t: sum(gain(row, [t]) for row in rows + suffix)
+                   for t in ("aa", "ab", "ba", "bb")}
+        print(max(savings, key=savings.get), savings)
+PY
+```
+
+The first two winners are both `aa`. After the append the winners are `bb` and `aa`, respectively.
+
+</details>
+
+## Research questions
+
+1. **Semantics.** Which histories can share a state? For exact deterministic answers with no side information, two histories are equivalent when every legal continuation gives the same observations, including legality. With ties or bounded error, a shared state needs a common acceptable answer for each query.
+2. **Information.** How many states are necessary? A family of histories requiring pairwise incompatible future answers gives a lower bound. With an external index, the separating queries must account for what the index reveals.
+3. **Algorithms.** Can we attain the bound? An online encoding must support its next update from the information it retained. Maintaining the code under repeated updates can require more states than encoding a single snapshot.
+
+The [initial model](notes/model.md) and [formal definitions](lean/Core.lean) cover exact observations. Section 2 of the paper explains how to handle sets of acceptable answers.
+
+## Manuscript
+
+**[Memory Bounds for Future Queries on Data Streams](papers/2026-12-28_v001_paper.pdf)** · v001 · 28 December 2026 · 20 pages · Working draft
+
+| Sections | Question | Result |
+|---|---|---|
+| 3–4 | What remains unknown when an index supplies all short substring counts? | [Two memory scales](notes/sideinfo.md) and a [separate formula for vocabulary selection](notes/locality.md). |
+| 5–7 | How much memory do approximate reads require? | [Exact counts for specified recurrences](notes/digits.md), a [gap between snapshot and online storage](notes/gated.md), and [finite tests for normalized reads](notes/observable.md). |
+| 8 | What if the same rational counters must work at every length? | [Minimum completion rank](notes/fixed.md) gives the counter count. The three-counter decision reduces in both directions to Hilbert's tenth problem over the rationals. |
+
+### Computing a memory bound from a transition table
+
+Fix a complete, strongly connected deterministic automaton that adds an integer vector on each transition. At readout, supply all overlapping substring counts through length $K$ for free. For input lengths up to $N$, the optimal **additional** memory in bits is
 
 $$
-h\log_2(1+N)+(r_K-h)\log_2(1+N/K)+O(1)
+h\log_2(1+N)+(r_K-h)\log_2(1+N/K)+O(1).
 $$
 
-bits through length $N$ with counts of lengths through $K$. This holds for $K$ up to a machine-dependent positive fraction of $N$, and at all windows when $h=0$. It covers full scores, the best value, a single winner and every tie. The [algorithm](checks/filtration.py) finds all the ranks from the transition table. For $q$ states they stabilize by $K=q$. [Lean](lean/Past.lean) checks the partition cutoff.
+The first $h$ directions can vary on the scale of the whole stream. Another $r_K-h$ vary on the scale of the number of length-$K$ blocks. The [rank algorithm](checks/filtration.py) computes both ranks in polynomial time from the automaton without enumerating those blocks. For a machine with $q$ states, the ranks stabilize by $K=q$.
 
-* [Short probes](notes/short.md) give a smallest set of word pairs testing bounded-error representability for every assignment of transition weights.
-* [Inverse design](notes/inverse.md) characterizes the possible rank sequences at a fixed alphabet size and gives the exact minimum controller size when $h=0$.
-* [Access timing](notes/sampling.md) matters even for keeping the last 100 bits. With all substring counts through length 100, the updater needs one extra bit if it sees the table throughout and 100 if only the decoder sees it.
+The bound holds for $1\le K\le N/C$ with a machine-dependent constant $C$, and for all positive $N,K$ if $h=0$. The cost of producing the index is excluded. The [proof](notes/sideinfo.md) covers score profiles, the maximum, one winner and all ties. The [rank checks](evidence/sideinfo_check.json) compare the algorithm with explicit context expansion. [Past.lean](lean/Past.lean) formalizes the partition cutoff.
 
-## Can a vocabulary be reselected after discarding the text?
+### Changing only the permitted reads
 
-The [row theorem](notes/locality.md) computes the extra memory exponent from mixed endpoint differences of optimal segmentation scores. It permits repeated letters, arbitrary appends, reselection and arbitrary tie breaking. For broad vocabulary families even a single decision can [force retention of all scores](notes/saturation.md). There are formulas for [one extra word](notes/borders.md), [bigram dictionaries](notes/bigrams.md) and [varying alphabet size](notes/support.md).
+Start with 64 zeroes. At each step halve every cell, then optionally add one half to one address. Require absolute error at most $1/32$ after every update.
 
-An [experiment with binary answers](notes/elicitation.md) recovers the relevant information. Restarting from the same original stream can reduce the appended text cost exponentially. One [exact example](notes/sessions.md) takes seven binary answers and 105 appended letters with resets or 1,905 letters in a single ongoing session.
+| Allowed query | Minimum states | Bits |
+|---|---:|---:|
+| Total over all cells | 16 | 4 |
+| Sum for any one of four fixed groups | 625 | 10 |
+| Any single cell | 17,850,625 | 25 |
 
-## Memory with and without a deadline
+The update rule and input alphabet stay fixed. The [proof](notes/digits.md) and [checks](evidence/digit_check.json) concern this particular recurrence. Estimates for trained language models would require additional assumptions.
 
-How many states must a deterministic device already have used by step $N$ if it must answer every word through step $H$? [The state-count construction](notes/affine.md) treats integer-register programs with finite control, finitely many products of their linear updates and a prescribed Presburger readout. One bounded machine attains the minimum at every cutoff simultaneously. [Lean](lean/Cutoffs.lean) checks this argument.
+## Further research notes
 
-* [Which curves are possible?](notes/profiles.md) The normalized leading curve is a rational mixture of simplex volumes. The converse constructs a binary-input program for every such mixture. Finite output imposes a strict restriction on the slopes.
-* [Where do the exponents separate?](notes/moments.md) With a single common update matrix $I+L$, $L^2=0$, a family of examples realizes every rational pair $1\le\alpha\le\beta$ of bounded and unbounded state-growth exponents. For the binary language with successive zero runs of lengths $x,x,x^2$ followed by separators, the two counts grow linearly and quadratically.
-* [The symbolic compiler](checks/affine.py) and [the inverse construction](checks/horizons.py) meet in a [round-trip audit](evidence/affine_check.json).
+The notes include extensions and conjectures beyond v001. The links below group them by the question they address.
 
-## Streaming decisions
+<details>
+<summary><strong>Streaming, tokenization and limits on future operations</strong></summary>
 
-For a fixed finite menu where each event adds rational scores or permanently removes actions, [the state theorem](notes/memory.md) derives the leading term of optimal memory from the event table. Its lower bound allows arbitrary tie breaking. [The compiler](checks/ranks.py) builds the corresponding update and readout rules. [The audit](evidence/rank_check.json) checks 70,385 streams on 1,548 menus.
+- [Short distinguishing inputs](notes/short.md), [inverse design of memory curves](notes/inverse.md) and [when the updater can see the index](notes/sampling.md).
+- Vocabulary selection with [one extra word](notes/borders.md), [bigrams](notes/bigrams.md) or [a varying alphabet](notes/support.md). A [single decision](notes/saturation.md) can sometimes require as much memory as all scores.
+- [Recovering information through binary queries](notes/elicitation.md) and [the cost of restarting a session](notes/sessions.md).
+- [Memory with a deadline](notes/affine.md), [possible growth curves](notes/profiles.md) and [separation of growth exponents](notes/moments.md). See the [symbolic compiler](checks/affine.py), [inverse construction](checks/horizons.py), [round-trip audit](evidence/affine_check.json) and [cutoff proof](lean/Cutoffs.lean).
 
-The same partial matrix gives [the cost of fixed rational counters](notes/fixed.md). [Products](notes/products.md) distinguishes two ways of combining incomplete tables. For strict products [the growth theorem](notes/powers.md) classifies the fixed cost as constant, linear or exponential for every nonzero table. [Nested domains](notes/chains.md) give sharp examples. [Block certificates](notes/amplify.md) show how equality of the rates can coexist with a gap on every finite power, and how a graph on 18 vertices can separate even the rates. [The reading notes](notes/reading.md) identify external dependencies and prior formulations.
+</details>
 
-## Can a fixed plan drop one counter?
+<details>
+<summary><strong>Recurrent memory and future tests</strong></summary>
 
-For [positive sparse tables](notes/positive.md) with only 1 and 2 specified and at most five observations per row and column, the adaptive exponent can be one and a three-counter plan can be supplied, yet deciding whether **two** fixed counters suffice is equivalent to solving polynomial systems over the rationals. The reduction uses a periodic array whose two-dimensional solutions must reproduce exact copies. The [end-to-end check](evidence/positive_check.json) compiles an equation, extends a known solution and reads it back after changing coordinates. The undecidability consequence uses the external arithmetic results linked in the note.
+- [Independently updated cells](notes/leak.md) and the [product rule for separate memories](notes/asynchronous.md).
+- [Shared decay](notes/gated.md) and an [explicit encoder](checks/gated.py) for addressed writes.
+- [Finite families of experiments](notes/observable.md) and [how long it takes to distinguish two states](notes/probes.md).
 
-For a [strict product of connected factors](notes/periods.md) with positive entries and at least two inconsistent factors the same width-two question is polynomial-time solvable from the factors. Allow signs and this product decision is NP-complete. A [dimension lower bound](notes/dimension.md) explains how the same pattern can require either two or $n+1$ fixed coordinates, even when the fractional costs coincide and approach one.
+</details>
 
-## What can Cartesian reuse cost?
+<details>
+<summary><strong>Fixed counters, feasibility and composition</strong></summary>
 
-For a cycle of nonzero prescriptions with inconsistent alternating products, a Cartesian row group pays one coordinate exactly when it omits a letter in each position. With $n$ letters in $n$ positions, the [diagonal covering argument](notes/diagonal.md) gives a minimum of $n+\log_2 n+\tfrac12\log_2\log_2 n+O(1)$ groups. With identical gains of two a [non-Cartesian construction](notes/dimension.md#4-revisiting-the-diagonal) uses at most five linear coordinates. The same covering argument gives a sharp asymptotic capacity for skirting sets. [Finite certificates and small cases](notes/traces.md) include an eight-row cover beating the binary construction at $n=5$.
+- [Streaming decisions](notes/memory.md) with options that can disappear, an [update compiler](checks/ranks.py) and [finite checks](evidence/rank_check.json).
+- [Fixed summaries](notes/fixed.md), [two product operations](notes/products.md), [growth under repetition](notes/powers.md), [nested domains](notes/chains.md) and [block certificates](notes/amplify.md).
+- The [two-counter construction](notes/positive.md) is a stronger claim under separate review. Its [finite checks](evidence/positive_check.json) exercise examples. The three-counter argument in v001 is independent of this construction. See also [structured products](notes/periods.md) and [external dependencies](notes/reading.md).
+- [Cartesian reuse](notes/diagonal.md), [dimension bounds](notes/dimension.md#4-revisiting-the-diagonal) and [small certificates](notes/traces.md).
 
-## Two meanings of a storage budget
+</details>
 
-A dictionary entry must be read whole. Consider minimizing the total number of reads over explicitly listed rows. Each row has its own boundaries. A letter can either be available for free or earn a storage credit when omitted.
+<details>
+<summary><strong>Physical layout and dictionary optimization</strong></summary>
 
-|Budget parameter|Fixed-parameter algorithm|First W[1]-complete row cap|
-|---|---|---|
-|New word count, letters free|Row length at most 3|4|
-|New spelling length, letters free|Row length at most 3|4|
-|Spelling length with any fixed positive credit up to one per omitted letter|Row length at most 2|3|
+These notes trace the original storage problem. A dictionary entry must be read whole. Which blocks should stay together, and when can one extra copy save a read?
 
-The table refers to exact selection in the fixed-order model. Hard instances use a growing alphabet, distinct rows and no repeated letter within a row. Every substring is admissible. The [proofs and limitations](notes/budget.md) separate parameterized hardness from claims about the exponent of a running time.
+- [中文研究导读](notes/findings.md) · [online monitoring](notes/monitor.md) · [incompatible choices](notes/conflicts.md) · [shared costs](notes/planning.md).
+- [Block projection](notes/copies.md) and its [Lean proof](lean/Projection.lean), [implicit layouts](notes/implicit-layout.md), [the first useful copy](notes/threshold.md) and a [solver](checks/synthesis.py).
+- [How much evidence determines a layout?](notes/learning.md) See also [copies](notes/learning-copies.md), [repeated labels](notes/repetitions.md), [joint support](notes/width.md) and [Width.lean](lean/Width.lean).
+- [Budget complexity](notes/budget.md), [sufficient input statistics](notes/marginals.md) and [interaction order in the objective](notes/interaction.md). The [correction in the Chinese notes](notes/findings.md) records the withdrawal of an earlier running-time claim based on ETH.
 
-## Two different interaction bounds
+</details>
 
-The **input statistic** must retain enough to score every permitted dictionary. On ordered rows without repeated labels, take an integer spelling budget $B\ge2$ and a credit $0\le\rho\le1$ for each omitted singleton. Ordinary contiguous factor counts through length $\lfloor B+2\rho\rfloor$ suffice. If each position has at most $d\ge1$ possible immediate successors, joint presence counts through order $2+(B-1)(d-1)$ suffice instead. [Both cutoffs are sharp](notes/marginals.md) even if the only task is to return any optimal dictionary.
+## Open questions
 
-The **objective** can be compiled into tables on selected entries. When letters are free and the equality pattern of the selected words is fixed, rows of length at most $L\ge2$ need at most $\lceil L/2\rceil$ entries per additive term, with examples attaining this bound. [The compiler and proof](notes/interaction.md) explain why pair tables suffice for four positions but can fail for five, and how to compute the exact bound for a given template.
-
-## From semantics to physical choices
-
-|Question|Result or construction|Evidence|
-|---|---|---|
-|Can a history be forgotten?|Future observations induce an equivalence relation. A control policy may still have to distinguish histories with the same set of possible outputs.|[Model](notes/model.md), [online example](notes/monitor.md), [Core](lean/Core.lean)|
-|Can an optimal layout split a forced block?|A representative chosen from each block preserves every legal output while weakly reducing all copy counts and per-output reads.|[Projection argument](notes/copies.md), [Lean](lean/Projection.lean)|
-|What is the first extra position worth?|A minimum over adjacent pairs gives the first useful budget. With implicit DFA input, the threshold decision changes from NL-complete at one to PSPACE-complete at two.|[Threshold](notes/threshold.md), [solver](checks/synthesis.py)|
-|How much joint information is enough?|With known maximum outdegree at most d, joint supports through order d+1 determine the adjacency graph. Order d can fail.|[Boundaries](notes/width.md), [Lean](lean/Width.lean)|
-|How much evidence preserves every choice?|Small samples for one layout and samples preserving all compatible dictionaries have different worst cases.|[Learning](notes/learning.md), [copies](notes/learning-copies.md), [relabeling](notes/repetitions.md)|
-
-The initial semantical and combinatorial notes are in Chinese. New algorithm notes include English proofs. These are research notes with open questions and an explicit record of corrections, including the withdrawal of a time claim that used ETH. No peer review or priority claim is implied.
+- When the substring window approaches the full input length, how does the remaining memory cost fall to zero?
+- Can we check the forgetting condition for broader classes of recurrent systems directly from their update rules?
+- When two sites have different local copies of a corpus, how much information must they exchange to preserve the same future queries?
 
 ## Verification
 
@@ -126,4 +182,4 @@ python3 -m venv .venv-isl
 
 The Lean files formalize selected lemmas. In particular, [Budget.lean](lean/Budget.lean) checks the tight counting arguments in the reductions. It does not derive the string constructions or prove W[1] completeness. Methods, counterexamples, code and prose were developed with substantial AI assistance. Several claims remain candidates for independent checking. Reproduction reports and small counterexamples are welcome.
 
-For citations, use **LxCenady, Future Observations**, with the specific note and Git revision. Source code and Lean proofs use [MIT](LICENSES/MIT.txt). Notes and result records use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [license scope](LICENSE.md).
+For citations, use **LxCenady, Semantic State Minimization**, with the specific note and Git revision. For the manuscript, include its title and version. Source code and Lean proofs use [MIT](LICENSES/MIT.txt). Notes and result records use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [license scope](LICENSE.md).
