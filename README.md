@@ -71,7 +71,7 @@ The [initial model](notes/model.md) and [formal definitions](lean/Core.lean) cov
 |---|---|---|
 | 3–4 | What remains unknown when an index supplies all short substring counts? | [Two memory scales](notes/sideinfo.md) and a [separate formula for vocabulary selection](notes/locality.md). |
 | 5–7 | How much memory do approximate reads require? | [Exact counts for specified recurrences](notes/digits.md), a [gap between snapshot and online storage](notes/gated.md), and [finite tests for normalized reads](notes/observable.md). |
-| 8 | What if the same rational counters must work at every length? | [Minimum completion rank](notes/fixed.md) gives the counter count. The three-counter decision reduces in both directions to Hilbert's tenth problem over the rationals. |
+| 8 | What if the same rational counters must work at every length? | [Minimum completion rank](notes/fixed.md) gives the counter count. The paper argues an effective equivalence with rational polynomial feasibility. The [word-stream proof](advanced/StreamingBridge.lean) covers the semantic reduction from a table to a polynomial. |
 
 ### Computing a memory bound from a transition table
 
@@ -149,6 +149,10 @@ These notes trace the original storage problem. A dictionary entry must be read 
 - When two sites have different local copies of a corpus, how much information must they exchange to preserve the same future queries?
 
 ## Verification
+
+For the manuscript, start with the [claim-by-claim Lean coverage](audit/PAPER_COVERAGE.md) and [reproduction guide](audit/RUN.md). The extended tree checks closed covers, the certificate identities, projected writes and the two state-count exponents for partial rational tables. The [unified root](audit/generated/ProofTree.lean) includes both the original proofs and additional modules. The full manuscript still has open proof obligations.
+
+The extended run uses Mathlib v4.19.0. The default checks below remain independent of Mathlib.
 
 Use Python 3.12 and Lean 4.19.0 with its standard library. With elan installed, the [toolchain file](lean-toolchain) selects the version. Run from the repository root.
 

@@ -1,0 +1,6411 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "declarations": [
+    {
+      "name": "Budget.bit",
+      "kind": "def",
+      "file": "lean/Budget.lean",
+      "line": 7,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.Four",
+      "kind": "structure",
+      "file": "lean/Budget.lean",
+      "line": 9,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.fourCount",
+      "kind": "def",
+      "file": "lean/Budget.lean",
+      "line": 15,
+      "dependencies": [
+        "Budget.Four",
+        "Budget.bit"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.bonus",
+      "kind": "def",
+      "file": "lean/Budget.lean",
+      "line": 16,
+      "dependencies": [
+        "Budget.Four",
+        "Budget.bit"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.fourLocal",
+      "kind": "theorem",
+      "file": "lean/Budget.lean",
+      "line": 18,
+      "dependencies": [
+        "Budget.Four",
+        "Budget.bonus",
+        "Budget.fourCount"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.Three",
+      "kind": "structure",
+      "file": "lean/Budget.lean",
+      "line": 24,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.threeCount",
+      "kind": "def",
+      "file": "lean/Budget.lean",
+      "line": 31,
+      "dependencies": [
+        "Budget.Three",
+        "Budget.bit"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.omitted",
+      "kind": "def",
+      "file": "lean/Budget.lean",
+      "line": 32,
+      "dependencies": [
+        "Budget.Three",
+        "Budget.bit"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.valid",
+      "kind": "def",
+      "file": "lean/Budget.lean",
+      "line": 34,
+      "dependencies": [
+        "Budget.Three"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Budget.threeLocal",
+      "kind": "theorem",
+      "file": "lean/Budget.lean",
+      "line": 37,
+      "dependencies": [
+        "Budget.Three",
+        "Budget.omitted",
+        "Budget.threeCount",
+        "Budget.valid"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Budget.tightSum",
+      "kind": "theorem",
+      "file": "lean/Budget.lean",
+      "line": 45,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Budget.forceMiddle",
+      "kind": "theorem",
+      "file": "lean/Budget.lean",
+      "line": 62,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Budget.fourTight",
+      "kind": "theorem",
+      "file": "lean/Budget.lean",
+      "line": 71,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Budget.threeTight",
+      "kind": "theorem",
+      "file": "lean/Budget.lean",
+      "line": 81,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Colors.bit",
+      "kind": "def",
+      "file": "lean/Colors.lean",
+      "line": 10,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.count",
+      "kind": "def",
+      "file": "lean/Colors.lean",
+      "line": 12,
+      "dependencies": [
+        "Colors.bit"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.Event",
+      "kind": "structure",
+      "file": "lean/Colors.lean",
+      "line": 16,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.Event.tracks",
+      "kind": "def",
+      "file": "lean/Colors.lean",
+      "line": 22,
+      "dependencies": [
+        "Colors.Event"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.Event.value",
+      "kind": "def",
+      "file": "lean/Colors.lean",
+      "line": 25,
+      "dependencies": [
+        "Colors.Event",
+        "Colors.count"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.forward",
+      "kind": "def",
+      "file": "lean/Colors.lean",
+      "line": 28,
+      "dependencies": [
+        "Colors.Event"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.reverse",
+      "kind": "def",
+      "file": "lean/Colors.lean",
+      "line": 31,
+      "dependencies": [
+        "Colors.Event"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.local_count",
+      "kind": "theorem",
+      "file": "lean/Colors.lean",
+      "line": 34,
+      "dependencies": [
+        "Colors.bit"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.total_count",
+      "kind": "theorem",
+      "file": "lean/Colors.lean",
+      "line": 45,
+      "dependencies": [
+        "Colors.Event",
+        "Colors.Event.tracks",
+        "Colors.bit",
+        "Colors.count",
+        "Colors.forward",
+        "Colors.local_count",
+        "Colors.reverse"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Colors.comparable",
+      "kind": "theorem",
+      "file": "lean/Colors.lean",
+      "line": 58,
+      "dependencies": [
+        "Colors.Event",
+        "Colors.Event.tracks",
+        "Colors.Event.value",
+        "Colors.count",
+        "Colors.forward",
+        "Colors.reverse",
+        "Colors.total_count"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Colors.same",
+      "kind": "theorem",
+      "file": "lean/Colors.lean",
+      "line": 68,
+      "dependencies": [
+        "Colors.Event",
+        "Colors.Event.tracks",
+        "Colors.Event.value",
+        "Colors.comparable",
+        "Colors.count",
+        "Colors.forward",
+        "Colors.reverse"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Colors.total",
+      "kind": "def",
+      "file": "lean/Colors.lean",
+      "line": 83,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Colors.last_visit",
+      "kind": "theorem",
+      "file": "lean/Colors.lean",
+      "line": 87,
+      "dependencies": [
+        "Colors.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FutureObs.run",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 7,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.Same",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 11,
+      "dependencies": [
+        "FutureObs.run"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.residual",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 14,
+      "dependencies": [
+        "FutureObs.Same"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.necessary",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 19,
+      "dependencies": [
+        "FutureObs.Same",
+        "FutureObs.run"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FutureObs.behavior",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 32,
+      "dependencies": [
+        "FutureObs.run"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.sufficient",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 35,
+      "dependencies": [
+        "FutureObs.behavior"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.proj",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 42,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.reconstruct",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 44,
+      "dependencies": [
+        "FutureObs.proj"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FutureObs.observations_iff_pairs",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 70,
+      "dependencies": [
+        "FutureObs.Same",
+        "FutureObs.proj",
+        "FutureObs.reconstruct",
+        "FutureObs.run"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FutureObs.Sync",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 81,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.Safe",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 83,
+      "dependencies": [
+        "FutureObs.Sync"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.Block",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 87,
+      "dependencies": [
+        "FutureObs.Sync"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.safe_iff_block",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 91,
+      "dependencies": [
+        "FutureObs.Block",
+        "FutureObs.Safe",
+        "FutureObs.Sync"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.survives",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 108,
+      "dependencies": [
+        "FutureObs.Safe",
+        "FutureObs.Sync"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.cost_quotient",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 117,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FutureObs.Mid",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 131,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.Join",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 132,
+      "dependencies": [
+        "FutureObs.Mid",
+        "FutureObs.Safe"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.Legal",
+      "kind": "def",
+      "file": "lean/Core.lean",
+      "line": 134,
+      "dependencies": [
+        "FutureObs.Mid",
+        "FutureObs.Sync"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FutureObs.join_equiv",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 138,
+      "dependencies": [
+        "FutureObs.Join",
+        "FutureObs.Mid",
+        "FutureObs.Sync"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FutureObs.coarsest",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 158,
+      "dependencies": [
+        "FutureObs.Join",
+        "FutureObs.Legal",
+        "FutureObs.Mid",
+        "FutureObs.Sync",
+        "FutureObs.join_equiv"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FutureObs.no_split",
+      "kind": "theorem",
+      "file": "lean/Core.lean",
+      "line": 174,
+      "dependencies": [
+        "FutureObs.Join",
+        "FutureObs.Mid",
+        "FutureObs.survives"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Cutoffs.Word",
+      "kind": "abbrev",
+      "file": "lean/Cutoffs.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Cutoffs.Order",
+      "kind": "structure",
+      "file": "lean/Cutoffs.lean",
+      "line": 10,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Cutoffs.Covers",
+      "kind": "def",
+      "file": "lean/Cutoffs.lean",
+      "line": 17,
+      "dependencies": [
+        "Cutoffs.Word"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Cutoffs.Named",
+      "kind": "def",
+      "file": "lean/Cutoffs.lean",
+      "line": 20,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Order",
+        "Cutoffs.Word"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Cutoffs.trans",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 23,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Word"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.child",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 29,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Word"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.exists_cover",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 37,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.trans"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.choose",
+      "kind": "def",
+      "file": "lean/Cutoffs.lean",
+      "line": 52,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.exists_cover"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.chosen",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 55,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.choose",
+        "Cutoffs.exists_cover"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.step",
+      "kind": "def",
+      "file": "lean/Cutoffs.lean",
+      "line": 60,
+      "dependencies": [
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.choose"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.simulate",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 62,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.child",
+        "Cutoffs.choose",
+        "Cutoffs.chosen",
+        "Cutoffs.step",
+        "Cutoffs.trans"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.run",
+      "kind": "def",
+      "file": "lean/Cutoffs.lean",
+      "line": 75,
+      "dependencies": [
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.step"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.implements",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 77,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.run",
+        "Cutoffs.simulate"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.rigid",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 91,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.all_cutoffs",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 103,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.implements",
+        "Cutoffs.rigid",
+        "Cutoffs.run"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.necessary",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 116,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word",
+        "Cutoffs.rigid"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Cutoffs.nested",
+      "kind": "theorem",
+      "file": "lean/Cutoffs.lean",
+      "line": 130,
+      "dependencies": [
+        "Cutoffs.Covers",
+        "Cutoffs.Named",
+        "Cutoffs.Order",
+        "Cutoffs.Word"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.Score",
+      "kind": "abbrev",
+      "file": "lean/Interaction.lean",
+      "line": 7,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.rectangle",
+      "kind": "def",
+      "file": "lean/Interaction.lean",
+      "line": 9,
+      "dependencies": [
+        "Interaction.Score"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.prefixSum",
+      "kind": "def",
+      "file": "lean/Interaction.lean",
+      "line": 12,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.telescope",
+      "kind": "theorem",
+      "file": "lean/Interaction.lean",
+      "line": 16,
+      "dependencies": [
+        "Interaction.prefixSum"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Interaction.one_end",
+      "kind": "theorem",
+      "file": "lean/Interaction.lean",
+      "line": 24,
+      "dependencies": [
+        "Interaction.Score",
+        "Interaction.prefixSum",
+        "Interaction.rectangle",
+        "Interaction.telescope"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Interaction.intervals",
+      "kind": "theorem",
+      "file": "lean/Interaction.lean",
+      "line": 36,
+      "dependencies": [
+        "Interaction.Score",
+        "Interaction.one_end",
+        "Interaction.prefixSum",
+        "Interaction.rectangle"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Interaction.cut_cancels",
+      "kind": "theorem",
+      "file": "lean/Interaction.lean",
+      "line": 45,
+      "dependencies": [
+        "Interaction.Score",
+        "Interaction.rectangle"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Interaction.Term",
+      "kind": "abbrev",
+      "file": "lean/Interaction.lean",
+      "line": 57,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.alt",
+      "kind": "def",
+      "file": "lean/Interaction.lean",
+      "line": 59,
+      "dependencies": [
+        "Interaction.Term"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.misses",
+      "kind": "def",
+      "file": "lean/Interaction.lean",
+      "line": 63,
+      "dependencies": [
+        "Interaction.Term"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.ignore",
+      "kind": "theorem",
+      "file": "lean/Interaction.lean",
+      "line": 66,
+      "dependencies": [
+        "Interaction.Term",
+        "Interaction.alt",
+        "Interaction.misses"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.missing_zero",
+      "kind": "theorem",
+      "file": "lean/Interaction.lean",
+      "line": 76,
+      "dependencies": [
+        "Interaction.Term",
+        "Interaction.alt",
+        "Interaction.ignore",
+        "Interaction.misses"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Interaction.total",
+      "kind": "def",
+      "file": "lean/Interaction.lean",
+      "line": 89,
+      "dependencies": [
+        "Interaction.Term"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Interaction.plus",
+      "kind": "theorem",
+      "file": "lean/Interaction.lean",
+      "line": 91,
+      "dependencies": [
+        "Interaction.Term",
+        "Interaction.alt"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Interaction.nonzero_requires_cover",
+      "kind": "theorem",
+      "file": "lean/Interaction.lean",
+      "line": 99,
+      "dependencies": [
+        "Interaction.Term",
+        "Interaction.alt",
+        "Interaction.misses",
+        "Interaction.missing_zero",
+        "Interaction.plus",
+        "Interaction.total"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Levels.Cell",
+      "kind": "structure",
+      "file": "lean/Levels.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Levels.Valid",
+      "kind": "def",
+      "file": "lean/Levels.lean",
+      "line": 15,
+      "dependencies": [
+        "Levels.Cell"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Levels.combine",
+      "kind": "def",
+      "file": "lean/Levels.lean",
+      "line": 19,
+      "dependencies": [
+        "Levels.Cell"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Levels.step",
+      "kind": "theorem",
+      "file": "lean/Levels.lean",
+      "line": 22,
+      "dependencies": [
+        "Levels.Cell",
+        "Levels.Valid",
+        "Levels.combine"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Levels.collapse",
+      "kind": "def",
+      "file": "lean/Levels.lean",
+      "line": 38,
+      "dependencies": [
+        "Levels.Cell",
+        "Levels.combine"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Levels.valid",
+      "kind": "theorem",
+      "file": "lean/Levels.lean",
+      "line": 42,
+      "dependencies": [
+        "Levels.Cell",
+        "Levels.Valid",
+        "Levels.collapse",
+        "Levels.step"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Levels.scalarProd",
+      "kind": "def",
+      "file": "lean/Levels.lean",
+      "line": 48,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Levels.coordinate",
+      "kind": "theorem",
+      "file": "lean/Levels.lean",
+      "line": 52,
+      "dependencies": [
+        "Levels.Cell",
+        "Levels.Valid",
+        "Levels.collapse",
+        "Levels.scalarProd",
+        "Levels.valid"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Levels.width",
+      "kind": "theorem",
+      "file": "lean/Levels.lean",
+      "line": 67,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Levels.matchesAll",
+      "kind": "theorem",
+      "file": "lean/Levels.lean",
+      "line": 79,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Moments.mass",
+      "kind": "def",
+      "file": "lean/Moments.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Moments.shift",
+      "kind": "theorem",
+      "file": "lean/Moments.lean",
+      "line": 12,
+      "dependencies": [
+        "Moments.mass"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Moments.Pair",
+      "kind": "structure",
+      "file": "lean/Moments.lean",
+      "line": 17,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Moments.tick",
+      "kind": "def",
+      "file": "lean/Moments.lean",
+      "line": 21,
+      "dependencies": [
+        "Moments.Pair"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Moments.repeatBit",
+      "kind": "def",
+      "file": "lean/Moments.lean",
+      "line": 24,
+      "dependencies": [
+        "Moments.Pair",
+        "Moments.tick"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Moments.passive",
+      "kind": "theorem",
+      "file": "lean/Moments.lean",
+      "line": 28,
+      "dependencies": [
+        "Moments.Pair",
+        "Moments.repeatBit"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Moments.active",
+      "kind": "theorem",
+      "file": "lean/Moments.lean",
+      "line": 34,
+      "dependencies": [
+        "Moments.Pair",
+        "Moments.mass",
+        "Moments.repeatBit"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Moments.contribution",
+      "kind": "theorem",
+      "file": "lean/Moments.lean",
+      "line": 40,
+      "dependencies": [
+        "Moments.Pair",
+        "Moments.active",
+        "Moments.mass",
+        "Moments.passive",
+        "Moments.repeatBit",
+        "Moments.shift"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Moments.square",
+      "kind": "theorem",
+      "file": "lean/Moments.lean",
+      "line": 50,
+      "dependencies": [
+        "Moments.mass",
+        "Moments.shift"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Moments.product",
+      "kind": "theorem",
+      "file": "lean/Moments.lean",
+      "line": 57,
+      "dependencies": [
+        "Moments.mass",
+        "Moments.shift",
+        "Moments.square"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Monitor.charged",
+      "kind": "def",
+      "file": "lean/Monitor.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Monitor.charge_positive",
+      "kind": "theorem",
+      "file": "lean/Monitor.lean",
+      "line": 12,
+      "dependencies": [
+        "Monitor.charged"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Monitor.threshold",
+      "kind": "def",
+      "file": "lean/Monitor.lean",
+      "line": 20,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Monitor.references_lower_bound",
+      "kind": "theorem",
+      "file": "lean/Monitor.lean",
+      "line": 22,
+      "dependencies": [
+        "Monitor.charge_positive",
+        "Monitor.charged",
+        "Monitor.threshold"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Monitor.reference_lengths_attain",
+      "kind": "theorem",
+      "file": "lean/Monitor.lean",
+      "line": 33,
+      "dependencies": [
+        "Monitor.charged",
+        "Monitor.threshold"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Monitor.Phase",
+      "kind": "inductive",
+      "file": "lean/Monitor.lean",
+      "line": 56,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Monitor.Action",
+      "kind": "inductive",
+      "file": "lean/Monitor.lean",
+      "line": 61,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Monitor.step",
+      "kind": "def",
+      "file": "lean/Monitor.lean",
+      "line": 69,
+      "dependencies": [
+        "Monitor.Action",
+        "Monitor.Phase"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Monitor.cheap",
+      "kind": "def",
+      "file": "lean/Monitor.lean",
+      "line": 76,
+      "dependencies": [
+        "Monitor.Phase"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Monitor.separated",
+      "kind": "theorem",
+      "file": "lean/Monitor.lean",
+      "line": 80,
+      "dependencies": [
+        "Monitor.Action",
+        "Monitor.Phase",
+        "Monitor.cheap",
+        "Monitor.step"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Monitor.Valid",
+      "kind": "def",
+      "file": "lean/Monitor.lean",
+      "line": 94,
+      "dependencies": [
+        "Monitor.Phase",
+        "Monitor.cheap"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Monitor.decode",
+      "kind": "theorem",
+      "file": "lean/Monitor.lean",
+      "line": 97,
+      "dependencies": [
+        "Monitor.Phase",
+        "Monitor.Valid",
+        "Monitor.cheap"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Monitor.memory_injection",
+      "kind": "theorem",
+      "file": "lean/Monitor.lean",
+      "line": 103,
+      "dependencies": [
+        "Monitor.Action",
+        "Monitor.Phase",
+        "Monitor.Valid",
+        "Monitor.cheap",
+        "Monitor.decode",
+        "Monitor.separated",
+        "Monitor.step",
+        "Monitor.threshold"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Monitor.constant_when_relaxed",
+      "kind": "theorem",
+      "file": "lean/Monitor.lean",
+      "line": 118,
+      "dependencies": [
+        "Monitor.Phase",
+        "Monitor.Valid",
+        "Monitor.cheap",
+        "Monitor.threshold"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Past.Block",
+      "kind": "inductive",
+      "file": "lean/Past.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Past.image",
+      "kind": "theorem",
+      "file": "lean/Past.lean",
+      "line": 15,
+      "dependencies": [
+        "Past.Block"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Past.finer",
+      "kind": "theorem",
+      "file": "lean/Past.lean",
+      "line": 25,
+      "dependencies": [
+        "Past.Block"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Past.Stable",
+      "kind": "def",
+      "file": "lean/Past.lean",
+      "line": 39,
+      "dependencies": [
+        "Past.Block"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Past.next",
+      "kind": "theorem",
+      "file": "lean/Past.lean",
+      "line": 41,
+      "dependencies": [
+        "Past.Block",
+        "Past.Stable",
+        "Past.image"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Past.plateau",
+      "kind": "theorem",
+      "file": "lean/Past.lean",
+      "line": 55,
+      "dependencies": [
+        "Past.Block",
+        "Past.Stable",
+        "Past.finer",
+        "Past.next"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Past.growth",
+      "kind": "theorem",
+      "file": "lean/Past.lean",
+      "line": 68,
+      "dependencies": [
+        "Past.Block",
+        "Past.Stable",
+        "Past.finer"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Past.length_le",
+      "kind": "theorem",
+      "file": "lean/Past.lean",
+      "line": 106,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Past.cutoff",
+      "kind": "theorem",
+      "file": "lean/Past.lean",
+      "line": 122,
+      "dependencies": [
+        "Past.Block",
+        "Past.Stable",
+        "Past.growth",
+        "Past.length_le",
+        "Past.next"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.Step",
+      "kind": "structure",
+      "file": "lean/Periods.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Periods.inv",
+      "kind": "def",
+      "file": "lean/Periods.lean",
+      "line": 13,
+      "dependencies": [
+        "Periods.Step"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.Walk",
+      "kind": "abbrev",
+      "file": "lean/Periods.lean",
+      "line": 16,
+      "dependencies": [
+        "Periods.Step"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Periods.sx",
+      "kind": "def",
+      "file": "lean/Periods.lean",
+      "line": 18,
+      "dependencies": [
+        "Periods.Step",
+        "Periods.Walk"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Periods.sy",
+      "kind": "def",
+      "file": "lean/Periods.lean",
+      "line": 22,
+      "dependencies": [
+        "Periods.Step",
+        "Periods.Walk"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Periods.cross",
+      "kind": "def",
+      "file": "lean/Periods.lean",
+      "line": 26,
+      "dependencies": [
+        "Periods.Step",
+        "Periods.Walk",
+        "Periods.sy"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Periods.catX",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 30,
+      "dependencies": [
+        "Periods.Step",
+        "Periods.Walk",
+        "Periods.sx"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.catY",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 35,
+      "dependencies": [
+        "Periods.Step",
+        "Periods.Walk",
+        "Periods.sy"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.catCross",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 40,
+      "dependencies": [
+        "Periods.Step",
+        "Periods.Walk",
+        "Periods.catY",
+        "Periods.cross",
+        "Periods.sx",
+        "Periods.sy"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.Red",
+      "kind": "inductive",
+      "file": "lean/Periods.lean",
+      "line": 48,
+      "dependencies": [
+        "Periods.Walk"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.preserve",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 55,
+      "dependencies": [
+        "Periods.Red",
+        "Periods.Step",
+        "Periods.Walk",
+        "Periods.catCross",
+        "Periods.catX",
+        "Periods.catY",
+        "Periods.cross",
+        "Periods.inv",
+        "Periods.sx",
+        "Periods.sy"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.commute",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 68,
+      "dependencies": [
+        "Periods.Red",
+        "Periods.Step",
+        "Periods.Walk",
+        "Periods.catCross",
+        "Periods.cross",
+        "Periods.preserve",
+        "Periods.sx",
+        "Periods.sy"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.net",
+      "kind": "def",
+      "file": "lean/Periods.lean",
+      "line": 76,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Periods.uses",
+      "kind": "def",
+      "file": "lean/Periods.lean",
+      "line": 77,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Periods.point",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 79,
+      "dependencies": [
+        "Periods.net",
+        "Periods.uses"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.length_bound",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 83,
+      "dependencies": [
+        "Periods.net",
+        "Periods.point",
+        "Periods.uses"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.no_cancellation",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 91,
+      "dependencies": [
+        "Periods.length_bound",
+        "Periods.net",
+        "Periods.point",
+        "Periods.uses"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Periods.saturation",
+      "kind": "theorem",
+      "file": "lean/Periods.lean",
+      "line": 109,
+      "dependencies": [
+        "Periods.length_bound",
+        "Periods.net",
+        "Periods.no_cancellation",
+        "Periods.uses"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.Blocks",
+      "kind": "structure",
+      "file": "lean/Projection.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Projection.Best",
+      "kind": "def",
+      "file": "lean/Projection.lean",
+      "line": 13,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Projection.exists_best",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 16,
+      "dependencies": [
+        "Projection.Best"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.nonempty",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 39,
+      "dependencies": [
+        "Projection.Blocks"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.rep",
+      "kind": "def",
+      "file": "lean/Projection.lean",
+      "line": 44,
+      "dependencies": [
+        "Projection.Best",
+        "Projection.Blocks"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.minimal",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 47,
+      "dependencies": [
+        "Projection.Best",
+        "Projection.Blocks",
+        "Projection.exists_best",
+        "Projection.nonempty",
+        "Projection.rep"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.same_rep",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 50,
+      "dependencies": [
+        "Projection.Best",
+        "Projection.Blocks",
+        "Projection.rep"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.phi",
+      "kind": "def",
+      "file": "lean/Projection.lean",
+      "line": 57,
+      "dependencies": [
+        "Projection.Blocks",
+        "Projection.rep"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.on_word",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 60,
+      "dependencies": [
+        "Projection.Blocks",
+        "Projection.minimal",
+        "Projection.phi",
+        "Projection.rep",
+        "Projection.same_rep"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.retract",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 79,
+      "dependencies": [
+        "Projection.Blocks",
+        "Projection.on_word",
+        "Projection.phi"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.count_phi",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 83,
+      "dependencies": [
+        "Projection.Blocks",
+        "Projection.minimal",
+        "Projection.phi",
+        "Projection.rep",
+        "Projection.same_rep"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.count_map",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 99,
+      "dependencies": [
+        "Projection.Blocks",
+        "Projection.count_phi",
+        "Projection.phi",
+        "Projection.rep"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.whole",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 107,
+      "dependencies": [
+        "Projection.Blocks",
+        "Projection.phi",
+        "Projection.rep"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.trim",
+      "kind": "def",
+      "file": "lean/Projection.lean",
+      "line": 119,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.trim_mem",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 123,
+      "dependencies": [
+        "Projection.trim"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.trim_ok",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 146,
+      "dependencies": [
+        "Projection.trim"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.map_flat",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 166,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Projection.Parses",
+      "kind": "def",
+      "file": "lean/Projection.lean",
+      "line": 172,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Projection.dominates",
+      "kind": "theorem",
+      "file": "lean/Projection.lean",
+      "line": 175,
+      "dependencies": [
+        "Projection.Blocks",
+        "Projection.Parses",
+        "Projection.count_map",
+        "Projection.map_flat",
+        "Projection.minimal",
+        "Projection.phi",
+        "Projection.rep",
+        "Projection.retract",
+        "Projection.trim",
+        "Projection.trim_mem",
+        "Projection.trim_ok",
+        "Projection.whole"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Separation.Wins",
+      "kind": "def",
+      "file": "lean/Separation.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Separation.midpoint",
+      "kind": "theorem",
+      "file": "lean/Separation.lean",
+      "line": 12,
+      "dependencies": [
+        "Separation.Wins"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Separation.disjoint",
+      "kind": "theorem",
+      "file": "lean/Separation.lean",
+      "line": 25,
+      "dependencies": [
+        "Separation.Wins",
+        "Separation.midpoint"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Separation.differentValue",
+      "kind": "theorem",
+      "file": "lean/Separation.lean",
+      "line": 44,
+      "dependencies": [
+        "Separation.Wins"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Separation.injective_states",
+      "kind": "theorem",
+      "file": "lean/Separation.lean",
+      "line": 64,
+      "dependencies": [
+        "Separation.Wins"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Separation.center_suffix",
+      "kind": "theorem",
+      "file": "lean/Separation.lean",
+      "line": 77,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Sessions.need",
+      "kind": "def",
+      "file": "lean/Sessions.lean",
+      "line": 9,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Sessions.grow",
+      "kind": "theorem",
+      "file": "lean/Sessions.lean",
+      "line": 11,
+      "dependencies": [
+        "Sessions.need"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Sessions.total",
+      "kind": "def",
+      "file": "lean/Sessions.lean",
+      "line": 20,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Sessions.bound",
+      "kind": "theorem",
+      "file": "lean/Sessions.lean",
+      "line": 26,
+      "dependencies": [
+        "Sessions.grow",
+        "Sessions.need",
+        "Sessions.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Sessions.plan",
+      "kind": "def",
+      "file": "lean/Sessions.lean",
+      "line": 37,
+      "dependencies": [
+        "Sessions.need"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Sessions.attain",
+      "kind": "theorem",
+      "file": "lean/Sessions.lean",
+      "line": 39,
+      "dependencies": [
+        "Sessions.grow",
+        "Sessions.need",
+        "Sessions.plan",
+        "Sessions.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Sessions.bit",
+      "kind": "theorem",
+      "file": "lean/Sessions.lean",
+      "line": 46,
+      "dependencies": [
+        "Sessions.attain",
+        "Sessions.need",
+        "Sessions.plan",
+        "Sessions.total"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Sessions.monotone",
+      "kind": "theorem",
+      "file": "lean/Sessions.lean",
+      "line": 52,
+      "dependencies": [
+        "Sessions.grow",
+        "Sessions.need"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Sessions.balance",
+      "kind": "theorem",
+      "file": "lean/Sessions.lean",
+      "line": 63,
+      "dependencies": [
+        "Sessions.grow",
+        "Sessions.monotone",
+        "Sessions.need"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.binom",
+      "kind": "def",
+      "file": "lean/Traces.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Traces.empty",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 14,
+      "dependencies": [
+        "Traces.binom"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.adjacent",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 24,
+      "dependencies": [
+        "Traces.binom"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.total",
+      "kind": "def",
+      "file": "lean/Traces.lean",
+      "line": 42,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Traces.succ",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 46,
+      "dependencies": [
+        "Traces.total"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Traces.split",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 48,
+      "dependencies": [
+        "Traces.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.plus",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 56,
+      "dependencies": [
+        "Traces.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.scale",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 62,
+      "dependencies": [
+        "Traces.total"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.mono",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 68,
+      "dependencies": [
+        "Traces.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.sum_binom",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 74,
+      "dependencies": [
+        "Traces.binom",
+        "Traces.empty",
+        "Traces.plus",
+        "Traces.split",
+        "Traces.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.term",
+      "kind": "def",
+      "file": "lean/Traces.lean",
+      "line": 88,
+      "dependencies": [
+        "Traces.binom"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Traces.step",
+      "kind": "def",
+      "file": "lean/Traces.lean",
+      "line": 91,
+      "dependencies": [
+        "Traces.term",
+        "Traces.total"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Traces.Weights",
+      "kind": "structure",
+      "file": "lean/Traces.lean",
+      "line": 94,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Traces.one",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 100,
+      "dependencies": [
+        "Traces.Weights",
+        "Traces.adjacent",
+        "Traces.binom",
+        "Traces.term"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.one_step",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 128,
+      "dependencies": [
+        "Traces.Weights",
+        "Traces.binom",
+        "Traces.empty",
+        "Traces.mono",
+        "Traces.one",
+        "Traces.scale",
+        "Traces.split",
+        "Traces.step",
+        "Traces.succ",
+        "Traces.sum_binom",
+        "Traces.term",
+        "Traces.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.mass",
+      "kind": "def",
+      "file": "lean/Traces.lean",
+      "line": 165,
+      "dependencies": [
+        "Traces.step"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Traces.cost",
+      "kind": "def",
+      "file": "lean/Traces.lean",
+      "line": 168,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Traces.all_steps",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 170,
+      "dependencies": [
+        "Traces.Weights",
+        "Traces.binom",
+        "Traces.cost",
+        "Traces.mass",
+        "Traces.mono",
+        "Traces.one_step",
+        "Traces.scale",
+        "Traces.step",
+        "Traces.term",
+        "Traces.total"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Traces.trace_bound",
+      "kind": "theorem",
+      "file": "lean/Traces.lean",
+      "line": 198,
+      "dependencies": [
+        "Traces.Weights",
+        "Traces.all_steps",
+        "Traces.cost",
+        "Traces.mass"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.Row",
+      "kind": "abbrev",
+      "file": "lean/Width.lean",
+      "line": 6,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.Family",
+      "kind": "abbrev",
+      "file": "lean/Width.lean",
+      "line": 7,
+      "dependencies": [
+        "Width.Row"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.Adj",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 9,
+      "dependencies": [
+        "Width.Row"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.Edge",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 12,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Family",
+        "Width.Row"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.DegreeLE",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 14,
+      "dependencies": [
+        "Width.Edge",
+        "Width.Family"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.Covered",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 17,
+      "dependencies": [
+        "Width.Family",
+        "Width.Row"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.first",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 21,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Row"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.transfer",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 31,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Covered",
+        "Width.DegreeLE",
+        "Width.Edge",
+        "Width.Family",
+        "Width.Row",
+        "Width.first"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.sufficient",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 54,
+      "dependencies": [
+        "Width.Covered",
+        "Width.DegreeLE",
+        "Width.Edge",
+        "Width.Family",
+        "Width.transfer"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.full",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 64,
+      "dependencies": [
+        "Width.Family",
+        "Width.Row"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.minus",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 65,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Family",
+        "Width.Row",
+        "Width.full"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.missing",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 67,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.blind",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 82,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Covered",
+        "Width.Row",
+        "Width.full",
+        "Width.minus",
+        "Width.missing"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.bounded",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 106,
+      "dependencies": [
+        "Width.Adj",
+        "Width.DegreeLE",
+        "Width.Edge",
+        "Width.Family",
+        "Width.Row",
+        "Width.full"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.necessary",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 115,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Covered",
+        "Width.DegreeLE",
+        "Width.Edge",
+        "Width.Family",
+        "Width.Row",
+        "Width.blind",
+        "Width.bounded",
+        "Width.full",
+        "Width.minus"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.Query",
+      "kind": "abbrev",
+      "file": "lean/Width.lean",
+      "line": 132,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.Holds",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 134,
+      "dependencies": [
+        "Width.Query",
+        "Width.Row"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.both",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 137,
+      "dependencies": [
+        "Width.Holds",
+        "Width.Query",
+        "Width.Row"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.forbid",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 141,
+      "dependencies": [
+        "Width.Query"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.forbidden",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 144,
+      "dependencies": [
+        "Width.Holds",
+        "Width.Query",
+        "Width.Row",
+        "Width.forbid"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.forbid_len",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 152,
+      "dependencies": [
+        "Width.forbid"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.edge_guard",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 159,
+      "dependencies": [
+        "Width.Adj",
+        "Width.DegreeLE",
+        "Width.Edge",
+        "Width.Family",
+        "Width.Holds",
+        "Width.Query",
+        "Width.Row",
+        "Width.both",
+        "Width.first",
+        "Width.forbid",
+        "Width.forbid_len",
+        "Width.forbidden"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.Chain",
+      "kind": "def",
+      "file": "lean/Width.lean",
+      "line": 211,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.forward",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 215,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Chain",
+        "Width.Edge",
+        "Width.Family",
+        "Width.Row"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "Width.path_guard",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 223,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Chain",
+        "Width.DegreeLE",
+        "Width.Edge",
+        "Width.Family",
+        "Width.Holds",
+        "Width.Query",
+        "Width.Row",
+        "Width.both",
+        "Width.edge_guard",
+        "Width.forward"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Width.factor_query",
+      "kind": "theorem",
+      "file": "lean/Width.lean",
+      "line": 244,
+      "dependencies": [
+        "Width.Adj",
+        "Width.Chain",
+        "Width.DegreeLE",
+        "Width.Edge",
+        "Width.Family",
+        "Width.Holds",
+        "Width.Query",
+        "Width.Row",
+        "Width.both",
+        "Width.path_guard"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.ClosedCovers.Model",
+      "kind": "structure",
+      "file": "independent/ClosedCovers.lean",
+      "line": 14,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.Reachable",
+      "kind": "inductive",
+      "file": "independent/ClosedCovers.lean",
+      "line": 25,
+      "dependencies": [
+        "SSM.ClosedCovers.Model"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.Machine",
+      "kind": "structure",
+      "file": "independent/ClosedCovers.lean",
+      "line": 29,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.Runs",
+      "kind": "inductive",
+      "file": "independent/ClosedCovers.lean",
+      "line": 34,
+      "dependencies": [
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.Implements",
+      "kind": "structure",
+      "file": "independent/ClosedCovers.lean",
+      "line": 39,
+      "dependencies": [
+        "SSM.ClosedCovers.Model"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.Cover",
+      "kind": "structure",
+      "file": "independent/ClosedCovers.lean",
+      "line": 43,
+      "dependencies": [
+        "SSM.ClosedCovers.Model"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.runs_reachable",
+      "kind": "theorem",
+      "file": "independent/ClosedCovers.lean",
+      "line": 51,
+      "dependencies": [
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Reachable",
+        "SSM.ClosedCovers.Runs"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.reachable_has_label",
+      "kind": "theorem",
+      "file": "independent/ClosedCovers.lean",
+      "line": 57,
+      "dependencies": [
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Reachable",
+        "SSM.ClosedCovers.Runs"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.coverOf",
+      "kind": "def",
+      "file": "independent/ClosedCovers.lean",
+      "line": 65,
+      "dependencies": [
+        "SSM.ClosedCovers.Cover",
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Reachable",
+        "SSM.ClosedCovers.Runs",
+        "SSM.ClosedCovers.reachable_has_label"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.machineOf",
+      "kind": "def",
+      "file": "independent/ClosedCovers.lean",
+      "line": 87,
+      "dependencies": [
+        "SSM.ClosedCovers.Cover",
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Reachable"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.ClosedCovers.machineOf_invariant",
+      "kind": "theorem",
+      "file": "independent/ClosedCovers.lean",
+      "line": 95,
+      "dependencies": [
+        "SSM.ClosedCovers.Cover",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Reachable",
+        "SSM.ClosedCovers.Runs",
+        "SSM.ClosedCovers.machineOf",
+        "SSM.ClosedCovers.runs_reachable"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.ClosedCovers.machineOf_correct",
+      "kind": "theorem",
+      "file": "independent/ClosedCovers.lean",
+      "line": 102,
+      "dependencies": [
+        "SSM.ClosedCovers.Cover",
+        "SSM.ClosedCovers.Implements",
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Reachable",
+        "SSM.ClosedCovers.Runs",
+        "SSM.ClosedCovers.machineOf",
+        "SSM.ClosedCovers.machineOf_invariant",
+        "SSM.ClosedCovers.runs_reachable"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.ClosedCovers.lemma1_closed_covers",
+      "kind": "theorem",
+      "file": "independent/ClosedCovers.lean",
+      "line": 115,
+      "dependencies": [
+        "SSM.ClosedCovers.Cover",
+        "SSM.ClosedCovers.Implements",
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Runs",
+        "SSM.ClosedCovers.coverOf",
+        "SSM.ClosedCovers.machineOf_correct"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.ClosedCovers.same_label_after_update",
+      "kind": "theorem",
+      "file": "independent/ClosedCovers.lean",
+      "line": 124,
+      "dependencies": [
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Runs"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FixedTable.Fraction",
+      "kind": "structure",
+      "file": "independent/FixedTable.lean",
+      "line": 8,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "FixedTable.entry",
+      "kind": "def",
+      "file": "independent/FixedTable.lean",
+      "line": 13,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.oneFits",
+      "kind": "def",
+      "file": "independent/FixedTable.lean",
+      "line": 20,
+      "dependencies": [
+        "FixedTable.Fraction",
+        "FixedTable.entry"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.specified_one",
+      "kind": "theorem",
+      "file": "independent/FixedTable.lean",
+      "line": 26,
+      "dependencies": [
+        "FixedTable.entry"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.no_rectangle",
+      "kind": "theorem",
+      "file": "independent/FixedTable.lean",
+      "line": 28,
+      "dependencies": [
+        "FixedTable.entry"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.no_one_factor",
+      "kind": "theorem",
+      "file": "independent/FixedTable.lean",
+      "line": 33,
+      "dependencies": [
+        "FixedTable.Fraction",
+        "FixedTable.entry",
+        "FixedTable.oneFits"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.u",
+      "kind": "def",
+      "file": "independent/FixedTable.lean",
+      "line": 78,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.v",
+      "kind": "def",
+      "file": "independent/FixedTable.lean",
+      "line": 79,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.completed",
+      "kind": "def",
+      "file": "independent/FixedTable.lean",
+      "line": 81,
+      "dependencies": [
+        "FixedTable.u",
+        "FixedTable.v"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.completion_fits",
+      "kind": "theorem",
+      "file": "independent/FixedTable.lean",
+      "line": 83,
+      "dependencies": [
+        "FixedTable.completed",
+        "FixedTable.entry"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "FixedTable.completion_two_factors",
+      "kind": "theorem",
+      "file": "independent/FixedTable.lean",
+      "line": 91,
+      "dependencies": [
+        "FixedTable.completed",
+        "FixedTable.u",
+        "FixedTable.v"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.Alphabet",
+      "kind": "structure",
+      "file": "advanced/Projected.lean",
+      "line": 14,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.value",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 25,
+      "dependencies": [
+        "SSM.Digits.Alphabet"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.interval",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 29,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.append_value",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 38,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.block_gap",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 44,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.interval",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.copies",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 86,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.Digits.copies_length",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 90,
+      "dependencies": [
+        "SSM.Digits.copies"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.amplify",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 95,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.append_value",
+        "SSM.Digits.copies",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.packing",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 105,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.amplify",
+        "SSM.Digits.block_gap",
+        "SSM.Digits.copies",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.snapshot_lower",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 128,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.copies",
+        "SSM.Digits.copies_length",
+        "SSM.Digits.packing",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.buffer",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 158,
+      "dependencies": [
+        "SSM.Digits.Alphabet"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.shift",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 161,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.online_buffer",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 164,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.buffer",
+        "SSM.Digits.shift"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.buffer_error",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 173,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.append_value",
+        "SSM.Digits.buffer",
+        "SSM.Digits.interval",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.optimal",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 193,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.buffer",
+        "SSM.Digits.buffer_error",
+        "SSM.Digits.online_buffer",
+        "SSM.Digits.shift",
+        "SSM.Digits.snapshot_lower",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.grid",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 210,
+      "dependencies": [
+        "SSM.Digits.Alphabet"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.state",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 238,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.projection",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 242,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.state",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.bit",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 250,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.bit_injective",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 253,
+      "dependencies": [
+        "SSM.Digits.bit"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.binary",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 265,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.bit",
+        "SSM.Digits.bit_injective",
+        "SSM.Digits.grid"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.grouped64",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 271,
+      "dependencies": [
+        "SSM.Digits.binary",
+        "SSM.Digits.optimal",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.oneHot",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 289,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.groupSum",
+      "kind": "def",
+      "file": "advanced/Projected.lean",
+      "line": 293,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.actual_cells",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 296,
+      "dependencies": [
+        "SSM.Digits.binary",
+        "SSM.Digits.bit",
+        "SSM.Digits.groupSum",
+        "SSM.Digits.oneHot",
+        "SSM.Digits.projection",
+        "SSM.Digits.state",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.bit_counts",
+      "kind": "theorem",
+      "file": "advanced/Projected.lean",
+      "line": 314,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.Var",
+      "kind": "abbrev",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 22,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.RankThreePolynomial.Entry",
+      "kind": "structure",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 23,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.RankThreePolynomial.Poly",
+      "kind": "abbrev",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 30,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Var"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.bilinear",
+      "kind": "def",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 32,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.residual",
+      "kind": "def",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 37,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.bilinear"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.feasibility",
+      "kind": "def",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 39,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.residual"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.evalQ",
+      "kind": "def",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 43,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.dot3",
+      "kind": "def",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 45,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.fits",
+      "kind": "def",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 48,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.dot3"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.assignment",
+      "kind": "def",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 51,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Var"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.eval_residual",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 54,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.evalQ",
+        "SSM.RankThreePolynomial.residual"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.eval_feasibility_nonneg",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 61,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.evalQ",
+        "SSM.RankThreePolynomial.feasibility",
+        "SSM.RankThreePolynomial.residual"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.zero_iff_residuals",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 69,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.evalQ",
+        "SSM.RankThreePolynomial.eval_feasibility_nonneg",
+        "SSM.RankThreePolynomial.feasibility",
+        "SSM.RankThreePolynomial.residual"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.residual_iff_entry",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 86,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.dot3",
+        "SSM.RankThreePolynomial.evalQ",
+        "SSM.RankThreePolynomial.eval_residual",
+        "SSM.RankThreePolynomial.residual"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.factorization_iff_rational_root",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 96,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.assignment",
+        "SSM.RankThreePolynomial.dot3",
+        "SSM.RankThreePolynomial.evalQ",
+        "SSM.RankThreePolynomial.feasibility",
+        "SSM.RankThreePolynomial.fits",
+        "SSM.RankThreePolynomial.residual",
+        "SSM.RankThreePolynomial.residual_iff_entry",
+        "SSM.RankThreePolynomial.zero_iff_residuals"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.sum_pad",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 111,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.factors_of_rank",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 131,
+      "dependencies": [
+        "SSM.RankThreePolynomial.dot3",
+        "SSM.RankThreePolynomial.sum_pad"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.rank_of_factors",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 157,
+      "dependencies": [
+        "SSM.RankThreePolynomial.dot3"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.sum_pad_general",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 168,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.matrix_factors_of_rank",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 188,
+      "dependencies": [
+        "SSM.RankThreePolynomial.sum_pad_general"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.matrix_rank_of_factors",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 213,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.RankThreeCompletion",
+      "kind": "def",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 223,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RankThreePolynomial.completion_iff_rational_root",
+      "kind": "theorem",
+      "file": "advanced/RankThreePolynomial.lean",
+      "line": 229,
+      "dependencies": [
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.RankThreeCompletion",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.dot3",
+        "SSM.RankThreePolynomial.evalQ",
+        "SSM.RankThreePolynomial.factorization_iff_rational_root",
+        "SSM.RankThreePolynomial.factors_of_rank",
+        "SSM.RankThreePolynomial.feasibility",
+        "SSM.RankThreePolynomial.fits",
+        "SSM.RankThreePolynomial.rank_of_factors"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.ClosedCovers.Together",
+      "kind": "inductive",
+      "file": "independent/Continuations.lean",
+      "line": 9,
+      "dependencies": [
+        "SSM.ClosedCovers.Model"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.continuation",
+      "kind": "theorem",
+      "file": "independent/Continuations.lean",
+      "line": 18,
+      "dependencies": [
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Runs",
+        "SSM.ClosedCovers.Together",
+        "SSM.ClosedCovers.same_label_after_update"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.common_answer",
+      "kind": "theorem",
+      "file": "independent/Continuations.lean",
+      "line": 27,
+      "dependencies": [
+        "SSM.ClosedCovers.Machine",
+        "SSM.ClosedCovers.Model",
+        "SSM.ClosedCovers.Runs",
+        "SSM.ClosedCovers.Together",
+        "SSM.ClosedCovers.continuation"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.ClosedCovers.pairwise_insufficient",
+      "kind": "theorem",
+      "file": "independent/Continuations.lean",
+      "line": 41,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.run",
+      "kind": "def",
+      "file": "independent/CycleDefect.lean",
+      "line": 10,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.score",
+      "kind": "def",
+      "file": "independent/CycleDefect.lean",
+      "line": 14,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.states",
+      "kind": "def",
+      "file": "independent/CycleDefect.lean",
+      "line": 18,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.run_append",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 22,
+      "dependencies": [
+        "SSM.CycleDefect.run"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.score_append",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 28,
+      "dependencies": [
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.score"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.states_length",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 34,
+      "dependencies": [
+        "SSM.CycleDefect.states"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.states_split",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 40,
+      "dependencies": [
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.states"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.suffix_simple",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 53,
+      "dependencies": [
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.states"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.AllCyclesZero",
+      "kind": "def",
+      "file": "independent/CycleDefect.lean",
+      "line": 60,
+      "dependencies": [
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.score"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.remove_cycles",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 63,
+      "dependencies": [
+        "SSM.CycleDefect.AllCyclesZero",
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.run_append",
+        "SSM.CycleDefect.score",
+        "SSM.CycleDefect.score_append",
+        "SSM.CycleDefect.states",
+        "SSM.CycleDefect.states_split",
+        "SSM.CycleDefect.suffix_simple"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.bounded_short",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 87,
+      "dependencies": [
+        "SSM.CycleDefect.score"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.zero_cycles_bounded",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 98,
+      "dependencies": [
+        "Past.length_le",
+        "SSM.CycleDefect.AllCyclesZero",
+        "SSM.CycleDefect.bounded_short",
+        "SSM.CycleDefect.remove_cycles",
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.score",
+        "SSM.CycleDefect.states",
+        "SSM.CycleDefect.states_length"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.repeatWord",
+      "kind": "def",
+      "file": "independent/CycleDefect.lean",
+      "line": 113,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.repeat_score",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 117,
+      "dependencies": [
+        "SSM.CycleDefect.repeatWord",
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.score",
+        "SSM.CycleDefect.score_append"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.bounded_zero_cycles",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 124,
+      "dependencies": [
+        "SSM.CycleDefect.AllCyclesZero",
+        "SSM.CycleDefect.repeatWord",
+        "SSM.CycleDefect.repeat_score",
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.score"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.pairStep",
+      "kind": "def",
+      "file": "independent/CycleDefect.lean",
+      "line": 145,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.pairWeight",
+      "kind": "def",
+      "file": "independent/CycleDefect.lean",
+      "line": 146,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.pair_score",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 148,
+      "dependencies": [
+        "SSM.CycleDefect.pairStep",
+        "SSM.CycleDefect.pairWeight",
+        "SSM.CycleDefect.score"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.defect_eq",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 154,
+      "dependencies": [
+        "SSM.CycleDefect.pairStep",
+        "SSM.CycleDefect.pairWeight",
+        "SSM.CycleDefect.pair_score",
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.score",
+        "SSM.CycleDefect.score_append"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.CycleDefect.DefectBounded",
+      "kind": "def",
+      "file": "independent/CycleDefect.lean",
+      "line": 161,
+      "dependencies": [
+        "SSM.CycleDefect.score"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.CycleDefect.defect_iff_pair_cycles",
+      "kind": "theorem",
+      "file": "independent/CycleDefect.lean",
+      "line": 168,
+      "dependencies": [
+        "SSM.CycleDefect.AllCyclesZero",
+        "SSM.CycleDefect.DefectBounded",
+        "SSM.CycleDefect.bounded_zero_cycles",
+        "SSM.CycleDefect.defect_eq",
+        "SSM.CycleDefect.pairStep",
+        "SSM.CycleDefect.pairWeight",
+        "SSM.CycleDefect.pair_score",
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.score",
+        "SSM.CycleDefect.zero_cycles_bounded"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedKernel.finite_control_obstruction",
+      "kind": "theorem",
+      "file": "independent/FixedKernel.lean",
+      "line": 11,
+      "dependencies": [
+        "Past.length_le"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedKernel.Vector",
+      "kind": "abbrev",
+      "file": "independent/FixedKernel.lean",
+      "line": 32,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.FixedKernel.line",
+      "kind": "def",
+      "file": "independent/FixedKernel.lean",
+      "line": 34,
+      "dependencies": [
+        "SSM.FixedKernel.Vector"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.FixedKernel.InDomain",
+      "kind": "def",
+      "file": "independent/FixedKernel.lean",
+      "line": 36,
+      "dependencies": [
+        "SSM.FixedKernel.Vector"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.FixedKernel.positive_segment",
+      "kind": "theorem",
+      "file": "independent/FixedKernel.lean",
+      "line": 41,
+      "dependencies": [
+        "SSM.FixedKernel.InDomain",
+        "SSM.FixedKernel.Vector",
+        "SSM.FixedKernel.line"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedKernel.fixed_kernel_obstruction",
+      "kind": "theorem",
+      "file": "independent/FixedKernel.lean",
+      "line": 65,
+      "dependencies": [
+        "Past.length_le",
+        "SSM.FixedKernel.InDomain",
+        "SSM.FixedKernel.Vector",
+        "SSM.FixedKernel.line",
+        "SSM.FixedKernel.positive_segment"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Residues.decode",
+      "kind": "def",
+      "file": "independent/Residues.lean",
+      "line": 7,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.Residues.decode_exact",
+      "kind": "theorem",
+      "file": "independent/Residues.lean",
+      "line": 11,
+      "dependencies": [
+        "SSM.Residues.decode"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Residues.unique_in_interval",
+      "kind": "theorem",
+      "file": "independent/Residues.lean",
+      "line": 17,
+      "dependencies": [
+        "SSM.Residues.decode",
+        "SSM.Residues.decode_exact"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Residues.update_residue",
+      "kind": "theorem",
+      "file": "independent/Residues.lean",
+      "line": 21,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Residues.endpoint_column",
+      "kind": "theorem",
+      "file": "independent/Residues.lean",
+      "line": 29,
+      "dependencies": [
+        "Interaction.Score",
+        "Interaction.prefixSum",
+        "Interaction.rectangle",
+        "Interaction.telescope"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Residues.endpoint_reconstruction",
+      "kind": "theorem",
+      "file": "independent/Residues.lean",
+      "line": 42,
+      "dependencies": [
+        "Interaction.Score",
+        "Interaction.prefixSum",
+        "Interaction.rectangle",
+        "SSM.Residues.endpoint_column"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.Connected",
+      "kind": "def",
+      "file": "advanced/Certificates.lean",
+      "line": 11,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.Certificates.Pair",
+      "kind": "abbrev",
+      "file": "advanced/Certificates.lean",
+      "line": 12,
+      "dependencies": [
+        "Past.Block"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.Certificates.Edge",
+      "kind": "abbrev",
+      "file": "advanced/Certificates.lean",
+      "line": 13,
+      "dependencies": [
+        "SSM.Certificates.Pair"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.Certificates.gap",
+      "kind": "def",
+      "file": "advanced/Certificates.lean",
+      "line": 15,
+      "dependencies": [
+        "Past.Block",
+        "SSM.Certificates.Pair"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.next",
+      "kind": "def",
+      "file": "advanced/Certificates.lean",
+      "line": 17,
+      "dependencies": [
+        "Past.Block",
+        "SSM.Certificates.Pair"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.harmonic",
+      "kind": "theorem",
+      "file": "advanced/Certificates.lean",
+      "line": 22,
+      "dependencies": [
+        "Past.Block",
+        "SSM.Certificates.Connected",
+        "SSM.Certificates.Pair",
+        "SSM.Certificates.gap",
+        "SSM.Certificates.next"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.diff",
+      "kind": "def",
+      "file": "advanced/Certificates.lean",
+      "line": 49,
+      "dependencies": [
+        "Past.Block",
+        "SSM.Certificates.Edge",
+        "SSM.Certificates.Pair"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.Certificates.boundary",
+      "kind": "def",
+      "file": "advanced/Certificates.lean",
+      "line": 52,
+      "dependencies": [
+        "Past.Block",
+        "SSM.Certificates.Edge",
+        "SSM.Certificates.Pair"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.single_lc",
+      "kind": "theorem",
+      "file": "advanced/Certificates.lean",
+      "line": 56,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.factor",
+      "kind": "theorem",
+      "file": "advanced/Certificates.lean",
+      "line": 65,
+      "dependencies": [
+        "SSM.Certificates.single_lc"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.corrected",
+      "kind": "def",
+      "file": "advanced/Certificates.lean",
+      "line": 89,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.Certificates.Normal",
+      "kind": "def",
+      "file": "advanced/Certificates.lean",
+      "line": 92,
+      "dependencies": [
+        "SSM.Certificates.corrected"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.certificate_space",
+      "kind": "theorem",
+      "file": "advanced/Certificates.lean",
+      "line": 97,
+      "dependencies": [
+        "Past.Block",
+        "SSM.Certificates.Connected",
+        "SSM.Certificates.Edge",
+        "SSM.Certificates.Normal",
+        "SSM.Certificates.Pair",
+        "SSM.Certificates.boundary",
+        "SSM.Certificates.corrected",
+        "SSM.Certificates.diff",
+        "SSM.Certificates.factor",
+        "SSM.Certificates.gap",
+        "SSM.Certificates.harmonic",
+        "SSM.Certificates.next",
+        "SSM.Certificates.single_lc"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.system",
+      "kind": "def",
+      "file": "advanced/Certificates.lean",
+      "line": 147,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.system_injective",
+      "kind": "theorem",
+      "file": "advanced/Certificates.lean",
+      "line": 157,
+      "dependencies": [
+        "Past.Block",
+        "SSM.Certificates.Connected",
+        "SSM.Certificates.Pair",
+        "SSM.Certificates.gap",
+        "SSM.Certificates.harmonic",
+        "SSM.Certificates.next",
+        "SSM.Certificates.system"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Certificates.normalize",
+      "kind": "theorem",
+      "file": "advanced/Certificates.lean",
+      "line": 188,
+      "dependencies": [
+        "SSM.Certificates.Connected",
+        "SSM.Certificates.Normal",
+        "SSM.Certificates.corrected",
+        "SSM.Certificates.system",
+        "SSM.Certificates.system_injective"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.feasibleSize",
+      "kind": "def",
+      "file": "advanced/Scales.lean",
+      "line": 10,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.exact_scale",
+      "kind": "theorem",
+      "file": "advanced/Scales.lean",
+      "line": 15,
+      "dependencies": [
+        "SSM.Digits.Alphabet"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.achieves",
+      "kind": "theorem",
+      "file": "advanced/Scales.lean",
+      "line": 27,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.exact_scale",
+        "SSM.Digits.feasibleSize",
+        "SSM.Digits.optimal",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.adjacent",
+      "kind": "theorem",
+      "file": "advanced/Scales.lean",
+      "line": 41,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.achieves",
+        "SSM.Digits.exact_scale",
+        "SSM.Digits.feasibleSize",
+        "SSM.Digits.snapshot_lower",
+        "SSM.Digits.value"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Digits.bit_rate",
+      "kind": "theorem",
+      "file": "advanced/Scales.lean",
+      "line": 76,
+      "dependencies": [
+        "SSM.Digits.Alphabet",
+        "SSM.Digits.adjacent",
+        "SSM.Digits.feasibleSize"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RationalKernel.asRat",
+      "kind": "def",
+      "file": "advanced/RationalKernel.lean",
+      "line": 18,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RationalKernel.clear_denominators",
+      "kind": "theorem",
+      "file": "advanced/RationalKernel.lean",
+      "line": 20,
+      "dependencies": [
+        "SSM.RationalKernel.asRat"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RationalKernel.line_cast",
+      "kind": "theorem",
+      "file": "advanced/RationalKernel.lean",
+      "line": 41,
+      "dependencies": [
+        "SSM.FixedKernel.line",
+        "SSM.RationalKernel.asRat"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RationalKernel.kernel_inclusion",
+      "kind": "theorem",
+      "file": "advanced/RationalKernel.lean",
+      "line": 51,
+      "dependencies": [
+        "Past.length_le",
+        "SSM.FixedKernel.InDomain",
+        "SSM.FixedKernel.Vector",
+        "SSM.FixedKernel.line",
+        "SSM.FixedKernel.positive_segment",
+        "SSM.RationalKernel.asRat",
+        "SSM.RationalKernel.clear_denominators",
+        "SSM.RationalKernel.line_cast"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.RationalKernel.necessary_row_span",
+      "kind": "theorem",
+      "file": "advanced/RationalKernel.lean",
+      "line": 95,
+      "dependencies": [
+        "SSM.RationalKernel.asRat",
+        "SSM.RationalKernel.kernel_inclusion"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.Table",
+      "kind": "abbrev",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 18,
+      "dependencies": [],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.form",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 20,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.mask",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 25,
+      "dependencies": [
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.masked",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 28,
+      "dependencies": [
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.feasible",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 31,
+      "dependencies": [
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.row",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 34,
+      "dependencies": [
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.answer",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 36,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.feasible",
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.row",
+        "SSM.RationalKernel.asRat"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.mask_feasible",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 40,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.feasible",
+        "SSM.FixedMatrix.mask"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.mask_nonneg",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 46,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.mask"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.mask_form",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 51,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.mask",
+        "SSM.FixedMatrix.masked",
+        "SSM.RationalKernel.asRat"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.row_masked",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 58,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.masked",
+        "SSM.FixedMatrix.row"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.FixedValid",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 62,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.Completion",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 68,
+      "dependencies": [
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.CompletionRankLE",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 71,
+      "dependencies": [
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.form_basis",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 74,
+      "dependencies": [
+        "SSM.FixedMatrix.form"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.fixed_valid_completion",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 85,
+      "dependencies": [
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.FixedValid",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.feasible",
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.form_basis",
+        "SSM.FixedMatrix.mask",
+        "SSM.FixedMatrix.mask_feasible",
+        "SSM.FixedMatrix.mask_form",
+        "SSM.FixedMatrix.mask_nonneg",
+        "SSM.FixedMatrix.masked",
+        "SSM.FixedMatrix.row",
+        "SSM.FixedMatrix.row_masked",
+        "SSM.RankThreePolynomial.matrix_rank_of_factors",
+        "SSM.RationalKernel.asRat",
+        "SSM.RationalKernel.necessary_row_span"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.completion_fixed_valid",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 112,
+      "dependencies": [
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.FixedValid",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.feasible",
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.row",
+        "SSM.RankThreePolynomial.matrix_factors_of_rank",
+        "SSM.RationalKernel.asRat"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.fixed_summary_iff_completion",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 148,
+      "dependencies": [
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.FixedValid",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.completion_fixed_valid",
+        "SSM.FixedMatrix.fixed_valid_completion"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.entries",
+      "kind": "def",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 154,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.RankThreePolynomial.Entry"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.entry_membership",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 158,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.entries",
+        "SSM.RankThreePolynomial.Entry"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.listed",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 170,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.entries",
+        "SSM.RankThreePolynomial.Entry"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.completion_list_equiv",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 180,
+      "dependencies": [
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.entries",
+        "SSM.FixedMatrix.entry_membership",
+        "SSM.FixedMatrix.listed",
+        "SSM.RankThreePolynomial.Entry",
+        "SSM.RankThreePolynomial.RankThreeCompletion"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.FixedMatrix.three_counters_iff_rational_root",
+      "kind": "theorem",
+      "file": "advanced/FixedMatrix.lean",
+      "line": 196,
+      "dependencies": [
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.FixedValid",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.completion_list_equiv",
+        "SSM.FixedMatrix.entries",
+        "SSM.FixedMatrix.fixed_summary_iff_completion",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.RankThreeCompletion",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.completion_iff_rational_root",
+        "SSM.RankThreePolynomial.evalQ",
+        "SSM.RankThreePolynomial.feasibility"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.StreamingBridge.counts",
+      "kind": "def",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 14,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.StreamingBridge.canonical",
+      "kind": "def",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 16,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.StreamingBridge.canonical_count",
+      "kind": "theorem",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 19,
+      "dependencies": [
+        "SSM.StreamingBridge.canonical",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.StreamingBridge.updateSupport",
+      "kind": "def",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 37,
+      "dependencies": [],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.StreamingBridge.supportRun",
+      "kind": "def",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 39,
+      "dependencies": [
+        "SSM.StreamingBridge.updateSupport"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.StreamingBridge.update_support_correct",
+      "kind": "theorem",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 41,
+      "dependencies": [
+        "SSM.StreamingBridge.counts",
+        "SSM.StreamingBridge.supportRun",
+        "SSM.StreamingBridge.updateSupport"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.StreamingBridge.words_to_counts",
+      "kind": "theorem",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 55,
+      "dependencies": [
+        "SSM.FixedMatrix.FixedValid",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.canonical",
+        "SSM.StreamingBridge.canonical_count",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.StreamingBridge.StreamingValid",
+      "kind": "def",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 68,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.StreamingBridge.counter_update",
+      "kind": "theorem",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 73,
+      "dependencies": [
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.form_basis",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.StreamingBridge.streaming_summary_iff_completion",
+      "kind": "theorem",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 82,
+      "dependencies": [
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.feasible",
+        "SSM.FixedMatrix.fixed_valid_completion",
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.row",
+        "SSM.RankThreePolynomial.matrix_factors_of_rank",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.StreamingValid",
+        "SSM.StreamingBridge.counts",
+        "SSM.StreamingBridge.supportRun",
+        "SSM.StreamingBridge.updateSupport",
+        "SSM.StreamingBridge.update_support_correct",
+        "SSM.StreamingBridge.words_to_counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.StreamingBridge.streaming_three_counters_iff_rational_root",
+      "kind": "theorem",
+      "file": "advanced/StreamingBridge.lean",
+      "line": 131,
+      "dependencies": [
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.completion_list_equiv",
+        "SSM.FixedMatrix.entries",
+        "SSM.RankThreePolynomial.Poly",
+        "SSM.RankThreePolynomial.RankThreeCompletion",
+        "SSM.RankThreePolynomial.Var",
+        "SSM.RankThreePolynomial.completion_iff_rational_root",
+        "SSM.RankThreePolynomial.evalQ",
+        "SSM.RankThreePolynomial.feasibility",
+        "SSM.StreamingBridge.StreamingValid",
+        "SSM.StreamingBridge.streaming_summary_iff_completion"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.VectorDefect.path",
+      "kind": "def",
+      "file": "advanced/VectorDefect.lean",
+      "line": 14,
+      "dependencies": [
+        "SSM.RationalKernel.asRat"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.VectorDefect.D",
+      "kind": "def",
+      "file": "advanced/VectorDefect.lean",
+      "line": 18,
+      "dependencies": [
+        "SSM.CycleDefect.pairStep",
+        "SSM.CycleDefect.run",
+        "SSM.VectorDefect.path"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.VectorDefect.Bounded",
+      "kind": "def",
+      "file": "advanced/VectorDefect.lean",
+      "line": 22,
+      "dependencies": [
+        "SSM.FixedMatrix.form",
+        "SSM.VectorDefect.path"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.VectorDefect.weight",
+      "kind": "def",
+      "file": "advanced/VectorDefect.lean",
+      "line": 26,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.VectorDefect.scaled",
+      "kind": "theorem",
+      "file": "advanced/VectorDefect.lean",
+      "line": 28,
+      "dependencies": [
+        "SSM.CycleDefect.score",
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat",
+        "SSM.VectorDefect.path",
+        "SSM.VectorDefect.weight"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.VectorDefect.bounded_iff",
+      "kind": "theorem",
+      "file": "advanced/VectorDefect.lean",
+      "line": 45,
+      "dependencies": [
+        "SSM.CycleDefect.DefectBounded",
+        "SSM.CycleDefect.score",
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat",
+        "SSM.VectorDefect.Bounded",
+        "SSM.VectorDefect.path",
+        "SSM.VectorDefect.scaled",
+        "SSM.VectorDefect.weight"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.VectorDefect.cycles_iff",
+      "kind": "theorem",
+      "file": "advanced/VectorDefect.lean",
+      "line": 69,
+      "dependencies": [
+        "SSM.CycleDefect.AllCyclesZero",
+        "SSM.CycleDefect.pairStep",
+        "SSM.CycleDefect.pairWeight",
+        "SSM.CycleDefect.pair_score",
+        "SSM.CycleDefect.run",
+        "SSM.CycleDefect.score",
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat",
+        "SSM.VectorDefect.D",
+        "SSM.VectorDefect.path",
+        "SSM.VectorDefect.scaled",
+        "SSM.VectorDefect.weight"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.VectorDefect.run_fold",
+      "kind": "theorem",
+      "file": "advanced/VectorDefect.lean",
+      "line": 87,
+      "dependencies": [
+        "SSM.CycleDefect.run"
+      ],
+      "transitive_axioms": []
+    },
+    {
+      "name": "SSM.VectorDefect.bounded_iff_annihilates",
+      "kind": "theorem",
+      "file": "advanced/VectorDefect.lean",
+      "line": 93,
+      "dependencies": [
+        "SSM.Certificates.Connected",
+        "SSM.CycleDefect.AllCyclesZero",
+        "SSM.CycleDefect.DefectBounded",
+        "SSM.CycleDefect.defect_iff_pair_cycles",
+        "SSM.CycleDefect.pairStep",
+        "SSM.CycleDefect.pairWeight",
+        "SSM.CycleDefect.run",
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat",
+        "SSM.RationalKernel.clear_denominators",
+        "SSM.VectorDefect.Bounded",
+        "SSM.VectorDefect.D",
+        "SSM.VectorDefect.bounded_iff",
+        "SSM.VectorDefect.cycles_iff",
+        "SSM.VectorDefect.run_fold",
+        "SSM.VectorDefect.weight"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.words",
+      "kind": "def",
+      "file": "advanced/Growth.lean",
+      "line": 13,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.mem_words",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 17,
+      "dependencies": [
+        "SSM.Growth.words"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.reached",
+      "kind": "def",
+      "file": "advanced/Growth.lean",
+      "line": 22,
+      "dependencies": [
+        "SSM.Growth.words"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.decoded_le",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 26,
+      "dependencies": [
+        "SSM.Growth.mem_words",
+        "SSM.Growth.reached",
+        "SSM.Growth.words"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.totals",
+      "kind": "def",
+      "file": "advanced/Growth.lean",
+      "line": 35,
+      "dependencies": [
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.totals_append",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 38,
+      "dependencies": [
+        "SSM.FixedMatrix.form",
+        "SSM.Growth.totals",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.totals_nil",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 46,
+      "dependencies": [
+        "SSM.FixedMatrix.form",
+        "SSM.Growth.totals",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.totals_copies",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 51,
+      "dependencies": [
+        "SSM.FixedMatrix.form",
+        "SSM.Growth.totals",
+        "SSM.Growth.totals_append",
+        "SSM.Growth.totals_nil",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counter_update",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.box_word",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 64,
+      "dependencies": [
+        "SSM.Growth.totals",
+        "SSM.Growth.totals_append",
+        "SSM.Growth.totals_copies",
+        "SSM.Growth.totals_nil"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.box_lower",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 79,
+      "dependencies": [
+        "SSM.Growth.box_word",
+        "SSM.Growth.mem_words",
+        "SSM.Growth.reached",
+        "SSM.Growth.totals",
+        "SSM.Growth.words"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.vector_lower",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 114,
+      "dependencies": [
+        "SSM.Growth.box_lower",
+        "SSM.Growth.reached",
+        "SSM.Growth.totals"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.row_codes",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 128,
+      "dependencies": [
+        "SSM.FixedMatrix.form",
+        "SSM.RationalKernel.asRat",
+        "SSM.RationalKernel.clear_denominators",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.vector_upper",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 161,
+      "dependencies": [
+        "SSM.FixedMatrix.form",
+        "SSM.Growth.mem_words",
+        "SSM.Growth.reached",
+        "SSM.Growth.row_codes",
+        "SSM.Growth.totals",
+        "SSM.Growth.words",
+        "SSM.RankThreePolynomial.matrix_factors_of_rank",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.configurations",
+      "kind": "def",
+      "file": "advanced/Growth.lean",
+      "line": 195,
+      "dependencies": [
+        "SSM.Growth.totals"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.fixed_growth",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 198,
+      "dependencies": [
+        "SSM.Growth.configurations",
+        "SSM.Growth.decoded_le",
+        "SSM.Growth.reached",
+        "SSM.Growth.totals",
+        "SSM.Growth.vector_lower",
+        "SSM.Growth.vector_upper",
+        "SSM.Growth.words"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.valid_rank",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 218,
+      "dependencies": [
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.fixed_valid_completion",
+        "SSM.FixedMatrix.form",
+        "SSM.Growth.totals",
+        "SSM.RankThreePolynomial.matrix_factors_of_rank",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts",
+        "SSM.StreamingBridge.words_to_counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.LeastRank",
+      "kind": "def",
+      "file": "advanced/Growth.lean",
+      "line": 238,
+      "dependencies": [
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.least_exists",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 241,
+      "dependencies": [
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.row",
+        "SSM.Growth.LeastRank"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.best_fixed",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 249,
+      "dependencies": [
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.form",
+        "SSM.Growth.LeastRank",
+        "SSM.Growth.configurations",
+        "SSM.Growth.fixed_growth",
+        "SSM.Growth.reached",
+        "SSM.Growth.totals",
+        "SSM.Growth.valid_rank",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.StreamingValid",
+        "SSM.StreamingBridge.counts",
+        "SSM.StreamingBridge.streaming_summary_iff_completion"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Growth.history_iff_online",
+      "kind": "theorem",
+      "file": "advanced/Growth.lean",
+      "line": 265,
+      "dependencies": [
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.FixedMatrix.fixed_valid_completion",
+        "SSM.FixedMatrix.form",
+        "SSM.Growth.totals",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.StreamingValid",
+        "SSM.StreamingBridge.counts",
+        "SSM.StreamingBridge.streaming_summary_iff_completion",
+        "SSM.StreamingBridge.words_to_counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.active",
+      "kind": "def",
+      "file": "advanced/Adaptive.lean",
+      "line": 11,
+      "dependencies": [
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.block",
+      "kind": "def",
+      "file": "advanced/Adaptive.lean",
+      "line": 14,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.row"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.q",
+      "kind": "def",
+      "file": "advanced/Adaptive.lean",
+      "line": 17,
+      "dependencies": [
+        "SSM.Adaptive.block",
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.rectangle",
+      "kind": "def",
+      "file": "advanced/Adaptive.lean",
+      "line": 19,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.row"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.rectangle_le",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 22,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.Adaptive.block",
+        "SSM.Adaptive.q",
+        "SSM.Adaptive.rectangle",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.row"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.pad_rank",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 36,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.Adaptive.block",
+        "SSM.Adaptive.rectangle",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.row"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.q_attained",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 68,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.Adaptive.block",
+        "SSM.Adaptive.pad_rank",
+        "SSM.Adaptive.q",
+        "SSM.Adaptive.rectangle",
+        "SSM.Adaptive.rectangle_le",
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.profile",
+      "kind": "def",
+      "file": "advanced/Adaptive.lean",
+      "line": 77,
+      "dependencies": [
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.step",
+      "kind": "def",
+      "file": "advanced/Adaptive.lean",
+      "line": 79,
+      "dependencies": [
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.feasible_iff",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 82,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.feasible",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.profile_step",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 86,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.Adaptive.profile",
+        "SSM.Adaptive.step",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.feasible",
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.row",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counter_update",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.online",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 95,
+      "dependencies": [
+        "SSM.Adaptive.profile",
+        "SSM.Adaptive.profile_step",
+        "SSM.Adaptive.step",
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.keep",
+      "kind": "def",
+      "file": "advanced/Adaptive.lean",
+      "line": 101,
+      "dependencies": [],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.block_value",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 103,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.Adaptive.block",
+        "SSM.Adaptive.feasible_iff",
+        "SSM.Adaptive.keep",
+        "SSM.Adaptive.profile",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.feasible",
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.row",
+        "SSM.Growth.totals",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.adaptive_lower",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 125,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.Adaptive.block",
+        "SSM.Adaptive.block_value",
+        "SSM.Adaptive.keep",
+        "SSM.Adaptive.profile",
+        "SSM.Adaptive.q",
+        "SSM.FixedMatrix.Table",
+        "SSM.Growth.mem_words",
+        "SSM.Growth.reached",
+        "SSM.Growth.totals",
+        "SSM.Growth.vector_lower",
+        "SSM.Growth.words"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.restore",
+      "kind": "def",
+      "file": "advanced/Adaptive.lean",
+      "line": 142,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.restore_profile",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 145,
+      "dependencies": [
+        "SSM.Adaptive.active",
+        "SSM.Adaptive.block",
+        "SSM.Adaptive.block_value",
+        "SSM.Adaptive.keep",
+        "SSM.Adaptive.profile",
+        "SSM.Adaptive.restore",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.feasible",
+        "SSM.FixedMatrix.form",
+        "SSM.FixedMatrix.row",
+        "SSM.Growth.totals",
+        "SSM.RationalKernel.asRat",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.adaptive_upper",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 153,
+      "dependencies": [
+        "SSM.Adaptive.block",
+        "SSM.Adaptive.profile",
+        "SSM.Adaptive.q",
+        "SSM.Adaptive.restore",
+        "SSM.Adaptive.restore_profile",
+        "SSM.FixedMatrix.Table",
+        "SSM.Growth.reached",
+        "SSM.Growth.totals",
+        "SSM.Growth.vector_upper",
+        "SSM.Growth.words"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.optimal",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 176,
+      "dependencies": [
+        "SSM.Adaptive.online",
+        "SSM.Adaptive.profile",
+        "SSM.Adaptive.step",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.Growth.decoded_le",
+        "SSM.Growth.reached",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Adaptive.unrestricted_growth",
+      "kind": "theorem",
+      "file": "advanced/Adaptive.lean",
+      "line": 184,
+      "dependencies": [
+        "SSM.Adaptive.adaptive_lower",
+        "SSM.Adaptive.adaptive_upper",
+        "SSM.Adaptive.profile",
+        "SSM.Adaptive.q",
+        "SSM.FixedMatrix.Table",
+        "SSM.Growth.reached"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.P",
+      "kind": "def",
+      "file": "advanced/Example13.lean",
+      "line": 11,
+      "dependencies": [
+        "FixedTable.entry",
+        "SSM.FixedMatrix.Table"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.filling",
+      "kind": "def",
+      "file": "advanced/Example13.lean",
+      "line": 13,
+      "dependencies": [
+        "FixedTable.completed"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.fits_table",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 15,
+      "dependencies": [
+        "FixedTable.completed",
+        "FixedTable.completion_fits",
+        "FixedTable.entry",
+        "SSM.Example13.P",
+        "SSM.Example13.filling",
+        "SSM.FixedMatrix.Completion"
+      ],
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.two_factors",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 21,
+      "dependencies": [
+        "FixedTable.completed",
+        "FixedTable.completion_two_factors",
+        "FixedTable.u",
+        "FixedTable.v",
+        "SSM.Example13.filling",
+        "SSM.RankThreePolynomial.matrix_rank_of_factors"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.toFraction",
+      "kind": "def",
+      "file": "advanced/Example13.lean",
+      "line": 30,
+      "dependencies": [
+        "FixedTable.Fraction"
+      ],
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.obstruct",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 33,
+      "dependencies": [
+        "FixedTable.entry",
+        "FixedTable.no_one_factor",
+        "SSM.Example13.P",
+        "SSM.Example13.toFraction",
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.RankThreePolynomial.matrix_factors_of_rank"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.c_two",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 49,
+      "dependencies": [
+        "SSM.Example13.P",
+        "SSM.Example13.filling",
+        "SSM.Example13.fits_table",
+        "SSM.Example13.obstruct",
+        "SSM.Example13.two_factors",
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.Growth.LeastRank"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.q_one",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 55,
+      "dependencies": [
+        "FixedTable.entry",
+        "FixedTable.no_rectangle",
+        "FixedTable.specified_one",
+        "SSM.Adaptive.active",
+        "SSM.Adaptive.block",
+        "SSM.Adaptive.q",
+        "SSM.Adaptive.q_attained",
+        "SSM.Adaptive.rectangle",
+        "SSM.Example13.P",
+        "SSM.FixedMatrix.row",
+        "SSM.RankThreePolynomial.matrix_factors_of_rank"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.separation",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 78,
+      "dependencies": [
+        "SSM.Adaptive.q",
+        "SSM.Example13.P",
+        "SSM.Example13.c_two",
+        "SSM.Example13.filling",
+        "SSM.Example13.fits_table",
+        "SSM.Example13.obstruct",
+        "SSM.Example13.q_one",
+        "SSM.Example13.two_factors",
+        "SSM.FixedMatrix.Completion",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.Growth.LeastRank",
+        "SSM.StreamingBridge.StreamingValid",
+        "SSM.StreamingBridge.streaming_summary_iff_completion"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.all_fixed_lower",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 86,
+      "dependencies": [
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.Growth.LeastRank",
+        "SSM.Growth.configurations",
+        "SSM.Growth.fixed_growth",
+        "SSM.Growth.reached",
+        "SSM.Growth.totals",
+        "SSM.Growth.valid_rank",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.bounded_no_counters",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 100,
+      "dependencies": [
+        "SSM.Adaptive.profile",
+        "SSM.FixedMatrix.Table",
+        "SSM.FixedMatrix.answer",
+        "SSM.Growth.mem_words",
+        "SSM.Growth.totals",
+        "SSM.Growth.words",
+        "SSM.StreamingBridge.counts"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "SSM.Example13.no_uniform_zero",
+      "kind": "theorem",
+      "file": "advanced/Example13.lean",
+      "line": 124,
+      "dependencies": [
+        "SSM.Example13.P",
+        "SSM.Example13.c_two",
+        "SSM.FixedMatrix.CompletionRankLE",
+        "SSM.StreamingBridge.StreamingValid",
+        "SSM.StreamingBridge.streaming_summary_iff_completion"
+      ],
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

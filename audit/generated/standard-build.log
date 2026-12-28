@@ -1,0 +1,25 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Compiled Budget
+Compiled Colors
+Compiled Core
+Compiled Cutoffs
+Compiled Interaction
+Compiled Levels
+Compiled Moments
+Compiled Monitor
+Compiled Past
+Compiled Periods
+Compiled Projection
+Compiled Separation
+Compiled Sessions
+Compiled Traces
+Compiled Width
+Compiled ClosedCovers
+Compiled FixedTable
+Compiled Continuations
+Compiled CycleDefect
+Compiled FixedKernel
+Compiled Residues
+Compiled ProofTree
+Unified root checked 282 declarations including 159 theorems/lemmas.
+Allowed axioms only across 619 reachable project constants (1245 total exported).
