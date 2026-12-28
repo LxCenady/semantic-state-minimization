@@ -4,9 +4,17 @@
 
 Suppose a client can request `a` or `ab`. A dictionary storing `[a]` and `[b]` uses two positions. One additional position lets it store `[a]` and `[ab]` instead, reducing the second request to one read. Add a third request, `b`, and the same improvement costs two additional positions. The possible adjacency graph has stayed the same. The set of requests that can separate the endpoints has changed.
 
-This repository studies that difference for ordered outputs, finite-state programs and flat dictionaries. It grew out of work on versioned training corpora. All examples and test instances here are synthetic.
+This repository studies future observations in streaming computation and ordered dictionary optimization. It grew out of work on versioned training corpora. All examples and test instances here are synthetic.
 
 [中文研究导读](notes/findings.md) · [Model and notation](notes/model.md) · [Exact budget classification](notes/budget.md) · [Verification](#verification)
+
+## Memory with and without a deadline
+
+How many states must a deterministic device already have used by step $N$ if it must answer every word through step $H$? [The state-count construction](notes/affine.md) treats integer-register programs with finite control, finitely many products of their linear updates and a prescribed Presburger readout. One bounded machine attains the minimum at every cutoff simultaneously. [Lean](lean/Cutoffs.lean) checks this argument.
+
+* [Which curves are possible?](notes/profiles.md) The normalized leading curve is a rational mixture of simplex volumes. The converse constructs a binary-input program for every such mixture. Finite output imposes a strict restriction on the slopes.
+* [Where do the exponents separate?](notes/moments.md) With a single common update matrix $I+L$, $L^2=0$, a family of examples realizes every rational pair $1\le\alpha\le\beta$ of bounded and unbounded state-growth exponents. For the binary language with successive zero runs of lengths $x,x,x^2$ followed by separators, the two counts grow linearly and quadratically.
+* [The symbolic compiler](checks/affine.py) and [the inverse construction](checks/horizons.py) meet in a [round-trip audit](evidence/affine_check.json).
 
 ## Streaming decisions
 
@@ -65,6 +73,14 @@ python3 -m venv .venv
 On Windows use `.venv\Scripts\python.exe` for that interpreter. The [MILP oracle](checks/budget_mip.py) gets only the rows, the pricing rule and the cap. It checks solver bounds and decodes the chosen dictionary again. The [reference run](evidence/budget_mip.json) contains 1,188 instances including both positive and negative cases. The solver is numerical. The general classification rests on the mathematical proofs.
 
 An additional [72 full-vocabulary cases](evidence/flip_mip.json) audit the optimization lower bounds for both statistics. The default tests use only the Python standard library and Lean.
+
+For symbolic state counts and the round-trip audit use a separate environment.
+
+```sh
+python3 -m venv .venv-isl
+.venv-isl/bin/python -m pip install -r requirements-isl.txt
+.venv-isl/bin/python -B verify.py --affine-only
+```
 
 ## Scope and attribution
 

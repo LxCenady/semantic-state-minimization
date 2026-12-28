@@ -1,0 +1,5 @@
+'Cutoffs.exists_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoffs.implements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoffs.all_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoffs.necessary' depends on axioms: [propext, Quot.sound]
+'Cutoffs.nested' does not depend on any axioms

@@ -1,0 +1,5 @@
+'Separation.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.differentValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.injective_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.center_suffix' depends on axioms: [propext, Quot.sound]

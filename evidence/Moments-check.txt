@@ -1,0 +1,3 @@
+'Moments.contribution' depends on axioms: [propext, Quot.sound]
+'Moments.square' depends on axioms: [propext, Quot.sound]
+'Moments.product' depends on axioms: [propext, Quot.sound]

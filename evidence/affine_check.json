@@ -1,0 +1,333 @@
+{
+  "islpy": "2026.2.2",
+  "machines": 11,
+  "symbolic_simulations": 22,
+  "prefix_occurrences": 24887,
+  "cutoff_counts": 495,
+  "finite_dfa_comparisons": 36,
+  "counts": [
+    {
+      "name": "leader",
+      "degree": 1,
+      "bounded": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "uniform": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ]
+    },
+    {
+      "name": "same_count",
+      "degree": 1,
+      "bounded": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "uniform": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ]
+    },
+    {
+      "name": "residue",
+      "degree": 0,
+      "bounded": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "uniform": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "swap",
+      "degree": 2,
+      "bounded": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        12,
+        17,
+        23,
+        30
+      ],
+      "uniform": [
+        1,
+        2,
+        4,
+        7,
+        11,
+        16,
+        22,
+        29,
+        37
+      ]
+    },
+    {
+      "name": "copy",
+      "degree": 2,
+      "bounded": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        16,
+        24,
+        34,
+        46
+      ],
+      "uniform": [
+        1,
+        2,
+        5,
+        9,
+        15,
+        23,
+        33,
+        45,
+        59
+      ]
+    },
+    {
+      "name": "reset",
+      "degree": 0,
+      "bounded": [
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "uniform": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "name": "aliases",
+      "degree": 1,
+      "bounded": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "uniform": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "name": "ordered",
+      "degree": 1,
+      "bounded": [
+        1,
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "uniform": [
+        1,
+        3,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30
+      ]
+    },
+    {
+      "name": "reflection",
+      "degree": 1,
+      "bounded": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        5,
+        5,
+        7,
+        7
+      ],
+      "uniform": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ]
+    },
+    {
+      "name": "retire",
+      "degree": 1,
+      "bounded": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "uniform": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ]
+    },
+    {
+      "name": "flat",
+      "degree": 0,
+      "bounded": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "uniform": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "synthesized": [
+    {
+      "slopes": [
+        "5/3"
+      ],
+      "degree": 1,
+      "simulations": 2,
+      "endpoint_comparisons": 36
+    },
+    {
+      "slopes": [
+        "2",
+        "3"
+      ],
+      "degree": 2,
+      "simulations": 2,
+      "endpoint_comparisons": 36
+    },
+    {
+      "slopes": [
+        "1",
+        "2"
+      ],
+      "degree": 2,
+      "simulations": 2,
+      "endpoint_comparisons": 0
+    },
+    {
+      "slopes": [
+        "1",
+        "1"
+      ],
+      "degree": 2,
+      "simulations": 2,
+      "endpoint_comparisons": 0
+    }
+  ]
+}

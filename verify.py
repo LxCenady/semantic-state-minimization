@@ -12,11 +12,14 @@ ROOT = Path(__file__).resolve().parent
 LOGS = ROOT / "evidence"
 PROOFS = {"Core": "lean-check", "Monitor": "Monitor-check",
           "Projection": "Projection-check", "Width": "Width-check",
-          "Budget": "Budget-check", "Interaction": "Interaction-check"}
+          "Budget": "Budget-check", "Interaction": "Interaction-check",
+          "Separation": "Separation-check", "Cutoffs": "Cutoffs-check",
+          "Moments": "Moments-check"}
 CHECKS = {"check": "checks", **{n: n for n in (
     "plans", "witnesses", "threshold", "monitor", "copies", "learning",
     "learning-copies", "synthesis", "repetitions", "width", "budget_check",
-    "interaction", "marginals", "factors", "rank_check", "scoreboard", "products", "chains")}}
+    "interaction", "marginals", "factors", "rank_check", "scoreboard", "products", "chains",
+    "horizon_check", "moment_check")}}
 TOOLCHAIN = "4.19.0"
 
 
@@ -67,9 +70,12 @@ def main():
     modes.add_argument("--lean-only", action="store_true", help="Check Lean and local links.")
     modes.add_argument("--python-only", action="store_true", help="Check Python and local links.")
     modes.add_argument("--mip-only", action="store_true", help="Run optional HiGHS audit.")
+    modes.add_argument("--affine-only", action="store_true", help="Run optional islpy audit.")
     args = parser.parse_args()
     check_links()
-    if args.mip_only:
+    if args.affine_only:
+        compare("affine_check", "affine_check")
+    elif args.mip_only:
         compare("budget_mip", "budget_mip")
         compare("flip_mip", "flip_mip")
     else:
