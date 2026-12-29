@@ -1,0 +1,54 @@
+{
+  "pairs": 2489,
+  "transfers": 1125,
+  "faces": 1085,
+  "certificates": 1364,
+  "strict_gap": 40,
+  "exhaustive_pairs": 2169,
+  "table_examples": [
+    {
+      "n": 3,
+      "k": 2,
+      "rows": 5,
+      "strict_steps": 2
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "rows": 9,
+      "strict_steps": 3
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "rows": 23,
+      "strict_steps": 3
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "rows": 44,
+      "strict_steps": 4
+    },
+    {
+      "n": 7,
+      "k": 4,
+      "rows": 109,
+      "strict_steps": 4
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "rows": 215,
+      "strict_steps": 5
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "rows": 509,
+      "strict_steps": 5
+    }
+  ],
+  "long_chain_steps": 48,
+  "long_chain_faces_avoided": 281474976710607
+}

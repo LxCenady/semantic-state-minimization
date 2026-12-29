@@ -9,19 +9,23 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 EXPORTS = ("ProofTree.lean", "dependency_tree.json", "dependency_tree.dot", "kernel_graph.json")
 DECL = re.compile(
-    r"^(?:noncomputable\s+)?(theorem|lemma|def|abbrev|structure|inductive|opaque|axiom)\s+([\w.']+)"
+    r"^(?:@\[[^\]\n]+\]\s*)*(?:noncomputable\s+)?(theorem|lemma|def|abbrev|structure|inductive|opaque|axiom)\s+([\w.']+)"
 )
 
 
 def sources(advanced):
     dirs = ["lean", "independent"] + (["advanced"] if advanced else [])
     files = [p for d in dirs for p in sorted((ROOT / d).glob("*.lean"))]
+    # Standalone executable drivers have a main and import the proof tree.
+    # Check these through their --run modes, outside both library roots.
+    files = [p for p in files if p.name not in {"OrderedReplay.lean"}]
     stems = {p.stem: p for p in files}
     if len(stems) != len(files) or "ProofTree" in stems:
         raise SystemExit("Duplicate or reserved project module")
@@ -138,7 +142,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mathlib-dir", type=Path, help="Include advanced proofs with Mathlib v4.19.0")
     parser.add_argument("--check-export", action="store_true", help="Compare fresh graphs and root with audit/generated")
+    parser.add_argument("--check-boolean", action="store_true",
+                        help="Also replay Lean versus Python Boolean answers (requires islpy)")
+    parser.add_argument("--check-ordered", action="store_true",
+                        help="Compare executable Lean dictionaries with independent enumeration")
     args = parser.parse_args()
+    if args.check_ordered and not args.mathlib_dir:
+        parser.error("--check-ordered requires --mathlib-dir")
+    if args.check_boolean and not args.mathlib_dir:
+        parser.error("--check-boolean requires --mathlib-dir")
     if args.check_export and not args.mathlib_dir:
         parser.error("--check-export requires --mathlib-dir")
     lean = shutil.which(os.environ.get("LEAN") or "lean")
@@ -178,6 +190,16 @@ def main():
                 raise SystemExit(f"Compile error or warning: {src.name}")
             print(f"Compiled {src.stem}", flush=True)
         export(Path(tmp), version, manifest, proc.stdout)
+        if args.check_boolean:
+            subprocess.run([sys.executable, "-E", "-B", "checks/boolean_check.py",
+                            "--compare-lean", str(lean)], cwd=ROOT, env=env, check=True)
+            print("Lean and Python Boolean traces match.", flush=True)
+        if args.check_ordered:
+            got = subprocess.check_output([sys.executable, "-E", "-B", "checks/ordered_check.py",
+                                           "--compare-lean", str(lean)], cwd=ROOT, env=env, text=True)
+            if json.loads(got) != json.loads((ROOT / "evidence/ordered_check.json").read_text("utf-8")):
+                raise SystemExit("Ordered replay differs from recorded evidence")
+            print("Lean and enumerated ordered traces match.", flush=True)
         for f in EXPORTS:
             if args.check_export and (Path(tmp) / f).read_bytes() != (ROOT / "audit/generated" / f).read_bytes():
                 raise SystemExit(f"Export mismatch: {f}")

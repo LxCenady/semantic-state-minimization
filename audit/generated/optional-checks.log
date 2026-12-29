@@ -1,0 +1,25 @@
+Local links: OK (79 documents)
+affine_check: OK
+All requested checks passed.
+Local links: OK (79 documents)
+count_check: OK
+boolean_check: OK
+All requested checks passed.
+Local links: OK (79 documents)
+80 checks
+160 checks
+240 checks
+320 checks
+400 checks
+480 checks
+560 checks
+640 checks
+720 checks
+800 checks
+880 checks
+960 checks
+1040 checks
+1120 checks
+budget_mip: OK
+flip_mip: OK
+All requested checks passed.

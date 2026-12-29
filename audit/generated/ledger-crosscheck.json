@@ -1,0 +1,22 @@
+{
+  "scope": "independent scan and fixed point",
+  "modules": 252,
+  "named": 3275,
+  "physical_lines": 31330,
+  "code": 26203,
+  "blank": 4024,
+  "comments": 1103,
+  "reports": 654,
+  "theorems": 2020,
+  "groups": 24,
+  "rounds": 9,
+  "paper_roots": 86,
+  "extension_roots": 45,
+  "paper_theorems": 1008,
+  "extension_only": 587,
+  "other": 425,
+  "matrix_pairs": 105,
+  "witnesses": 19,
+  "reachable": 5120,
+  "digest": "daa022bf192905310f2eb0296c4e3d817d871ccbb9a2c0ff8f6c660a08d63e2a"
+}

@@ -1,0 +1,44 @@
+digraph assertions {
+  rankdir=LR
+  graph [bgcolor="white",pad=0.3]
+  node [shape=box,style="rounded,filled",color="#b1c0cc",fillcolor="#f3f7fa",fontname="Noto Sans CJK SC"]
+  edge [fontsize=10,color="#1b6b68",fontname="Noto Sans CJK SC"]
+  subgraph cluster_01 {
+    color="#d2dae2"
+    label="未来能否区分两段历史"
+    L1 [label="L1  何时可以共用状态\n9 条可达定理"]
+  }
+  subgraph cluster_02 {
+    color="#d2dae2"
+    label="原文被丢弃后，公开计数还缺什么"
+    L4 [label="L4  循环和公共后缀的线性证书\n28 条可达定理"]
+    T2 [label="T2  短片段计数与两种存储尺度\n235 条可达定理"]
+    E3 [label="E3  五种计数的十状态实例\n212 条可达定理"]
+    P5 [label="P5  最大值、任选赢家与全部赢家\n317 条可达定理"]
+    T6 [label="T6  原文丢弃后重新选择词表\n277 条可达定理"]
+  }
+  subgraph cluster_03 {
+    color="#d2dae2"
+    label="允许误差后，精度怎样改变内存"
+    T7 [label="T7  投影写入与最小缓冲\n30 条可达定理"]
+    T8 [label="T8  独立地址的联合代价\n46 条可达定理"]
+    T9 [label="T9  公共衰减与可达状态\n57 条可达定理"]
+    P10 [label="P10  一次快照与持续更新的差距\n79 条可达定理"]
+    T11 [label="T11  有限未来试验与精度\n90 条可达定理"]
+  }
+  subgraph cluster_04 {
+    color="#d2dae2"
+    label="限制更新规则会付出什么代价"
+    T12 [label="T12  同一张表的两种状态指数\n47 条可达定理"]
+    E13 [label="E13  自适应与固定计数器的分离\n69 条可达定理"]
+    P14 [label="P14  三计数器与有理根判定的互化\n92 条可达定理"]
+    C15 [label="C15  不可判定性推论（有前提）\n71 条可达定理"]
+  }
+  L4 -> T2 [label="1"]
+  T2 -> E3 [label="1"]
+  L4 -> E3 [label="5"]
+  T2 -> P5 [label="1"]
+  L4 -> P5 [label="3"]
+  T12 -> E13 [label="1"]
+  P14 -> C15 [label="1"]
+}

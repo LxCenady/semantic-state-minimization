@@ -1,0 +1,814 @@
+{
+  "SSM.Relative.CanSend": [
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.Example.budget": [
+    "SSM.Relative.Example.gate",
+    "SSM.Relative.Example.point",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ball",
+    "SSM.Relative.fibre",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.Example.distinguish": [
+    "SSM.Relative.Example.gate",
+    "SSM.Relative.Example.point",
+    "SSM.Relative.Example.size",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.fibre",
+    "SSM.Relative.fibre_le",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.Example.gate": [
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.Example.point": [
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.Example.relative_one": [
+    "SSM.Relative.CanSend",
+    "SSM.Relative.Example.budget",
+    "SSM.Relative.Example.distinguish",
+    "SSM.Relative.Example.gate",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.bounded_iff",
+    "SSM.Relative.cost",
+    "SSM.Relative.exact",
+    "SSM.Relative.exponent_le"
+  ],
+  "SSM.Relative.Example.same": [
+    "SSM.Relative.Example.gate",
+    "SSM.Relative.Example.point",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.On",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.hidden",
+    "SSM.Semantic.moves",
+    "SSM.Semantic.vec",
+    "SSM.Semantic.vec_add"
+  ],
+  "SSM.Relative.Example.same_hidden": [
+    "SSM.Relative.Example.gate",
+    "SSM.Relative.Example.same",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.hidden"
+  ],
+  "SSM.Relative.Example.size": [
+    "SSM.Relative.Example.point",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.Example.zero_unshifted": [
+    "SSM.Relative.Example.gate",
+    "SSM.Relative.Example.same_hidden",
+    "SSM.Relative.localRank",
+    "SSM.Relative.variation",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.hidden",
+    "SSM.Semantic.observe",
+    "SSM.Semantic.observe_zero"
+  ],
+  "SSM.Relative.ambiguity": [
+    "SSM.Relative.ball",
+    "SSM.Relative.fibre",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.ambiguity_mono": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ball",
+    "SSM.Relative.fibre",
+    "SSM.Relative.fibre_le",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.ambiguity_pos": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.fibre",
+    "SSM.Relative.fibre_le",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.answers": [
+    "SSM.Relative.domain",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face"
+  ],
+  "SSM.Relative.ball": [
+    "SSM.Growth.words",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Word",
+    "SSM.Semantic.hist"
+  ],
+  "SSM.Relative.before": [
+    "SSM.Relative.earlier",
+    "SSM.Relative.fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.before_alt": [
+    "SSM.Relative.before",
+    "SSM.Relative.birth",
+    "SSM.Relative.earlier",
+    "SSM.Relative.earlier_same",
+    "SSM.Relative.fibre",
+    "SSM.Relative.fibre_same",
+    "SSM.Relative.first_le",
+    "SSM.Relative.residual",
+    "SSM.Relative.seen",
+    "SSM.Relative.self_mem",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.birth": [
+    "SSM.Relative.fibre",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.blank": [
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.bounded_iff": [
+    "SSM.Relative.CanSend",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.cost",
+    "SSM.Relative.exponent_le",
+    "SSM.Relative.upper",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.bounded_of_online": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ball",
+    "SSM.Relative.cost",
+    "SSM.Relative.counters",
+    "SSM.Relative.exponent_le",
+    "SSM.Relative.fibre",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.Label",
+    "SSM.Semantic.Online",
+    "SSM.Semantic.Policy",
+    "SSM.Semantic.SoundPolicy",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.Standard",
+    "SSM.Semantic.advance",
+    "SSM.Semantic.label",
+    "SSM.Semantic.label_update",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.necessary",
+    "SSM.Semantic.policy_exists",
+    "SSM.Semantic.standard_of_admissible",
+    "SSM.Semantic.vec"
+  ],
+  "SSM.Relative.core": [
+    "SSM.Relative.domain",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Policy",
+    "SSM.Semantic.large"
+  ],
+  "SSM.Relative.core_bound": [
+    "SSM.Relative.ball",
+    "SSM.Relative.core",
+    "SSM.Relative.cost",
+    "SSM.Relative.le_cost",
+    "SSM.Relative.localRank",
+    "SSM.Relative.probe",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Relative.shifted",
+    "SSM.Relative.values",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.Label",
+    "SSM.Semantic.On",
+    "SSM.Semantic.Policy",
+    "SSM.Semantic.SoundPolicy",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.hidden",
+    "SSM.Semantic.hidden_mono",
+    "SSM.Semantic.label",
+    "SSM.Semantic.large",
+    "SSM.Semantic.moves",
+    "SSM.Semantic.vec"
+  ],
+  "SSM.Relative.cost": [
+    "SSM.Relative.occurs",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.cost_le_degree": [
+    "SSM.Growth.mem_words",
+    "SSM.Growth.reached",
+    "SSM.Growth.words",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ball",
+    "SSM.Relative.cost",
+    "SSM.Relative.exponent_le",
+    "SSM.Relative.fibre",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.Label",
+    "SSM.Semantic.Packed",
+    "SSM.Semantic.Policy",
+    "SSM.Semantic.Word",
+    "SSM.Semantic.adaptive_compiler",
+    "SSM.Semantic.compile",
+    "SSM.Semantic.decoder",
+    "SSM.Semantic.degree",
+    "SSM.Semantic.hist",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.packStep",
+    "SSM.Semantic.packed",
+    "SSM.Semantic.realize",
+    "SSM.Semantic.realize_length",
+    "SSM.Semantic.realizes",
+    "SSM.Semantic.reflects_all",
+    "SSM.Semantic.rows"
+  ],
+  "SSM.Relative.cost_witness": [
+    "SSM.Relative.cost",
+    "SSM.Relative.localRank",
+    "SSM.Relative.occurs",
+    "SSM.Relative.rank_le",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face"
+  ],
+  "SSM.Relative.counterState": [
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.vec"
+  ],
+  "SSM.Relative.counter_eq": [
+    "SSM.Relative.counterState",
+    "SSM.Relative.counters",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.vec",
+    "SSM.Semantic.vec_add"
+  ],
+  "SSM.Relative.counters": [
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.vec"
+  ],
+  "SSM.Relative.domain": [
+    "SSM.Relative.ball",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.On"
+  ],
+  "SSM.Relative.earlier": [
+    "SSM.Relative.birth",
+    "SSM.Relative.tag",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.earlier_same": [
+    "SSM.Relative.earlier",
+    "SSM.Relative.fibre",
+    "SSM.Relative.fibre_same",
+    "SSM.Relative.tag",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future"
+  ],
+  "SSM.Relative.exact": [
+    "SSM.Relative.CanSend",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ball",
+    "SSM.Relative.fibre",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.ordinal",
+    "SSM.Relative.ordinal_bound",
+    "SSM.Relative.read",
+    "SSM.Relative.recover",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.exponent_le": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.cost",
+    "SSM.Relative.lower",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.fibre": [
+    "SSM.Relative.answers",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.fibre_le": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ball",
+    "SSM.Relative.fibre",
+    "SSM.Relative.mem_ball",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.fibre_same": [
+    "SSM.Relative.fibre",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.first_le": [
+    "SSM.Relative.birth",
+    "SSM.Relative.fibre",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.fixed_bits_iff": [
+    "SSM.Relative.CanSend",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.exact",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.free_iff": [
+    "SSM.Relative.CanSend",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.decoder",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.from_scratch": [
+    "SSM.Growth.mem_words",
+    "SSM.Growth.reached",
+    "SSM.Growth.words",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.blank",
+    "SSM.Relative.cost",
+    "SSM.Relative.cost_le_degree",
+    "SSM.Relative.fibre",
+    "SSM.Relative.fibre_le",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Relative.upper",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.Reflects",
+    "SSM.Semantic.Word",
+    "SSM.Semantic.degree",
+    "SSM.Semantic.hist",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.mass_hist",
+    "SSM.Semantic.overhead",
+    "SSM.Semantic.state_lower"
+  ],
+  "SSM.Relative.grid": [
+    "SSM.Relative.fibre",
+    "SSM.Relative.grid_points",
+    "SSM.Relative.localRank",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Relative.variation",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.On",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.hidden",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.moves",
+    "SSM.Semantic.observe",
+    "SSM.Semantic.observe_zero",
+    "SSM.Semantic.vec"
+  ],
+  "SSM.Relative.grid_at_cost": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ambiguity_mono",
+    "SSM.Relative.cost",
+    "SSM.Relative.cost_witness",
+    "SSM.Relative.fibre",
+    "SSM.Relative.grid",
+    "SSM.Relative.localRank",
+    "SSM.Relative.occurs",
+    "SSM.Relative.residual",
+    "SSM.Relative.translate",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.grid_points": [
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.On",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.mass_add",
+    "SSM.Semantic.mass_smul",
+    "SSM.Semantic.plus",
+    "SSM.Semantic.scale",
+    "SSM.Semantic.vec",
+    "SSM.Semantic.vec_add",
+    "SSM.Semantic.vec_scale"
+  ],
+  "SSM.Relative.le_cost": [
+    "SSM.Relative.cost",
+    "SSM.Relative.localRank",
+    "SSM.Relative.occurs",
+    "SSM.Relative.rank_le",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face"
+  ],
+  "SSM.Relative.localRank": [
+    "SSM.Relative.variation",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Space"
+  ],
+  "SSM.Relative.lower": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ambiguity_mono",
+    "SSM.Relative.ambiguity_pos",
+    "SSM.Relative.cost",
+    "SSM.Relative.grid_at_cost",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.mem_answers": [
+    "SSM.Relative.answers",
+    "SSM.Relative.ball",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.On",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.mem_ball": [
+    "SSM.Growth.mem_words",
+    "SSM.Growth.words",
+    "SSM.Relative.ball",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Word",
+    "SSM.Semantic.hist",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.mass_hist",
+    "SSM.Semantic.realize",
+    "SSM.Semantic.realize_length",
+    "SSM.Semantic.realizes"
+  ],
+  "SSM.Relative.mem_fibre": [
+    "SSM.Relative.answers",
+    "SSM.Relative.fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.On",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.occurs": [
+    "SSM.Relative.localRank",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face"
+  ],
+  "SSM.Relative.online_of_bounded": [
+    "SSM.Relative.CanSend",
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.bounded_iff",
+    "SSM.Relative.cost",
+    "SSM.Relative.counterState",
+    "SSM.Relative.counter_eq",
+    "SSM.Relative.counters",
+    "SSM.Relative.exact",
+    "SSM.Relative.ordinal",
+    "SSM.Relative.ordinal_bound",
+    "SSM.Relative.read",
+    "SSM.Relative.recover",
+    "SSM.Relative.residual",
+    "SSM.Relative.step",
+    "SSM.Relative.update",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Online",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.Word",
+    "SSM.Semantic.hist",
+    "SSM.Semantic.hist_append",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.run",
+    "SSM.Semantic.run_total",
+    "SSM.Semantic.tick",
+    "SSM.Semantic.vec"
+  ],
+  "SSM.Relative.ordinal": [
+    "SSM.Relative.before",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.ordinal_bound": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ambiguity_mono",
+    "SSM.Relative.before",
+    "SSM.Relative.birth",
+    "SSM.Relative.earlier",
+    "SSM.Relative.fibre",
+    "SSM.Relative.fibre_le",
+    "SSM.Relative.ordinal",
+    "SSM.Relative.residual",
+    "SSM.Relative.self_mem",
+    "SSM.Relative.tag",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.ordinal_exact": [
+    "SSM.Relative.before",
+    "SSM.Relative.before_alt",
+    "SSM.Relative.earlier",
+    "SSM.Relative.earlier_same",
+    "SSM.Relative.fibre",
+    "SSM.Relative.ordinal",
+    "SSM.Relative.ordinal_lt",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Relative.tag",
+    "SSM.Relative.tag_inj",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future"
+  ],
+  "SSM.Relative.ordinal_lt": [
+    "SSM.Relative.before",
+    "SSM.Relative.before_alt",
+    "SSM.Relative.birth",
+    "SSM.Relative.earlier",
+    "SSM.Relative.fibre",
+    "SSM.Relative.ordinal",
+    "SSM.Relative.residual",
+    "SSM.Relative.self_mem",
+    "SSM.Relative.tag",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.pick": [
+    "SSM.Relative.ordinal",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.pick_eq": [
+    "SSM.Relative.ordinal",
+    "SSM.Relative.ordinal_exact",
+    "SSM.Relative.pick",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future"
+  ],
+  "SSM.Relative.probe": [
+    "SSM.Relative.localRank",
+    "SSM.Relative.variation",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.hidden",
+    "SSM.Semantic.observe",
+    "SSM.Semantic.observe_zero"
+  ],
+  "SSM.Relative.rank_le": [
+    "SSM.Relative.localRank",
+    "SSM.Relative.variation",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Space"
+  ],
+  "SSM.Relative.read": [
+    "SSM.Relative.ordinal",
+    "SSM.Relative.pick",
+    "SSM.Relative.pick_eq",
+    "SSM.Relative.recover",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future"
+  ],
+  "SSM.Relative.recover": [
+    "SSM.Relative.pick",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.relative_growth": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.cost",
+    "SSM.Relative.lower",
+    "SSM.Relative.upper",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.residual": [
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.residual_eq": [
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future"
+  ],
+  "SSM.Relative.reuse_iff": [
+    "SSM.Relative.bounded_of_online",
+    "SSM.Relative.cost",
+    "SSM.Relative.counters",
+    "SSM.Relative.online_of_bounded",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Online",
+    "SSM.Semantic.Space"
+  ],
+  "SSM.Relative.seen": [
+    "SSM.Relative.birth",
+    "SSM.Relative.fibre",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.self_mem": [
+    "SSM.Relative.fibre",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.shifted": [
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future"
+  ],
+  "SSM.Relative.single": [
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.slice_bound": [
+    "SSM.Relative.answers",
+    "SSM.Relative.ball",
+    "SSM.Relative.core",
+    "SSM.Relative.core_bound",
+    "SSM.Relative.cost",
+    "SSM.Relative.domain",
+    "SSM.Relative.mem_answers",
+    "SSM.Relative.mem_ball",
+    "SSM.Relative.residual",
+    "SSM.Relative.single",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.On",
+    "SSM.Semantic.Policy",
+    "SSM.Semantic.SoundPolicy",
+    "SSM.Semantic.large",
+    "SSM.Semantic.large_iff",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.mass_add",
+    "SSM.Semantic.policy_exists"
+  ],
+  "SSM.Relative.step": [
+    "SSM.Relative.ordinal",
+    "SSM.Relative.pick",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.tag": [
+    "SSM.Relative.witness",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.tag_inj": [
+    "SSM.Relative.residual",
+    "SSM.Relative.tag",
+    "SSM.Relative.witness",
+    "SSM.Relative.witness_out",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.through": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.ball",
+    "SSM.Relative.fibre",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.ordinal",
+    "SSM.Relative.ordinal_bound",
+    "SSM.Relative.read",
+    "SSM.Relative.recover",
+    "SSM.Relative.residual",
+    "SSM.Relative.residual_eq",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass"
+  ],
+  "SSM.Relative.translate": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.fibre",
+    "SSM.Relative.fibre_le",
+    "SSM.Relative.mem_fibre",
+    "SSM.Relative.residual",
+    "SSM.Relative.shifted",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.mass",
+    "SSM.Semantic.mass_add"
+  ],
+  "SSM.Relative.triangle": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.cost",
+    "SSM.Relative.exponent_le",
+    "SSM.Relative.through",
+    "SSM.Relative.upper",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.update": [
+    "SSM.Relative.ordinal",
+    "SSM.Relative.ordinal_exact",
+    "SSM.Relative.pick",
+    "SSM.Relative.pick_eq",
+    "SSM.Relative.residual",
+    "SSM.Relative.step",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Future",
+    "SSM.Semantic.extend"
+  ],
+  "SSM.Relative.upper": [
+    "SSM.Relative.ambiguity",
+    "SSM.Relative.answers",
+    "SSM.Relative.ball",
+    "SSM.Relative.cost",
+    "SSM.Relative.fibre",
+    "SSM.Relative.slice_bound",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.values": [
+    "SSM.FixedMatrix.form",
+    "SSM.Growth.reached",
+    "SSM.Growth.totals",
+    "SSM.Growth.vector_upper",
+    "SSM.Growth.words",
+    "SSM.RationalKernel.asRat",
+    "SSM.Relative.ball",
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.Word",
+    "SSM.Semantic.hist",
+    "SSM.Semantic.matrix_totals",
+    "SSM.Semantic.vec",
+    "SSM.StreamingBridge.counts"
+  ],
+  "SSM.Relative.variation": [
+    "SSM.Semantic.Counter",
+    "SSM.Semantic.Counts",
+    "SSM.Semantic.Face",
+    "SSM.Semantic.Space",
+    "SSM.Semantic.hidden",
+    "SSM.Semantic.observe"
+  ],
+  "SSM.Relative.witness": [
+    "SSM.Relative.residual",
+    "SSM.Semantic.Counts"
+  ],
+  "SSM.Relative.witness_out": [
+    "SSM.Relative.residual",
+    "SSM.Relative.witness",
+    "SSM.Semantic.Counts"
+  ]
+}

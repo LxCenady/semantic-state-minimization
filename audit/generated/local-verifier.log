@@ -1,0 +1,66 @@
+Local links: OK (79 documents)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Core: OK (11 axiom reports)
+Monitor: OK (7 axiom reports)
+Projection: OK (6 axiom reports)
+Width: OK (5 axiom reports)
+Budget: OK (6 axiom reports)
+Interaction: OK (4 axiom reports)
+Separation: OK (5 axiom reports)
+Cutoffs: OK (5 axiom reports)
+Moments: OK (3 axiom reports)
+Levels: OK (4 axiom reports)
+Traces: OK (4 axiom reports)
+Colors: OK (4 axiom reports)
+Periods: OK (5 axiom reports)
+Past: OK (6 axiom reports)
+Sessions: OK (5 axiom reports)
+Proof ledger and semantic index: OK
+check: OK
+plans: OK
+witnesses: OK
+threshold: OK
+monitor: OK
+copies: OK
+learning: OK
+learning-copies: OK
+synthesis: OK
+repetitions: OK
+width: OK
+budget_check: OK
+interaction: OK
+marginals: OK
+factors: OK
+rank_check: OK
+scoreboard: OK
+products: OK
+chains: OK
+horizon_check: OK
+moment_check: OK
+power_check: OK
+amplify_check: OK
+diagonal_check: OK
+colors_check: OK
+period_check: OK
+positive_check: OK
+sideinfo_check: OK
+decision_check: OK
+inverse_check: OK
+locality_check: OK
+saturation_check: OK
+elicitation_check: OK
+session_check: OK
+border_check: OK
+bigram_check: OK
+support_check: OK
+sampling_check: OK
+async_check: OK
+digit_check: OK
+gated_check: OK
+leak_check: OK
+observable_check: OK
+map_check: OK
+map_spectrum_check: OK
+ordered_check: OK
+two_scale_compute: OK
+All requested checks passed.

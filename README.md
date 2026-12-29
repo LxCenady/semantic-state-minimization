@@ -4,7 +4,7 @@
 
 **What must a system remember about its past to answer every permitted future query?**
 
-[Read the paper (PDF)](papers/2026-12-28_v001_paper.pdf) · [Try the example](#a-vocabulary-decision) · [Verify the results](#verification) · [中文研究笔记](notes/model.md)
+[Read the paper (PDF)](papers/2026-12-28_v001_paper.pdf) · [Try the example](#a-vocabulary-decision) · [Verify the results](#verification) · [中文研究笔记](notes/model.md) · [中文证明图册](audit/generated/theory-atlas-zh.pdf) · [Lean 规模与依赖](audit/PROOF_SCALE.md)
 
 ## From corpus updates to memory bounds
 
@@ -15,6 +15,18 @@ Suppose a document's quality score changes from 2 to 3. A filter with a threshol
 If the only future operation is to read that output, yes. If the threshold can later fall to 3, the two scores lead to different answers. If an editor can withdraw an annotation layer, even the score hidden underneath an override can matter. The cost of forgetting depends on what the system may be asked to do and what it can still read elsewhere.
 
 This repository studies that question for deterministic streaming algorithms, finite automata and recurrent memories. The proofs and executable examples here use mathematical models and synthetic inputs. PCR provides the motivation.
+
+## How much information is missing after the rules change?
+
+Suppose a stream records data events as counts. One rule reports the count of events of type $x$ until the first seal $y$, then reports zero forever. A new rule waits for the second seal. At exactly one seal, the old state has deliberately forgotten $x$. The new rule needs it. With at most $N$ events, that single old state can hide $N$ distinct answers. In the reverse direction the old rule can always be recovered for free.
+
+The [relative growth theorem](research/relative-growth/README.md) quantifies this asymmetry for **any two total queries on nonnegative count vectors with insertions**. A state means the answer function on *every* common future extension. Count the largest number $M_N(f,g)$ of distinct target states inside one old state, over histories of length at most $N$.
+
+- The exact worst-case fixed-width supplement is $\lceil\log_2 M_N(f,g)\rceil$ bits. One [online numbering](research/relative-growth/RelativeOrdinal.lean) works for all cutoffs, with the old state available.
+- [Relative growth](research/relative-growth/RelativeGrowth.lean) gives $M_N(f,g)=\Theta((N+1)^{d(f,g)})$. The integer degree measures how many independent directions the old rule hides and the new one distinguishes, including after a shared prefix. The [seal example](research/relative-growth/RelativeExample.lean) shows why the prefix matters.
+- A zero degree means *bounded* extra information. To need no extra information, old future equivalence must imply new future equivalence. The [bridges](research/relative-growth/RelativeBridge.lean) recover the from-scratch degree and fixed-map feasibility as special cases.
+
+The general numbering uses classical choice. The [executable example](research/relative-growth/relative_degree.py) computes the degree and tests zero cost on a Presburger fragment. Its algorithm has a separate written argument. The supplement measures information conditional on shared state, excluding its cost, authentication, storage traffic and runtime.
 
 ## A vocabulary decision
 
@@ -71,7 +83,7 @@ The [initial model](notes/model.md) and [formal definitions](lean/Core.lean) cov
 |---|---|---|
 | 3–4 | What remains unknown when an index supplies all short substring counts? | [Two memory scales](notes/sideinfo.md) and a [separate formula for vocabulary selection](notes/locality.md). |
 | 5–7 | How much memory do approximate reads require? | [Exact counts for specified recurrences](notes/digits.md), a [gap between snapshot and online storage](notes/gated.md), and [finite tests for normalized reads](notes/observable.md). |
-| 8 | What if the same rational counters must work at every length? | [Minimum completion rank](notes/fixed.md) gives the counter count. The paper argues an effective equivalence with rational polynomial feasibility. The [word-stream proof](advanced/StreamingBridge.lean) covers the semantic reduction from a table to a polynomial. |
+| 8 | What if the same rational counters must work at every length? | [Minimum completion rank](notes/fixed.md) gives the counter count. The paper argues an effective equivalence with rational polynomial feasibility. The [effective reductions](advanced/EffectiveReductions.lean) now cover both directions on finite codes. The arithmetic premise for undecidability remains external. |
 
 ### Computing a memory bound from a transition table
 
@@ -96,6 +108,14 @@ Start with 64 zeroes. At each step halve every cell, then optionally add one hal
 | Any single cell | 17,850,625 | 25 |
 
 The update rule and input alphabet stay fixed. The [proof](notes/digits.md) and [checks](evidence/digit_check.json) concern this particular recurrence. Estimates for trained language models would require additional assumptions.
+
+## Count-query compiler
+
+The [count-query extension](audit/SEMANTIC_RANK.md) starts from a function on insertion counts. The [compiler](audit/CONSTRUCTION.md) accepts a total Presburger query, emits a standalone program, and can test a proposed rational counter matrix. The [selector construction](audit/BOOLEAN.md) adds letters to preserve both exponents and, with a shared selector, the original table profile on ordinary histories.
+
+[Which counters transfer to another query?](audit/MAP_CORE.md) Two tasks may admit exactly the same fixed rational maps while their best unrestricted state counts grow at different rates. [One-bit queries](audit/MAP_BINARY.md) on the original n letters realize every exponent from 1 to n in a single class of maps. The optimum row counts for [preserving every face](audit/FACE_ANTICHAIN.md) and for [preserving the admissible maps](audit/MAP_CAPPED.md) can also differ. See the [literature audit](audit/PRIOR_ART.md) for prior results and the scope of these comparisons.
+
+[Ordered workloads](audit/ORDERED_WORKLOAD.md) ask how many answer strings remain possible once the order is known. [Refinement](audit/ORDERED_REFINEMENT.md) conditions on an old answer. [Conditional dictionaries](audit/ORDERED_CONDITIONAL.md) encode, decode and convert ranks with repeated cells and arbitrary prior answers in the specified model.
 
 ## Further research notes
 
@@ -150,7 +170,11 @@ These notes trace the original storage problem. A dictionary entry must be read 
 
 ## Verification
 
-For the manuscript, start with the [claim-by-claim Lean coverage](audit/PAPER_COVERAGE.md) and [reproduction guide](audit/RUN.md). The extended tree checks closed covers, the certificate identities, projected writes and the two state-count exponents for partial rational tables. The [unified root](audit/generated/ProofTree.lean) includes both the original proofs and additional modules. The full manuscript still has open proof obligations.
+Start with the [claim-by-claim Lean coverage](audit/PAPER_COVERAGE.md), [reproduction guide](audit/RUN.md) and [proof map](audit/PROOF_SCALE.md). The [unified root](audit/generated/ProofTree.lean) imports 252 project modules with 31,330 source lines and 2,020 explicit theorems. The 86 selected entry points for the 15 numbered results in v001 reach 1,008 distinct theorems. [The module ledger](audit/generated/lean_modules.csv) separates physical lines, code, comments, blanks and report commands. Generated roots, the standalone replay and Mathlib are recorded separately or excluded.
+
+The [two-scale statement](audit/TWO_SCALE.md) includes the stronger lower-bound model. The [finite algorithm](audit/TWO_SCALE_COMPUTE.md) has checked rank and operand bounds. Its runtime interpretation uses a separate cost argument. The [three-counter reduction](advanced/EffectiveReductions.lean) is unconditional. Corollary 15 retains its arithmetic hypothesis. The Lean proofs concern the mathematical models. Cross-language replay checks only the cases it exercises.
+
+The [migration extension](research/relative-growth/README.md) adds seven modules to that frozen audit. A separate [combined build](research/relative-growth/verification.json) checks 259 modules, 32,195 source lines, 3,358 explicit declarations and 2,076 theorems or lemmas. The 5,244 reachable project constants use only the three allowed standard axioms. The [declaration graph](research/relative-growth/graph.py) can be reassembled without downloading Mathlib. The original manuscript and its coverage counts are unchanged.
 
 The extended run uses Mathlib v4.19.0. The default checks below remain independent of Mathlib.
 
@@ -158,6 +182,13 @@ Use Python 3.12 and Lean 4.19.0 with its standard library. With elan installed, 
 
 ```sh
 python3 -B verify.py
+```
+
+To reconstruct the 259-module source graph or recompile the combined proofs with a prepared [Mathlib checkout](audit/RUN.md), respectively, run
+
+```sh
+python3 -B research/relative-growth/graph.py --dump > /tmp/ssm-declarations.json
+python3 -B research/relative-growth/recheck.py --mathlib-dir ../mathlib4
 ```
 
 For a partial replay use `--python-only` or `--lean-only`. Set the environment variable `LEAN` to a specific executable if needed. The verifier compares JSON values and the exact Lean axiom reports with the files in [evidence](evidence/). It checks local Markdown links. It does not fetch training data or require a GPU.
@@ -180,10 +211,11 @@ For symbolic state counts and the round-trip audit use a separate environment.
 python3 -m venv .venv-isl
 .venv-isl/bin/python -m pip install -r requirements-isl.txt
 .venv-isl/bin/python -B verify.py --affine-only
+.venv-isl/bin/python -B verify.py --counts-only
 ```
 
 ## Scope and attribution
 
-The Lean files formalize selected lemmas. In particular, [Budget.lean](lean/Budget.lean) checks the tight counting arguments in the reductions. It does not derive the string constructions or prove W[1] completeness. Methods, counterexamples, code and prose were developed with substantial AI assistance. Several claims remain candidates for independent checking. Reproduction reports and small counterexamples are welcome.
+Notes outside the mapped manuscript have their own proof scopes. In particular, [Budget.lean](lean/Budget.lean) checks the tight counting arguments in the reductions. It does not derive the string constructions or prove W[1] completeness. Methods, counterexamples, code and prose were developed with substantial AI assistance. Several claims remain candidates for independent checking. Reproduction reports and small counterexamples are welcome.
 
 For citations, use **LxCenady, Semantic State Minimization**, with the specific note and Git revision. For the manuscript, include its title and version. Source code and Lean proofs use [MIT](LICENSES/MIT.txt). Notes and result records use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [license scope](LICENSE.md).

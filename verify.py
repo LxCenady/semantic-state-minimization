@@ -26,7 +26,8 @@ CHECKS = {"check": "checks", **{n: n for n in (
     "sideinfo_check", "decision_check", "inverse_check",
     "locality_check", "saturation_check", "elicitation_check", "session_check",
     "border_check", "bigram_check", "support_check", "sampling_check",
-    "async_check", "digit_check", "gated_check", "leak_check", "observable_check")}}
+    "async_check", "digit_check", "gated_check", "leak_check", "observable_check",
+    "map_check", "map_spectrum_check", "ordered_check", "two_scale_compute")}}
 TOOLCHAIN = "4.19.0"
 
 
@@ -60,7 +61,8 @@ def compare(stem, record):
 
 
 def check_links():
-    pages = list(ROOT.glob("*.md")) + list((ROOT / "notes").glob("*.md"))
+    pages = list(ROOT.glob("*.md")) + list((ROOT / "notes").glob("*.md")) + list((ROOT / "audit").glob("*.md"))
+    pages.extend((ROOT / "research").rglob("*.md"))
     for path in pages:
         for link in re.findall(r"\]\(([^)\s]+)\)", path.read_text("utf-8")):
             if link.startswith(("http://", "https://", "#")):
@@ -78,9 +80,13 @@ def main():
     modes.add_argument("--python-only", action="store_true", help="Check Python and local links.")
     modes.add_argument("--mip-only", action="store_true", help="Run optional HiGHS audit.")
     modes.add_argument("--affine-only", action="store_true", help="Run optional islpy audit.")
+    modes.add_argument("--counts-only", action="store_true", help="Run the optional count-query compiler audit.")
     args = parser.parse_args()
     check_links()
-    if args.affine_only:
+    if args.counts_only:
+        compare("count_check", "count_check")
+        compare("boolean_check", "boolean_check")
+    elif args.affine_only:
         compare("affine_check", "affine_check")
     elif args.mip_only:
         compare("budget_mip", "budget_mip")
@@ -89,6 +95,10 @@ def main():
         if not args.python_only:
             proofs()
         if not args.lean_only:
+            run(sys.executable, "-E", "-B", "independent/proof_metrics.py", "--check")
+            print("Proof ledger and semantic index: OK", flush=True)
+            run(sys.executable, "-E", "-B", "research/relative-growth/graph.py")
+            print("Combined source ledger and declaration graph: OK", flush=True)
             for stem, record in CHECKS.items():
                 compare(stem, record)
     print("All requested checks passed.")

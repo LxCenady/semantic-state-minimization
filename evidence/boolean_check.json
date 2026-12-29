@@ -1,0 +1,9 @@
+{
+  "tables": 15,
+  "unbounded_relations": 28,
+  "output_bits": 7646,
+  "ones": 393,
+  "checked_faces": 400,
+  "selector_column_tests": 405,
+  "machine_word_checks": 5012
+}

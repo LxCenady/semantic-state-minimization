@@ -1,0 +1,468 @@
+{
+  "islpy": "2026.2.2",
+  "streams": 6227,
+  "cases": [
+    {
+      "query": "constant",
+      "words": 11,
+      "N": 10,
+      "q": 0,
+      "M": 1,
+      "B": 0,
+      "rows": 0,
+      "rules": [
+        1,
+        1
+      ],
+      "exact_states": 1,
+      "max_path_rewrites": 10
+    },
+    {
+      "query": "identity",
+      "words": 127,
+      "N": 6,
+      "q": 2,
+      "M": 1,
+      "B": 0,
+      "rows": 2,
+      "rules": [
+        0,
+        0
+      ],
+      "exact_states": 28,
+      "max_path_rewrites": 0
+    },
+    {
+      "query": "gate",
+      "words": 255,
+      "N": 7,
+      "q": 1,
+      "M": 1,
+      "B": 1,
+      "rows": 2,
+      "rules": [
+        1,
+        1
+      ],
+      "exact_states": 15,
+      "max_path_rewrites": 6
+    },
+    {
+      "query": "signed",
+      "words": 511,
+      "N": 8,
+      "q": 1,
+      "M": 2,
+      "B": 0,
+      "rows": 1,
+      "rules": [
+        1,
+        1
+      ],
+      "exact_states": 30,
+      "max_path_rewrites": 2
+    },
+    {
+      "query": "coupled",
+      "words": 255,
+      "N": 7,
+      "q": 1,
+      "M": 2,
+      "B": 0,
+      "rows": 1,
+      "rules": [
+        1,
+        1
+      ],
+      "exact_states": 33,
+      "max_path_rewrites": 1
+    },
+    {
+      "query": "two-residues",
+      "words": 511,
+      "N": 8,
+      "q": 0,
+      "M": 12,
+      "B": 0,
+      "rows": 0,
+      "rules": [
+        2,
+        2
+      ],
+      "exact_states": 24,
+      "max_path_rewrites": 3
+    },
+    {
+      "query": "threshold",
+      "words": 16,
+      "N": 15,
+      "q": 0,
+      "M": 1,
+      "B": 3,
+      "rows": 0,
+      "rules": [
+        1,
+        1
+      ],
+      "exact_states": 4,
+      "max_path_rewrites": 12
+    },
+    {
+      "query": "switch",
+      "words": 511,
+      "N": 8,
+      "q": 1,
+      "M": 1,
+      "B": 3,
+      "rows": 1,
+      "rules": [
+        6,
+        1
+      ],
+      "exact_states": 24,
+      "max_path_rewrites": 3
+    },
+    {
+      "query": "five-rows",
+      "words": 364,
+      "N": 5,
+      "q": 2,
+      "M": 1,
+      "B": 1,
+      "rows": 5,
+      "rules": [
+        2,
+        1
+      ],
+      "exact_states": 49,
+      "max_path_rewrites": 2
+    },
+    {
+      "query": "joint",
+      "words": 364,
+      "N": 5,
+      "q": 1,
+      "M": 2,
+      "B": 0,
+      "rows": 1,
+      "rules": [
+        3,
+        4
+      ],
+      "exact_states": 20,
+      "max_path_rewrites": 4
+    },
+    {
+      "query": "quantified",
+      "words": 255,
+      "N": 7,
+      "q": 1,
+      "M": 2,
+      "B": 0,
+      "rows": 1,
+      "rules": [
+        1,
+        1
+      ],
+      "exact_states": 15,
+      "max_path_rewrites": 3
+    },
+    {
+      "query": "priority-1",
+      "words": 127,
+      "N": 6,
+      "q": 1,
+      "M": 1,
+      "B": 0,
+      "rows": 1,
+      "rules": [
+        1,
+        1
+      ],
+      "exact_states": 13,
+      "max_path_rewrites": 3
+    },
+    {
+      "query": "priority-2",
+      "words": 1365,
+      "N": 5,
+      "q": 1,
+      "M": 1,
+      "B": 1,
+      "rows": 2,
+      "rules": [
+        7,
+        6
+      ],
+      "exact_states": 22,
+      "max_path_rewrites": 4
+    },
+    {
+      "query": "priority-3",
+      "words": 1555,
+      "N": 4,
+      "q": 1,
+      "M": 1,
+      "B": 1,
+      "rows": 3,
+      "rules": [
+        17,
+        15
+      ],
+      "exact_states": 27,
+      "max_path_rewrites": 3
+    }
+  ],
+  "switch": [
+    {
+      "K": 1,
+      "exact_rules": 1,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "N": 10,
+      "exact_states": 11
+    },
+    {
+      "K": 2,
+      "exact_rules": 2,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "N": 20,
+      "exact_states": 22
+    },
+    {
+      "K": 3,
+      "exact_rules": 3,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "N": 30,
+      "exact_states": 34
+    },
+    {
+      "K": 4,
+      "exact_rules": 4,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "N": 40,
+      "exact_states": 47
+    },
+    {
+      "K": 8,
+      "exact_rules": 8,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "N": 80,
+      "exact_states": 109
+    },
+    {
+      "K": 16,
+      "exact_rules": 16,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "N": 160,
+      "exact_states": 281
+    },
+    {
+      "K": 32,
+      "exact_rules": 32,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          32,
+          0
+        ],
+        [
+          64,
+          0
+        ]
+      ],
+      "N": 320,
+      "exact_states": 817
+    },
+    {
+      "K": 64,
+      "exact_rules": 64,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          32
+        ],
+        [
+          2,
+          31
+        ],
+        [
+          64,
+          0
+        ],
+        [
+          128,
+          0
+        ]
+      ],
+      "N": 640,
+      "exact_states": 2657
+    },
+    {
+      "K": 128,
+      "exact_rules": 128,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          64
+        ],
+        [
+          2,
+          63
+        ],
+        [
+          128,
+          0
+        ],
+        [
+          256,
+          0
+        ]
+      ],
+      "N": 1280,
+      "exact_states": 9409
+    },
+    {
+      "K": 256,
+      "exact_rules": 256,
+      "sparse_rules": 1,
+      "thresholds": [
+        [
+          1,
+          128
+        ],
+        [
+          2,
+          127
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          512,
+          0
+        ]
+      ],
+      "N": 2560,
+      "exact_states": 35201
+    }
+  ],
+  "boolean_tables": {
+    "tables": 9,
+    "map_tests": 756
+  },
+  "rejections": 9,
+  "generated": {
+    "seed": 20261228,
+    "queries": 20,
+    "words": 160,
+    "length": 64,
+    "answer_checks": 40960
+  }
+}

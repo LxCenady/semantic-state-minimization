@@ -1,0 +1,938 @@
+{
+  "appended": {
+    "declarations": 83,
+    "modules": 7,
+    "theorems": 56
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseline": {
+    "declarations": 3275,
+    "modules": 252,
+    "theorems": 2020
+  },
+  "baseline_declarations_preserved": true,
+  "baseline_sources_digest": "e6f994b5ae4785c94a90b6d0f5748b5a794cc1a64a2c7f6af33c71135b2559cc",
+  "build_tree_sha256": "fe16beaee802483e0960e92bf9e1de29f91c3482645bcb4ef9a895ae26363cce",
+  "combined": {
+    "declarations": 3358,
+    "modules": 259,
+    "theorems": 2076
+  },
+  "combined_exports": {
+    "ProofTree.lean": "6d2b2e92cec6af4cb80660baab1bb9b24913d9b302313acdc4070cfe1f88b94a",
+    "dependency_tree.json": "23212382cbbfc50a6a9e9e77194ae37abc230c9dc49fa0fcf74d3a5ccd955944",
+    "kernel_graph.json": "8c42f70a5dfcdcfe0d85da1f0a8ee2ae24d536e38ba93075ffbe2d2b2dd5f93c"
+  },
+  "extension_declarations": [
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 16,
+      "name": "SSM.Relative.residual",
+      "transitive_axioms": []
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 18,
+      "name": "SSM.Relative.residual_eq",
+      "transitive_axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 22,
+      "name": "SSM.Relative.shifted",
+      "transitive_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 27,
+      "name": "SSM.Relative.variation",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 30,
+      "name": "SSM.Relative.localRank",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 35,
+      "name": "SSM.Relative.occurs",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 38,
+      "name": "SSM.Relative.cost",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 40,
+      "name": "SSM.Relative.rank_le",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 44,
+      "name": "SSM.Relative.le_cost",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 48,
+      "name": "SSM.Relative.cost_witness",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 51,
+      "name": "SSM.Relative.ball",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 53,
+      "name": "SSM.Relative.mem_ball",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 62,
+      "name": "SSM.Relative.domain",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 65,
+      "name": "SSM.Relative.answers",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 68,
+      "name": "SSM.Relative.mem_answers",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 74,
+      "name": "SSM.Relative.fibre",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 76,
+      "name": "SSM.Relative.mem_fibre",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "def",
+      "line": 81,
+      "name": "SSM.Relative.ambiguity",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 83,
+      "name": "SSM.Relative.fibre_le",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 98,
+      "name": "SSM.Relative.ambiguity_pos",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeCore.lean",
+      "kind": "theorem",
+      "line": 103,
+      "name": "SSM.Relative.ambiguity_mono",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeLower.lean",
+      "kind": "theorem",
+      "line": 12,
+      "name": "SSM.Relative.grid_points",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeLower.lean",
+      "kind": "theorem",
+      "line": 48,
+      "name": "SSM.Relative.grid",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeLower.lean",
+      "kind": "theorem",
+      "line": 93,
+      "name": "SSM.Relative.translate",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeLower.lean",
+      "kind": "theorem",
+      "line": 104,
+      "name": "SSM.Relative.grid_at_cost",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeLower.lean",
+      "kind": "theorem",
+      "line": 117,
+      "name": "SSM.Relative.lower",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 11,
+      "name": "SSM.Relative.fibre_same",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 18,
+      "name": "SSM.Relative.self_mem",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 21,
+      "name": "SSM.Relative.birth",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 23,
+      "name": "SSM.Relative.first_le",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 26,
+      "name": "SSM.Relative.seen",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 34,
+      "name": "SSM.Relative.witness",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 37,
+      "name": "SSM.Relative.witness_out",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 43,
+      "name": "SSM.Relative.tag",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 46,
+      "name": "SSM.Relative.tag_inj",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 51,
+      "name": "SSM.Relative.earlier",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 55,
+      "name": "SSM.Relative.before",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 58,
+      "name": "SSM.Relative.ordinal",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 60,
+      "name": "SSM.Relative.earlier_same",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 64,
+      "name": "SSM.Relative.before_alt",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 77,
+      "name": "SSM.Relative.ordinal_lt",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 95,
+      "name": "SSM.Relative.ordinal_exact",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 115,
+      "name": "SSM.Relative.ordinal_bound",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 123,
+      "name": "SSM.Relative.pick",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 126,
+      "name": "SSM.Relative.pick_eq",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 135,
+      "name": "SSM.Relative.recover",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 137,
+      "name": "SSM.Relative.read",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 141,
+      "name": "SSM.Relative.step",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 144,
+      "name": "SSM.Relative.update",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "def",
+      "line": 149,
+      "name": "SSM.Relative.CanSend",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 153,
+      "name": "SSM.Relative.exact",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeOrdinal.lean",
+      "kind": "theorem",
+      "line": 168,
+      "name": "SSM.Relative.fixed_bits_iff",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeUpper.lean",
+      "kind": "theorem",
+      "line": 12,
+      "name": "SSM.Relative.probe",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeUpper.lean",
+      "kind": "theorem",
+      "line": 28,
+      "name": "SSM.Relative.values",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeUpper.lean",
+      "kind": "def",
+      "line": 40,
+      "name": "SSM.Relative.core",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeUpper.lean",
+      "kind": "theorem",
+      "line": 43,
+      "name": "SSM.Relative.core_bound",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeUpper.lean",
+      "kind": "def",
+      "line": 76,
+      "name": "SSM.Relative.single",
+      "transitive_axioms": []
+    },
+    {
+      "file": "advanced/RelativeUpper.lean",
+      "kind": "theorem",
+      "line": 80,
+      "name": "SSM.Relative.slice_bound",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeUpper.lean",
+      "kind": "theorem",
+      "line": 129,
+      "name": "SSM.Relative.upper",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeGrowth.lean",
+      "kind": "theorem",
+      "line": 12,
+      "name": "SSM.Relative.relative_growth",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeGrowth.lean",
+      "kind": "theorem",
+      "line": 19,
+      "name": "SSM.Relative.exponent_le",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeGrowth.lean",
+      "kind": "theorem",
+      "line": 33,
+      "name": "SSM.Relative.bounded_iff",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeGrowth.lean",
+      "kind": "theorem",
+      "line": 43,
+      "name": "SSM.Relative.free_iff",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeGrowth.lean",
+      "kind": "theorem",
+      "line": 61,
+      "name": "SSM.Relative.through",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeGrowth.lean",
+      "kind": "theorem",
+      "line": 76,
+      "name": "SSM.Relative.triangle",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "theorem",
+      "line": 10,
+      "name": "SSM.Relative.cost_le_degree",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "def",
+      "line": 27,
+      "name": "SSM.Relative.blank",
+      "transitive_axioms": []
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "theorem",
+      "line": 29,
+      "name": "SSM.Relative.from_scratch",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "def",
+      "line": 52,
+      "name": "SSM.Relative.counters",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "def",
+      "line": 54,
+      "name": "SSM.Relative.counterState",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "theorem",
+      "line": 56,
+      "name": "SSM.Relative.counter_eq",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "theorem",
+      "line": 61,
+      "name": "SSM.Relative.bounded_of_online",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "theorem",
+      "line": 80,
+      "name": "SSM.Relative.online_of_bounded",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeBridge.lean",
+      "kind": "theorem",
+      "line": 106,
+      "name": "SSM.Relative.reuse_iff",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "def",
+      "line": 10,
+      "name": "SSM.Relative.Example.gate",
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "def",
+      "line": 12,
+      "name": "SSM.Relative.Example.point",
+      "transitive_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "theorem",
+      "line": 14,
+      "name": "SSM.Relative.Example.size",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "theorem",
+      "line": 17,
+      "name": "SSM.Relative.Example.same",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "theorem",
+      "line": 46,
+      "name": "SSM.Relative.Example.same_hidden",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "theorem",
+      "line": 49,
+      "name": "SSM.Relative.Example.zero_unshifted",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "theorem",
+      "line": 58,
+      "name": "SSM.Relative.Example.distinguish",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "theorem",
+      "line": 75,
+      "name": "SSM.Relative.Example.budget",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "advanced/RelativeExample.lean",
+      "kind": "theorem",
+      "line": 92,
+      "name": "SSM.Relative.Example.relative_one",
+      "transitive_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "extension_lines": 865,
+  "extension_sha256": {
+    "RelativeBridge.lean": "b3820d7f37d5db0e0594611d7f34467eac78755f837f6ad8444ad0dbe0078404",
+    "RelativeCore.lean": "609ed1b4cb8a52ea67386b5a003117d5a72d06e135056e092513ff87a19effb8",
+    "RelativeExample.lean": "a1f5cb4513c799687b8e646047324b78bbccfb337d4d271fff6d70ac92e373ab",
+    "RelativeGrowth.lean": "4c91956d384b590d649cb2ff6e1ed749af2d4d0d00dee4893e7253b1c92bc565",
+    "RelativeLower.lean": "43d7ea1f3aa68bc5d1007d99b7135aa51d002f290ede44a2495f53bcbeb23d15",
+    "RelativeOrdinal.lean": "cdfc3f5c38da15ce88a4a4e9467eb63025b4afa7f83fcc4d20302f90f6b8bb2f",
+    "RelativeUpper.lean": "c735f473c6560980b04a9cdffa1f8145b7104ba6687507c0a0bd90bf4f451b05"
+  },
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "reachable_project_constants": 5244
+}
