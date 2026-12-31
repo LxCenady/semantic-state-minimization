@@ -1,5 +1,7 @@
 # Relative growth of semantic state
 
+[FDST F1 preprint](../../papers/fdst/2026-12-31_v003/F1-Relative-State.pdf) · [Statement-by-statement coverage](../../papers/fdst/2026-12-31_v003/COVERAGE.md)
+
 Research extension to [semantic rank compilation](../../audit/SEMANTIC_RANK.md). This directory leaves the original 252-module audit intact. The seven modules use the namespace `SSM.Relative`. The accompanying program explores a computable fragment. It has a separate verification scope.
 
 ## What is counted

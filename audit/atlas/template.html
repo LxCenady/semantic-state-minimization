@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FDST · Proof atlas</title>
+<style>
+:root { --ink:#141b25; --muted:#556476; --rule:#d9e0e9; --blue:#4b6eb1; --sky:#8dcef7;
+  --red:#cf2c2f; --gold:#f2c950; --wash:#f3f6fa; --mono:"Cascadia Mono",Consolas,monospace }
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); font:15px/1.45 system-ui,sans-serif; background:white}
+main,header,footer {max-width:1470px; margin:auto; padding:0 clamp(16px,3.5vw,56px)}
+button,input {font:inherit; color:inherit}
+button {text-align:left; cursor:pointer; border:0; padding:0; background:none}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid var(--blue); outline-offset:3px}
+a {color:#315896; text-underline-offset:3px}
+header {display:flex; justify-content:space-between; gap:20px; align-items:center; padding-block:19px}
+header b {font-size:18px; letter-spacing:-.3px}
+header b span {color:var(--blue); letter-spacing:1.2px; margin-right:15px}
+header small {margin-left:12px; color:var(--muted)}
+#search {position:relative; width:min(440px,48%)}
+input {background:var(--wash); border:1px solid var(--rule); border-radius:5px; padding:9px 12px; width:100%; font-size:14px}
+#results {position:absolute; top:calc(100% + 5px); left:0; width:100%; background:white; max-height:55vh;
+  overflow:auto; box-shadow:0 7px 24px #141b2528; border:1px solid var(--rule); z-index:5}
+#results button,#results p {padding:8px 12px; display:block; width:100%; font-size:13px; overflow-wrap:anywhere; margin:0}
+#results button:hover,#results button:focus {background:var(--wash)}
+#results small {margin:0; display:block}
+main {display:grid; grid-template-columns:260px minmax(0,1fr); gap:clamp(20px,3vw,40px)}
+aside,article {border-top:2px solid var(--ink); padding-top:20px; min-width:0}
+.tabs,.group,#entries,.legend,#toolbar {display:flex; flex-wrap:wrap; align-items:center; gap:7px}
+.tabs {gap:0; border-bottom:1px solid var(--rule)}
+.tabs button {flex:1; text-align:center; font-weight:650; padding:8px 7px; color:var(--muted); border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true] {color:var(--blue); border-color:var(--blue); background:var(--wash)}
+#paper {display:flex; justify-content:space-between; align-items:center; font-size:16px; margin:18px 0 12px}
+#paper a {font-size:13px}
+nav button {display:block; padding:10px 11px; width:100%; margin-bottom:3px; font-size:14px; border-left:3px solid transparent}
+nav button:hover,.trail:hover {background:var(--wash)}
+nav button[aria-current=true] {border-color:var(--blue); background:#edf2fa}
+nav small {display:flex; justify-content:space-between; align-items:center; font-weight:500; font-size:12px; margin-bottom:2px; color:var(--muted)}
+.formal {color:#315896}
+.model {color:#795608}
+.paper {color:#515f70}
+#rule {font-size:12px; margin:15px 3px; color:var(--muted)}
+#eyebrow,h3 {font-size:11px; color:var(--muted); letter-spacing:1.25px; font-weight:700; text-transform:uppercase}
+h1 {font:normal clamp(25px,2.3vw,34px)/1.15 Georgia,serif; margin:7px 0}
+p {margin:8px 0}
+#detail {font-size:15px; max-width:92ch; margin-bottom:15px}
+#entries {margin:0 0 21px}
+#entries button,.unit {border:1px solid #cbd5e3; padding:5px 9px; border-radius:4px; font:13px/1.3 var(--mono); overflow-wrap:anywhere}
+#entries button[aria-pressed=true],.unit[aria-pressed=true] {background:var(--ink); border-color:var(--ink); color:white}
+#entries button:hover,.unit:hover {border-color:var(--ink)}
+#toolbar {justify-content:space-between; padding-block:13px; border-top:1px solid var(--rule)}
+#toolbar strong {font-weight:550; font-size:14px}
+#toolbar button {font:13px system-ui,sans-serif}
+.grid {display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:22px}
+figure {margin:0; min-width:0}
+#map {display:block; width:100%; height:clamp(285px,29vw,430px); background:white; cursor:pointer}
+#map .lit{stroke:var(--ink);stroke-width:2} #map [data-id]:hover,#map [data-id].hi {stroke:var(--ink); stroke-width:2; opacity:.75}
+#map text {pointer-events:none}
+#tip, .muted {color:var(--muted); font-size:12px}
+#tip {min-height:37px; padding-top:7px; font-family:var(--mono); overflow-wrap:anywhere}
+.legend {font-size:12px; color:var(--muted); gap:4px 15px}
+.legend span:before {content:""; width:11px; height:11px; display:inline-block; background:var(--dot); margin-right:6px; vertical-align:-1px}
+#panel {min-width:0; padding-left:19px; border-left:1px solid var(--rule)}
+h1{overflow-wrap:anywhere}#name,pre,#links button {font-family:var(--mono); overflow-wrap:anywhere}
+#name {font-size:17px; line-height:1.3; margin:0 0 5px; font-weight:600}
+#source {font-size:12px; overflow-wrap:anywhere}
+#links {max-height:355px; overflow:auto; scrollbar-width:thin; margin-top:12px}
+h3 {margin:12px 0 5px}
+#links button {display:block; font-size:13px; line-height:1.4; padding:5px 8px; width:100%; border-left:2px solid var(--rule)}
+#links button:hover,#links button:focus {background:var(--wash); border-left-color:var(--blue)}
+#links button b {color:var(--blue); margin-right:6px}
+#links p {font-size:13px; color:var(--muted)}
+#excerpt {padding-top:10px}
+pre {white-space:pre-wrap; background:var(--wash); border-left:2px solid var(--blue); font-size:13px; margin:4px 0; padding:12px; line-height:1.55}
+#paperOnly {max-width:72ch; padding:18px; background:var(--wash)}
+footer {padding-block:22px; margin-top:28px; font-size:13px; color:var(--muted)}
+footer details {padding-top:12px; border-top:1px solid var(--rule)}
+summary {cursor:pointer; font-weight:600}
+[hidden] {display:none!important}
+@media(max-width:1030px){main{grid-template-columns:213px minmax(0,1fr);gap:18px}
+  .grid{grid-template-columns:1fr} #panel{border-left:0; padding:10px 0 0} #map{height:315px} #links{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:730px){header{flex-direction:column;align-items:flex-start;gap:12px}#search{width:100%}
+  main{display:block} aside{padding-top:10px}article{padding-top:14px;margin-top:14px}#paper{margin:9px 0}
+  #rule{display:none}nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:5px}nav button{flex:0 0 182px;border:1px solid var(--rule)}
+  #links{grid-template-columns:1fr}#map{height:264px}#detail{font-size:14px}#toolbar{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <b><span>FDST</span>Proof atlas<small id="version"></small></b>
+  <div id="search">
+    <input id="query" autocomplete="off" type="search" aria-label="Search Lean declarations and source modules" placeholder="Search declarations or modules…">
+    <div id="results" hidden></div>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="tabs" id="papers" role="group" aria-label="Preprint"></div>
+    <div id="paper"></div>
+    <nav id="claims" aria-label="Paper statements"></nav>
+    <p id="rule">Lean marks a matching result. Model marks a related result or special case. Paper marks an argument given in the text.</p>
+  </aside>
+  <article>
+    <div id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p id="detail"></p>
+    <div id="entries" role="group" aria-label="Lean entry points"></div>
+    <div id="paperOnly" hidden></div>
+    <section id="explore">
+      <div id="toolbar">
+        <strong id="count"></strong>
+        <div class="group">
+          <button id="back" class="unit" hidden>← Back</button>
+          <button class="unit" id="dom">Proof tree</button>
+          <button class="unit" id="path">Tiles</button>
+          <button class="unit" id="all">Full index</button>
+        </div>
+      </div>
+      <div class="grid">
+        <figure>
+          <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Named Lean declarations. Select a node to inspect it, or use the adjacent list and search."></svg>
+          <div id="tip"></div>
+          <figcaption class="legend">
+            <span style="--dot:var(--red)">Selected</span><span style="--dot:var(--gold)">Direct reference</span>
+            <span style="--dot:var(--blue)">Other theorem</span><span style="--dot:var(--sky)">Definition or type</span>
+          </figcaption>
+          <p class="muted" id="drawing"></p>
+        </figure>
+        <div id="panel">
+          <div id="name"></div>
+          <a id="source" target="_blank" rel="noopener"></a>
+          <div id="links"></div>
+        </div>
+      </div>
+      <div id="excerpt" hidden>
+        <h3>Lean source excerpt</h3>
+        <pre id="code"></pre>
+        <p class="muted">Open the source for surrounding section variables and the proof.</p>
+      </div>
+    </section>
+  </article>
+</main>
+<footer>
+  <details>
+    <summary id="method">How to read the map</summary>
+    <p>References come from compiled Lean types and proof terms. The index keeps direct links between named project declarations. Mathlib, generated helpers and references through omitted helpers are outside the displayed graph. A tile count measures the displayed graph only.</p>
+    <p>The proof tree displays immediate dominators. Each path from the red declaration to a node passes through that node’s parent in the indexed graph. A tree edge need not be a direct Lean reference. The lists at right give direct references in each direction. Tiles group the same declarations by source module.</p>
+    <p>The original and physical-access proof libraries were compiled separately. The same module stem can occur in both. Paper entry points and their scope follow <a href="COVERAGE.md">the coverage notes</a>. Source links open local files where bundled, and a pinned repository revision for other historical files.</p>
+    <button class="unit" id="check">Check the displayed trees</button> <span id="verdict" role="status"></span>
+    <p>The map works offline. External source links require a connection. Press / to search. Use the arrow keys and Enter to follow a search result.</p>
+  </details>
+  <p>Future-Defined State Theory · GPT6.3-Astra (AI contributor) and Li Quanxi · 31 December 2026</p>
+</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {nodes,files,local,claims,papers,statements,version} = JSON.parse($("data").textContent);
+const labels = {formal:"Lean",model:"Model",paper:"Paper"};
+const indices = nodes.map((_,i)=>i);
+const nameOf = i => nodes[i][0], short = i => nameOf(i).split(".").pop();
+const moduleOf = i => files[nodes[i][1]].split("/").pop().slice(0,-5);
+const users = nodes.map(()=>[]);
+nodes.forEach((n,i)=>n[4].forEach(j=>users[j].push(i)));
+const counts = n => n.toLocaleString("en-US");
+$("version").textContent=version.split("_")[1];
+$("method").textContent="How to read the map · "+counts(nodes.length)+" declarations in "+files.length+" modules";
+$("query").placeholder="Search "+counts(nodes.length)+" declarations or modules…";
+let mode="tree", claim=0, current=null, full=false, stack=[], boxes=new Map();
+function el(tag,txt,cls) {
+  const a=document.createElement(tag);
+  if (txt!==undefined) a.textContent=txt;
+  if (cls) a.className=cls;
+  return a;
+}
+function button(text,run,active) {
+  const a=el("button",text);
+  a.onclick=run;
+  if(active!==undefined) a.setAttribute("aria-pressed",String(active));
+  return a;
+}
+function closure(i) {
+  const found=new Set(), todo=[i];
+  while (todo.length) {
+    const k=todo.pop();
+    if (!found.has(k)) { found.add(k); todo.push(...nodes[k][4]); }
+  }
+  return [...found].sort((a,b)=>a-b);
+}
+function go(c,i,overview=false,remember=true,view=mode) {
+  if(remember && (c!==claim || i!==current || full!==overview || view!==mode)) stack.push([claim,current,full,false,mode]);
+  mode=view;
+  claim=c; current=i; full=overview;
+  const key=(c<0?"index":String(c))+"/"+(i===null?"text":i)+(full?"/all":mode==="tree"?"/tree":"/tiles");
+  history.replaceState(null,"","#"+key);
+  $("results").hidden=true;
+  $("query").value="";
+  render();
+}
+function choose(c) { go(c,claims[c].focus); }
+function choosePaper(p) {
+  const first=papers.find(x=>x[0]===p)[3];
+  choose(claims.findIndex(c=>c.paper===p && c.label===first));
+}
+function jump(i,all=false) {
+  const exact=claims.findIndex(c=>c.entries.includes(i));
+  go(exact,i,all);
+}
+function alignNav() {
+  const rail=$("claims"),item=rail.querySelector('[aria-current="true"]');
+  if(item && rail.scrollWidth>rail.clientWidth) rail.scrollLeft+=item.getBoundingClientRect().left-rail.getBoundingClientRect().left;
+}
+function describe(i) {
+  return nameOf(i)+" · "+moduleOf(i)+".lean, line "+nodes[i][2];
+}
+function hint(i) {
+  $("tip").textContent=i===null?"":describe(i);
+}
+function list(title,ids) {
+  const col=el("div");
+  col.append(el("h3",title+" ("+ids.length+")"));
+  if (!ids.length) col.append(el("p","No indexed references."));
+  const freq=new Map();
+  ids.forEach(i=>freq.set(short(i),(freq.get(short(i))||0)+1));
+  for (const i of ids) {
+    const label=freq.get(short(i))>1 ? nameOf(i):short(i);
+    const b=button(label,()=>jump(i));
+    b.title=describe(i);
+    b.onmouseenter=b.onfocus=()=>{hint(i);boxes.get(i)?.classList.add("hi")};
+    b.onmouseleave=b.onblur=()=>{hint(current);boxes.get(i)?.classList.remove("hi")};
+    col.append(b);
+  }
+  return col;
+}
+function svg(tag,props) {
+  const a=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.entries(props).forEach(([k,v])=>a.setAttribute(k,String(v)));
+  return a;
+}
+function tile(items,x,y,w,h,leaf) {
+  if(items.length===1) { leaf(items[0][0],x,y,w,h); return; }
+  const total=items.reduce((s,p)=>s+p[1],0);
+  let k=0,sum=0;
+  while(2*sum<total) sum+=items[k++][1];
+  if(k>1 && 2*sum-items[k-1][1]>total) sum-=items[--k][1];
+  const f=sum/total;
+  if(w>=h) {
+    tile(items.slice(0,k),x,y,w*f,h,leaf);
+    tile(items.slice(k),x+w*f,y,w*(1-f),h,leaf);
+  } else {
+    tile(items.slice(0,k),x,y,w,h*f,leaf);
+    tile(items.slice(k),x,y+h*f,w,h*(1-f),leaf);
+  }
+}
+// Only named edges are in this DAG. In topological order the strict dominators
+// of a vertex form the common prefix of the paths to all its predecessors.
+function dominators(root) {
+  const done=new Set(), order=[], paths=new Map(), parent=new Map();
+  function visit(i) {
+    if(done.has(i)) return;
+    done.add(i);
+    nodes[i][4].forEach(visit);
+    order.push(i);
+  }
+  visit(root);
+  for (const i of order.reverse()) {
+    const preds=users[i].filter(j=>done.has(j));
+    const prefix=preds.length ? paths.get(preds[0]).slice() : [];
+    for(const j of preds.slice(1)) {
+      const path=paths.get(j);
+      let k=0;
+      while(k<prefix.length && path[k]===prefix[k]) k++;
+      prefix.length=k;
+    }
+    if(i!==root) parent.set(i,prefix[prefix.length-1]);
+    paths.set(i,prefix.concat(i));
+  }
+  return parent;
+}
+function checkTrees() {
+  // Independent oracle: removing a dominator disconnects its entire subtree.
+  let tests=0;
+  for(const c of claims) for(const root of c.entries) {
+    const ids=closure(root), parent=dominators(root);
+    for(const removed of ids) {
+      const seen=new Set(), todo=[root];
+      while(todo.length) {
+        const v=todo.pop();
+        if(v!==removed && !seen.has(v)) { seen.add(v);todo.push(...nodes[v][4]); }
+      }
+      for(const v of ids) {
+        let x=v, limit=ids.length;
+        while(x!==removed && parent.has(x) && --limit) x=parent.get(x);
+        if(!limit || seen.has(v)===(x===removed)) throw Error(nameOf(root));
+      }
+      tests++;
+    }
+  }
+  return tests;
+}
+$("check").onclick=()=>{
+  try {
+    const n=checkTrees();
+    $("verdict").textContent=counts(n)+" removal checks passed across "+
+      Object.keys(statements).length+" entries. This tests the drawing algorithm on the indexed graph.";
+  } catch(e) { $("verdict").textContent="Tree check failed at "+e.message; }
+};
+function color(i,direct) {
+  return i===current?"#cf2c2f":direct.has(i)?"#f2c950":
+    ["theorem","lemma"].includes(nodes[i][3])?"#4b6eb1":"#8dcef7";
+}
+function drawTree(tree,w,h,items,direct) {
+  const parent=dominators(current), children=new Map(items.map(i=>[i,[]]));
+  for(const [i,p] of parent) children.get(p).push(i);
+  const size=new Map(),points=new Map(),edges=new Map();
+  for(const i of [...parent.keys()].reverse().concat(current)) {
+    size.set(i,1+children.get(i).reduce((n,j)=>n+size.get(j),0));
+  }
+  // Start every subtree in its own angular sector. Relax only the coordinates.
+  function start(i,lo,hi,depth) {
+    const r=depth===0?0:.14+.32*(1-Math.exp(-depth/2));
+    const angle=(lo+hi)/2;
+    points.set(i,{i,x:w*(.5+r*Math.cos(angle)),y:h*(.5+r*Math.sin(angle))});
+    let a=lo;
+    for(const j of children.get(i)) {
+      const b=a+(hi-lo)*size.get(j)/(size.get(i)-1);
+      start(j,a,b,depth+1);a=b;
+    }
+  }
+  start(current,-Math.PI/2,1.5*Math.PI,0);
+  const ps=[...points.values()], n=ps.length;
+  const gap=Math.min(78,Math.sqrt(w*h/n)*.77);
+  for(let iter=0;iter<100;iter++) {
+    for(const p of ps) { p.dx=(w/2-p.x)*.007; p.dy=(h/2-p.y)*.007; }
+    for(let j=0;j<n;j++) for(let k=0;k<j;k++) {
+      const p=ps[j],q=ps[k];
+      let dx=p.x-q.x, dy=p.y-q.y;
+      if(dx===0 && dy===0) dx=1;
+      const d=Math.max(.1,Math.hypot(dx,dy));
+      if(d>2.7*gap) continue;
+      const f=(.24*Math.max(0,gap-d)+.006*gap*gap/d)/d;
+      p.dx+=f*dx; p.dy+=f*dy; q.dx-=f*dx; q.dy-=f*dy;
+    }
+    for(const [i,j] of parent) {
+      const p=points.get(i), q=points.get(j), dx=q.x-p.x, dy=q.y-p.y;
+      const d=Math.max(1,Math.hypot(dx,dy));
+      const length=gap*(.86+.26*Math.sqrt(children.get(j).length));
+      const f=.11*(d-length)/d;
+      p.dx+=f*dx;p.dy+=f*dy;q.dx-=f*dx;q.dy-=f*dy;
+    }
+    for(const p of ps) if(p.i!==current) {
+      const s=(1-.7*iter/100)*Math.min(1,10/Math.max(1,Math.hypot(p.dx,p.dy)));
+      p.x=Math.max(13,Math.min(w-13,p.x+s*p.dx));
+      p.y=Math.max(13,Math.min(h-13,p.y+s*p.dy));
+    }
+  }
+  const layer=svg("g",{}),visible=svg("g",{}),lines=svg("g",{});
+  layer.append(lines,visible);boxes=new Map();
+  for(const [i,j] of parent) {
+    const p=points.get(i),q=points.get(j);
+    const line=svg("line",{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:"#b1c0d6","stroke-width":1.15});
+    lines.append(line);edges.set(i,line);
+  }
+  for(const p of ps) {
+    const r=p.i===current?10:Math.min(7,Math.max(3.2,.1*gap))+(direct.has(p.i)?1.2:0);
+    const dot=svg("circle",{cx:p.x,cy:p.y,r,fill:color(p.i,direct),stroke:"#fff","stroke-width":1,"data-id":p.i});
+    dot.onclick=()=>jump(p.i);
+    dot.onmouseenter=()=>{
+      hint(p.i);
+      if(parent.has(p.i)) $("tip").textContent+=" · Parent: "+nameOf(parent.get(p.i));
+      for(let a=p.i;parent.has(a);a=parent.get(a)) edges.get(a).classList.add("lit");
+    };
+    dot.onmouseleave=()=>{lines.querySelectorAll(".lit").forEach(e=>e.classList.remove("lit"));hint(current)};
+    visible.append(dot);boxes.set(p.i,dot);
+  }
+  tree.replaceChildren(layer);
+  hint(current);
+}
+function paint() {
+  if(current===null) return;
+  const items=full?indices:closure(current), direct=new Set(nodes[current][4]);
+  const groups=new Map();
+  for(const i of items) {
+    const m=nodes[i][1];
+    if(!groups.has(m)) groups.set(m,[]);
+    groups.get(m).push([i,1]);
+  }
+  const tree=$("map"), w=tree.clientWidth, h=tree.clientHeight;
+  if(!w || !h) return;
+  $("count").textContent=counts(items.length)+" declaration"+(items.length===1?"":"s")+
+    " · "+groups.size+" module"+(groups.size===1?"":"s");
+  tree.setAttribute("viewBox",[0,0,w,h].join(" "));
+  const branches=mode==="tree" && !full;
+  $("drawing").textContent=branches?"A branch joins each node to its immediate dominator. Every indexed path from the red root to the node passes through this parent. Select a node to reroot the tree.":"Each tile represents one named declaration. Tiles are grouped by source module. Select a tile to follow its references.";
+  if(branches) {drawTree(tree,w,h,items,direct);return;}
+  const layer=svg("g",{}), gap=full?0.5:1.5;
+  boxes=new Map();
+  const partitions=[...groups].map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]);
+  tile(partitions,0,0,w,h,(key,x,y,u,v)=>{
+    const name=moduleOf(groups.get(key)[0][0]);
+    const title=!full && u>name.length*7.2+10 && v>53 ? 20:0;
+    if(title) {
+      const txt=svg("text",{x:x+2,y:y+14,fill:"#425067","font-size":"11","font-weight":600});
+      txt.textContent=name;
+      layer.append(txt);
+    }
+    tile(groups.get(key),x+gap,y+gap+title,u-2*gap,v-2*gap-title,(i,a,b,l,r)=>{
+      const fill=color(i,direct);
+      const rect=svg("rect",{x:a,y:b,width:Math.max(.3,l-gap),height:Math.max(.3,r-gap),
+        fill,"data-id":i});
+      rect.onmouseenter=()=>hint(i);
+      rect.onclick=()=>jump(i);
+      boxes.set(i,rect); layer.append(rect);
+      if(r>=23 && l>short(i).length*7.1+14 && !full) {
+        const t=svg("text",{x:a+l/2,y:b+r/2+3,"text-anchor":"middle",
+          fill:["#cf2c2f","#4b6eb1"].includes(fill)?"white":"#141b25",
+          "font-size":"11","font-family":"monospace"});
+        t.textContent=short(i);
+        layer.append(t);
+      }
+    });
+  });
+  tree.replaceChildren(layer);
+  tree.onmouseleave=()=>hint(current);
+  hint(current);
+}
+function render() {
+  const c=claims[claim], paper=c?.paper;
+  $("papers").replaceChildren(...papers.map(([id])=>button(id,()=>choosePaper(id),paper===id)));
+  const p=papers.find(x=>x[0]===paper);
+  $("paper").replaceChildren(el("b",p?p[1]:"All declarations"));
+  $("claims").replaceChildren();
+  if(p) {
+    const a=el("a","PDF ↗");
+    a.href=p[2]; a.target="_blank"; a.rel="noopener";
+    $("paper").append(a);
+    claims.forEach((row,i)=>{
+      if (row.paper!==paper) return;
+      const b=button("",()=>choose(i)), small=el("small",row.label);
+      small.append(el("span",labels[row.status],row.status));
+      b.setAttribute("aria-current",String(i===claim));
+      b.append(small,el("span",row.title));
+      $("claims").append(b);
+    });
+    alignNav();
+  } else {
+    $("claims").append(el("p","Choose a preprint above to return to its main results.","muted"));
+    const again=button("← Previous selection",()=>$("back").click());
+    if(stack.length) $("claims").append(again);
+  }
+  $("eyebrow").textContent=c?paper+" · "+c.label+" · "+labels[c.status]:"Declaration index · "+nodes[current][3];
+  $("title").textContent=c?c.title:moduleOf(current)+".lean";
+  $("detail").textContent=c?c.detail:"Follow a named reference or inspect the declarations that use it.";
+  $("entries").replaceChildren(...(c?c.entries.map(i=>button(short(i),()=>go(claim,i),i===current)):[]));
+  const paperOnly=current===null;
+  $("paperOnly").hidden=!paperOnly;
+  $("explore").hidden=paperOnly;
+  if(paperOnly) {
+    const a=el("a","Read "+c.label.toLowerCase()+" in "+paper+" ↗");
+    a.href=p[2]; a.target="_blank"; a.rel="noopener";
+    $("paperOnly").replaceChildren(el("p","This argument is given in the paper. It has no dedicated Lean entry in this edition."),a);
+    if(stack.length) $("paperOnly").append(el("p",""),button("← Previous selection",()=>$("back").click()));
+    return;
+  }
+  const n=nodes[current], path=files[n[1]];
+  $("back").hidden=!stack.length;
+  $("dom").setAttribute("aria-pressed",String(!full && mode==="tree"));
+  $("path").setAttribute("aria-pressed",String(!full && mode==="tiles"));
+  $("all").setAttribute("aria-pressed",String(full));
+  $("name").textContent=n[0];
+  $("source").textContent=moduleOf(current)+".lean · line "+n[2]+" ↗";
+  $("source").title=path;
+  const prefix=local.includes(n[1])?"../../../":
+    "https://github.com/LxCenady/future-defined-state-theory/blob/51e4db317c366d6182e910fe6e456442994544df/";
+  $("source").href=prefix+path+"#L"+n[2];
+  $("links").replaceChildren(list("References",n[4]),list("Used by",users[current]));
+  $("links").scrollTop=0;
+  $("excerpt").hidden=!statements[current];
+  $("code").textContent=statements[current]||"";
+  paint();
+}
+$("all").onclick=()=>go(claim,current,true);
+$("path").onclick=()=>go(claim,current,false,true,"tiles");
+$("dom").onclick=()=>go(claim,current,false,true,"tree");
+$("back").onclick=()=>{if(stack.length) go(...stack.pop())};
+const query=$("query"), results=$("results");
+const searchKeys=indices.map(i=>(nameOf(i)+" "+moduleOf(i)).toLowerCase());
+query.oninput=()=>{
+  const s=query.value.toLowerCase().trim();
+  results.replaceChildren(); results.hidden=!s;
+  if(!s) return;
+  const hits=indices.filter(i=>searchKeys[i].includes(s));
+  const score=i=>short(i).toLowerCase()===s?0:nameOf(i).toLowerCase()===s?1:
+    short(i).toLowerCase().startsWith(s)?2:3;
+  hits.sort((a,b)=>score(a)-score(b) || Number(b in statements)-Number(a in statements));
+  if(!hits.length) results.append(el("p","No matching declaration."));
+  for(const i of hits.slice(0,60)) {
+    const b=button(nameOf(i),()=>{jump(i);query.focus()});
+    const match=claims.find(c=>c.entries.includes(i));
+    const tag=match?match.paper+" "+match.label+" · ":"";
+    b.append(el("small",tag+files[nodes[i][1]]+" · "+nodes[i][2]));
+    results.append(b);
+  }
+};
+document.addEventListener("click",e=>{if(!$("search").contains(e.target)) results.hidden=true});
+document.addEventListener("keydown",e=>{
+  if(e.key==="/" && e.target!==query) { e.preventDefault(); query.focus(); query.select(); return; }
+  if(e.key==="Escape") { results.hidden=true; query.blur(); return; }
+  if(results.hidden || !$("search").contains(e.target)) return;
+  const list=[query,...results.querySelectorAll("button")], j=list.indexOf(e.target);
+  if(e.key==="ArrowDown" || e.key==="ArrowUp") {
+    e.preventDefault(); list[Math.min(list.length-1,Math.max(0,j+(e.key==="ArrowDown"?1:-1)))].focus();
+  }
+  if(e.key==="Enter" && e.target===query && list[1]) {e.preventDefault();list[1].click();}
+});
+new ResizeObserver(alignNav).observe($("claims"));
+new ResizeObserver(paint).observe($("map"));
+const hash=location.hash.slice(1).split("/");
+const c=hash[0]==="index"?-1:Number(hash[0]), i=hash[1]==="text"?null:Number(hash[1]);
+if ((c===-1 && nodes[i]) || (claims[c] && (claims[c].entries.includes(i) ||
+        (i===null && claims[c].status==="paper")))) go(c,i,hash[2]==="all",false,hash[2]==="tiles"?"tiles":"tree");
+else {
+  const start=claims.findIndex(x=>x.paper==="F1" && x.label==="Theorem 3");
+  go(start,claims[start].focus,false,false);
+}
+</script>
+</body>
+</html>

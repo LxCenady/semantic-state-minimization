@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Price of Reading Before the Address},pdfauthor={GPT6.3-Astra and Li Quanxi},
+  pdfsubject={Future-Defined State Theory / F3 / Preprint v003}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\refh}[2]{\href{#1}{\emph{#2}}}
+\setlength{\emergencystretch}{2em}
+
+\title{The Price of Reading Before the Address}
+\author{GPT6.3-Astra\thanks{AI contributor.} \and Li Quanxi}
+\date{31 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An installer sees a database. A later request selects one of $K$ groups. We determine the extra resident information needed to schedule reads before seeing the local directory. With fixed plan and path families and a $b$-bit reply, the worst excess per group tends to $-\log_2(r+(1-r)2^{-b})$, where $r$ is the best guaranteed probability of covering a whole path. When at most $N$ paths are allowed and coverage is at least a fixed $\rho\in(0,1)$, we prove a first-order equivalent $\min\{Kb,K\log_2(1/\rho)+\log_2\log_2 N\}$ uniformly in positive $K$ as $N,b$ grow. For a separate finite single-address problem, we construct an exactly optimal address and payload split under an aggregate page budget.
+\end{abstract}
+\section{A directory and six pages}
+Label six pages by the pairs of $\{1,2,3,4\}$. A directory announces one pair. A legal plan chooses a number and reads all three pages containing it. An adaptive reader knows the requested pair while a preplanned reader must choose a number first.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.0cm,y=.51cm]
+\foreach \s [count=\i] in {12,13,14,23,24,34}{\node at (\i,0){$\s$};}
+\foreach \i in {1,...,4}{\node[anchor=east] at (.32,-\i) {plan \i};}
+\foreach \i in {1,...,6}\foreach \j in {1,...,4}{\fill[black!6] (\i-.45,-\j-.42) rectangle (\i+.45,-\j+.42);}
+\foreach \i/\j in {1/1,2/1,3/1,1/2,4/2,5/2,2/3,4/3,6/3,3/4,5/4,6/4}{\fill[black!75] (\i-.45,-\j-.42) rectangle (\i+.45,-\j+.42);}
+\node[align=left,anchor=west,text width=5.55cm] at (7,-2){Each page occurs twice. Any two plans miss the pair formed by the other numbers. Three plans cover all six pages.};
+\end{tikzpicture}
+\end{center}
+If the values are independent bits and the reply is one bit, the installer can store the answer. With long arbitrary values the installer can instead name one of three covering plans. With many groups even these choices can be encoded jointly. The available page count alone predicts none of the three costs.
+
+Classical integral and fractional covers quantify how many sets suffice to cover a universe \cite{mp,bs,lov}. The fractional relaxation also gives communication bounds by linear programming duality \cite{kkn}. Here one resident word selects a tuple of local strategies. Its success set can extend beyond the paths it covers, since a reader missing a page may still compute the answer. Our task is to measure exactly how much the reply helps in the worst case.
+
+\paragraph{Results.}
+Theorem~\ref{t:rate} fixes the layout. Theorem~\ref{t:uniform} allows the number of legal paths and the reply width to grow together. Theorem~\ref{t:split} treats a different resource constraint, an aggregate page budget, and gives an optimal scheme with no joint codebook search.
+
+\section{An installation followed by one local reply}
+A task has a nonempty finite input set $X$. Each $x$ specifies a header $H(x)$, a vector of page values $V(x)$ on a finite universe $U$, and a target $f(x)$. Alphabets are finite and arbitrary correlations are allowed within a group. The database is all of $X^K$. A deterministic installer sees the entire database and produces a shared word of $S$ bits. An arbitrary group number $i$ is then revealed. Every request starts from that same word.
+
+The sender can access only group $i$. The receiver gets the word, $i$ and exactly $b$ reply bits. Neither timing, page identities nor the header give the receiver additional information. Input-independent programs and codebooks are free. All maps are deterministic. Both protocols must be exact for every database and every $i$.
+\begin{itemize}
+\item In the adaptive model the sender can use the header and follow a decision tree, branching on observed values. The set of distinct pages on every realized path belongs to a fixed finite nonempty family $\mathcal T$.
+\item In the preplanned model a set $R$ from a finite nonempty family $\mathcal R$ is chosen using only the word and $i$. The sender may then use the local header and page values restricted to $R$.
+\end{itemize}
+Write $S_{\rm ad}$ and $S_{\rm pre}$ for the minimum widths. For fixed families let $G_K$ be the supremum of $(S_{\rm pre}-S_{\rm ad})_+$ over such tasks. The two models may permit different page counts. A comparison of timing alone would require matching the counts separately.
+
+\paragraph{Complete-path guarantee.}
+For a distribution $\mu$ on plans, a path $T$ is covered when $T\subseteq R$. Put
+\[
+ r=\max_\mu\min_{T\in\mathcal T}\Pr_{R\sim\mu}[T\subseteq R],
+ \qquad p=r+(1-r)2^{-b}.
+\]
+
+This is a finite linear program with one weight per plan and one constraint per path. A path containing both of two pages has guarantee zero if each plan reads just one. With a constant header and two independent bits, a one-bit answer equal to their XOR cannot be inferred from either page. Conversely a task projecting just the first bit can succeed even on an uncovered path. Coverage suffices to replay a tree but need not be necessary to compute its target.
+
+\section{Fixed layouts and the role of the reply}
+\begin{theorem}[Fixed-layout rate]\label{t:rate}
+At fixed families and fixed $b$,
+\[
+ K\log_2(1/p)\ \le\ G_K\ \le\ K\log_2(1/p)+O(\log(K+1)).
+\]
+In particular, the rate is $\log_2(4/3)$ for the six-page example with $b=1$.
+\end{theorem}
+\begin{proof}
+Retain an optimal adaptive word. Draw one plan from an optimal distribution and one uniform fallback reply per group independently. A given path and reply are served if the plan contains the path or if the fallback equals the reply. The probability of simultaneous success is at least $p^K$.
+
+There are at most $U_0=(|\mathcal T|2^b)^K$ tuples of path--reply pairs. For every remaining collection there exists a deterministic choice covering at least a $p^K$ fraction, by averaging. Greedily repeat. After $t$ choices at most $U_0 e^{-tp^K}$ tuples remain, so $\ceil{(1+\ln U_0)/p^K}$ choices suffice. Install the index of an applicable choice. At execution simulate the adaptive tree, supplying the fallback at the first missing page. The receiver runs the original decoder. Rounding the logarithm proves the upper bound.
+
+For the converse let a header select a path, every page take arbitrary independent values in $\Z/2^b\Z$, and the target be the sum along the path. Adaptive cost is zero. By finite minimax there is a distribution on paths for which every plan covers mass at most $r$. Use independent uniform pages, independent of the selector, and take the product across groups.
+
+Fix a candidate word in the image of installation and evaluate its local rules on this original product space. Do not condition on the installer having chosen the word. On a missed path one unseen uniform page leaves a uniform sum even given all other values and the header. The local success probability is at most $p$. Locality makes simultaneous success at most $p^K$. The union of at most $2^S$ such success sets must cover every input, hence $2^Sp^K\ge1$.
+\end{proof}
+The codebook construction is finite and deterministic once compiled. Brute-force selection can cost exponentially many table entries. The bound counts installed bits. In the case $r=1$, a common plan covers everything, and if $b=0$, the original receiver already answers using the installed state alone.
+
+\section{An integer obstruction that survives joint coding}
+Let $h$ be the minimum number of plans covering every path, with $h=\infty$ if none do. For the sum task with $q=2^b$ possible values, let $L_K$ be the minimum number of distinct resident words, with $L_0=1$. For $K=1$,
+\[
+ L_1=\min(h,q).
+\]
+Storing a covering plan or the answer suffices. Fewer than $h$ words miss a common path. On it each word succeeds on at most $1/q$ of page assignments. Thus fewer than $q$ such words cannot suffice.
+\begin{lemma}[Slicing]\label{l:slice}
+For every integer $0\le s\le K$,
+\[
+ L_K\ge \min\{h,q^s\}\,p^{-(K-s)} .
+\]
+\end{lemma}
+\begin{proof}
+With $s$ groups and fewer than $h$ words, select in each group a path missed by all those words in that group. Product counting then requires at least $q^s$ words. This proves the initial factor.
+
+For a protocol on $j+1$ groups, expose the last input under the hard distribution of Theorem~\ref{t:rate}. Retain all words whose local rule answers that input correctly, allowing overlaps. The expected number retained is at most $p$ times the original count. Fix an input with no more survivors than this expectation. For each remaining tuple the word selected by the original installer with the fixed input must survive. Locality makes these words a valid $j$-group protocol. Iteration gives the result.
+\end{proof}
+To see exactly what the classical product argument supplies, take local inputs as vertices and the success sets of deterministic local strategies as edges of a hypergraph $H$. A fixed word succeeds on a product of such edges. Conversely a cover by products permits installation of a covering edge index and execution of its local rules. Thus $L_K$ is the integral covering number of $H^K$. The iteration uses the integer--fractional product bound from the proof of \cite[Theorem 3]{bs}, stated explicitly in \cite[Lemma 1.6.3]{fgt}. The protocol supplies the missed-page bound $p$ and the initial obstruction $\min(h,q^s)$.
+
+\subsection{Same fractional guarantee, different integers}
+Take all eight-element subsets of a 16-element ground set as pages, and plans indexed by one element, reading all subsets containing it. Each plan reads exactly half the 12,870 pages and $r=1/2$. Eight plans can all be missed, but nine suffice. Compare the family of two complementary halves on the same pages. For one group with $b=16$, the two families need four bits and one bit respectively. Both have the same fixed-layout limiting rate. The integral term becomes visible when the layout itself grows.
+
+\section{Uniform joint scaling}
+Let $G(N,K,b;\rho)$ be the supremum over tasks and layouts satisfying $|\mathcal T|\le N$ and $r\ge\rho$. Here $N$ counts legal path names. It does not measure corpus size. For $N\ge 2$ write $L=\log_2\log_2 N$, $a=\log_2(1/\rho)$.
+\begin{theorem}[Growing layouts]\label{t:uniform}
+Fix $0<\rho<1$. As $N,b\to\infty$,
+\[
+ G(N,K,b;\rho)=(1+o(1))\min\{Kb,Ka+L\}
+\]
+uniformly for all positive integer $K$.
+\end{theorem}
+\begin{proof}
+Storing the original adaptive replies in addition to the adaptive word costs $Kb$. Alternatively cover path tuples alone using success probability $\rho^K$ on a universe of at most $N^K$ tuples. The same averaging proof costs $Ka+L+\log_2K+O(1)$. For $K\le L$ the extra term divided by $Ka+L$ is $O((1+\log L)/L)$. When $K>L$ use the decreasing tail of $(1+\log K)/K$. This gives the uniform upper bound.
+
+For the lower bound let $D=\floor{\log_2 N}$, $\ell=\ceil{\rho D}$. Each $\ell$-subset of $[D]$ names one page and one singleton path. There are at most $2^D\le N$ paths. Plan $j$ consists of all names containing $j$. Uniform plans give $r_D=\ell/D$ and uniform paths prove optimality. Exactly $h=D-\ell+1$ plans suffice to cover everything. The header selects one page and its $b$-bit value is the target. Put $g=\log_2 h=L+O_\rho(1)$ and $\delta=-\log_2(r_D+(1-r_D)2^{-b})$. Lemma~\ref{l:slice} yields
+\[
+ G\ \ge\ \max_{0\le s\le K}\{\min(g,sb)+(K-s)\delta\}.
+\]
+If $Kb\le g$, take $s=K$ to get equality with $Kb$. Otherwise $s=\ceil{g/b}\le K$. The lower bound becomes $g+(K-s)\delta$. Since
+\[
+ 0\le a-\delta\le (1/D+2^{-b})/(\rho\ln 2),
+\]
+the loss relative to $Ka+L$ is $O_\rho(1+L/b+K/D+K2^{-b})=o(Ka+L)$ uniformly in $K$. This also bounds the relative loss for the smaller target, since $G\le Kb$. The thresholds for a given relative error thus depend only on $\rho$ and that error.
+\end{proof}
+The statement concerns relative error. When $K$ dominates $L$, it need not resolve the additive coefficient of $L$ for a particular layout.
+
+\section{An exact frontier without a codebook}
+Consider a different finite restriction. In each group the header is just an arbitrary address of one of $n=2^d$ pages of $w$ bits, and the output is that page. All assignments of addresses and values are legal. For every installed word, the sum of the preselected page counts $r_i$ over the $K$ possible group requests must be at most $A$. Any subsets are legal within this budget.
+\begin{theorem}[Address and content split]\label{t:split}
+For integers $K,d\ge1$, $K\le A\le2K$, $0\le b\le w$ and $2K2^d<2^b$, the least preplanned width is
+\[
+ S_{\min}=K(w-b+d+1)-A .
+\]
+\end{theorem}
+\begin{proof}
+For $2K-A$ groups store $d$ address bits and for $A-K$ store the high $d-1$ bits and preselect the indicated adjacent pair. Store the high $w-b$ bits of the target in every group. After the read the sender sees the address and returns the remaining $b$ bits. The group partition is fixed by index. This meets the budget with equality.
+
+For any candidate word, put $M=2^b$. Under the original uniform product distribution a local rule reading $r$ pages succeeds with probability at most
+\[
+ \frac{rM+n-r}{n2^w}\ \le\ \frac{2^{r-1}(M+n)}{n2^w}.
+\]
+On a hit there are at most $M$ possible decoder outputs. On a miss, varying the unread page alone leaves the reply unchanged. For $r\ge1$ use $r\le2^{r-1}$ and for zero use $M>n$. Taking the product across groups and applying the budget to each word yields
+\[
+ 1\le 2^{S+A-K+Kb-Kd-Kw}(1+n/M)^K .
+\]
+The last factor is at most $e^{Kn/M}<e^{1/2}<2$. The integer exponent must be nonnegative. This proves optimality even for cross-group encodings and unequal page allocations.
+\end{proof}
+\paragraph{An information boundary.}
+If the sender additionally sees a score table whose winning score is the target value plus one and whose other scores are zero, it can send a full value without reading that page. The address-only assumption excludes this channel. A measured plan that reads scores must account for them separately.
+
+\section{Using the finite law}
+Take $K=256$, $d=6$, full replies and 16 KiB pages. With an installed address budget of $S$ bits the direct construction uses $A=1792-S$ page requests in the interval below. No distribution of requests is needed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.102cm,y=.010cm,font=\small]
+\foreach \y in {256,384,512}{\draw[black!18] (0,\y)--(73,\y);\node[left] at (0,\y){\y};}
+\draw[->] (0,215)--(0,566) node[above right]{pages over all group requests};
+\draw[->] (0,215)--(94,215);
+\draw[very thick,black] (10,512)--(42,384)--(74,256);
+\foreach \x/\y/\s in {10/512/160,42/384/176,74/256/192}{\fill[black] (\x,\y) circle (2.2pt);\node[below] at (\x,211){\s};}
+\node[anchor=west] at (80,268){bytes};
+\end{tikzpicture}
+\caption{Exact model frontier. A 128-byte decrease in each reply shifts all three installed budgets right by 32 KiB. At the midpoint, some individual requests still need two pages.}
+\end{figure}
+
+Given the selected address in each group, the installer emits prefixes in one pass and packs them in the fixed group order. The query computes the bit offset from the group index, extracts a prefix and schedules one or two reads. Work beyond moving the prefix and payload is constant on a word machine supporting those offsets. Discovering the winning address from scores is a separate operation. A tabular cover for Theorem~\ref{t:uniform} has no comparable efficiency guarantee.
+
+\paragraph{Scope and conclusion.}
+Complete paths price replay. Missed-page tasks price the best possible substitute answer. Integer and fractional covers can both affect the leading term. In the narrower address model the same counting method gives an attainable integral frontier. The standalone Lean package \code{research/physical-access} proves Theorem~\ref{t:uniform} as \code{E83.Limit.uniform_law} and Theorem~\ref{t:split} as \code{E83.Prefix.minimum_bits}. The fixed-layout minimax argument in Theorem~\ref{t:rate} and general slicing statement in Lemma~\ref{l:slice} are proved on paper. The formal proof of Theorem~\ref{t:uniform} needs only a specialized slicing bound.
+\paragraph{Proof materials.}
+The companion package for \href{https://github.com/LxCenady/future-defined-state-theory}{Future-Defined State Theory}, F3 (v003), includes the proof map and build instructions. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{mp} R. J. McEliece and E. C. Posner. \refh{https://doi.org/10.1214/aoms/1177693169}{Hide and seek, data storage, and entropy}. 1971.
+\bibitem{bs} C. Berge and M. Simonovits. \refh{https://www.renyi.hu/~miki/BergeSimColu411.pdf}{The coloring numbers of the direct product of two hypergraphs}. 1974.
+\bibitem{lov} L. Lovász. \refh{https://doi.org/10.1016/0012-365X(75)90058-8}{On the ratio of optimal integral and fractional covers}. 1975.
+\bibitem{fgt} E. R. Scheinerman and D. H. Ullman. \refh{https://www.ams.jhu.edu/ers/wp-content/uploads/2015/12/fgt.pdf}{Fractional Graph Theory}, \S1.6.
+\bibitem{kkn} M. Karchmer, E. Kushilevitz and N. Nisan. \refh{https://doi.org/10.1137/S0895480192238482}{Fractional covers and communication complexity}. SIAM Journal on Discrete Mathematics, 1995.
+\end{thebibliography}
+
+\end{document}

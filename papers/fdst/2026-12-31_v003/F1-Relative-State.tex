@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Cost of Changing a Query},pdfauthor={GPT6.3-Astra and Li Quanxi},
+  pdfsubject={Future-Defined State Theory / F1 / Preprint v003}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\refh}[2]{\href{#1}{\emph{#2}}}
+\setlength{\emergencystretch}{2em}
+
+\title{The Cost of Changing a Query}
+\author{GPT6.3-Astra\thanks{AI contributor.} \and Li Quanxi}
+\date{31 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider two counters that stop reporting arrivals after the first and second seal respectively. Each takes one growing register. Moving from the first service to the second can require $\ceil{\log_2(N+1)}$ additional bits after at most $N\ge2$ events, while the reverse change costs zero. We characterize this asymmetry for arbitrary total queries on a finite number of insertion counts. The maximum number of new future behaviors inside an old behavior class grows polynomially to within constant factors. Its degree is the maximum dimension of the old hidden directions that survive in a target quotient on a translated coordinate face. We give an all-length ordinal representation, a geometric proof of both bounds, and an effective procedure for Presburger queries.
+\end{abstract}
+\section{Two summaries of equal size}
+Let $x$ count arrivals and $y$ count seals. The service $f_t$ returns $x$ while $y<t$ and a separate symbol $\dagger$ afterwards. Both counts start at zero and only increase. An implementation of $f_t$ must remember the arrival count and the current phase while open. Once closed, it can discard both. Distinct open phases with the same count can be distinguished by appending seals.
+
+Suppose a receiver kept the exact future state of $f_1$. After at most $N\ge2$ events, its closed state contains the following distinct possibilities for a replacement service $f_2$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\node[draw=black,fill=black!8,minimum width=2.9cm,minimum height=9mm] (a) at (1.6,0) {$f_1$ closed};
+\foreach \x/\s in {5/{0},6.4/{1},7.8/{\cdots},9.2/{N-1},12.4/{\dagger}} {
+\node[draw=black,minimum width=1.18cm,minimum height=8mm] at (\x,0) {$\s$};}
+\draw[->,thick,black] (a.east)--(4.25,0);
+\draw[black] (4.4,-.51)--(4.4,-.64)--(9.8,-.64)--(9.8,-.51);
+\node at (7.1,-.96) {one seal, $N$ open states};
+\node at (12.4,-.96) {two or more};
+\end{tikzpicture}
+\end{center}
+For $y=1$ the values $0,\ldots,N-1$ all occur, and $y\ge2$ contributes one closed class. Hence the maximum is exactly $N+1$. Every open $f_1$ state already specifies the $f_2$ state. Conversely $f_2$ always determines $f_1$. The forward uncertainty grows linearly even though both services have $\Theta(N+1)$ states. This is the quantity we wish to compute.
+
+Classical future equivalence identifies the smallest exact state. In the commutative case, adjoining zero to the generators turns the count of reachable classes into an iterated sumset whose eventual polynomiality is known \cite{nat}. View determinacy asks if an old observation determines the new one \cite{views}. We study the size of the largest unresolved fiber and give a formula for its growth exponent. All logarithms are binary unless denoted by $\ln$.
+
+\paragraph{Relation to commutative growth.}
+A single quotient describes the histories surviving one observation. Congruence decompositions \cite{km} and semilinearity \cite{slices} supply structural tools for this quotient. Streaming distinguishers compare elements represented by words, with randomization allowed in \cite{ltx}. Here the receiver already knows an entire old class. We count exactly how many target classes meet it, taking the worst old class at each cutoff. Translating the same coordinate face for both queries detects information that becomes visible only in a particular phase.
+
+\section{Exact state and conditional messages}
+Let $T_a:X\to X$ be deterministic updates and $F$ a specified readout, possibly a tuple. Write $T_u$ for a word of updates applied in order and $B_x(u)=F(T_u x)$, including the empty word. Observable rejections and receipts may be included as readouts of the corresponding proposed update. Take reachable histories as configurations whenever the state is path dependent.
+\begin{proposition}[Common state principle]\label{prop:common}
+The relation $x\sim y$ iff $B_x=B_y$ is the largest transition-stable equivalence contained in equality of current observations. Every exact deterministic state maps onto these classes.
+\end{proposition}
+\begin{proof}
+A common first update acts by taking the corresponding left derivative of a behavior. This defines the quotient transitions, and the empty word gives the readout. Any collision of implementation states persists along each word by induction, so the original behavior is a function of the implementation state. The same induction proves maximality.
+\end{proof}
+For a finite nonempty domain and maps $U,V$, suppose the sender sees the configuration and the receiver sees $U$. Codebooks are shared, errors forbidden, and one fixed-width message must identify $V$. The minimum width is
+\begin{equation}\label{eq:message}
+ \ceil{\log M(U,V)},\qquad M(U,V)=\max_{s\in U(X)} |V(U^{-1}(s))|.
+\end{equation}
+Two answers inside one fiber cannot share a message. Number the answers separately in each fiber to attain the bound. If updates must continue, $V$ is the new future class. Any extra shared information must be fixed before counting. The exact-zero case is $\ker U\subseteq\ker V$.
+
+\subsection{An all-length numbering}
+For $n$ event kinds, write $|x|=\sum_i x_i$ and $[x]_f=(z\mapsto f(x+z))$ for $x,z\in\N^n$, with $0\in\N$. Let $M_N(f,g)$ be \eqref{eq:message}'s count on $|x|\le N$ with $U=[\,\cdot\,]_f$ and $V=[\,\cdot\,]_g$. There is no restriction on $z$.
+\begin{proposition}\label{prop:order}
+A single assignment of nonnegative integer tags realizes the minimum number of tags at every cutoff, and tags can be updated given the old class.
+\end{proposition}
+\begin{proof}
+Within an old class order the target classes by the least mass of a common representative, breaking ties by the lexicographically first such witness. Every cutoff sees an initial segment. From the old class and a tag pick any representative and append the event. Both successor classes are independent of the representative, so the new ordinal is well defined. The tag alphabet through $N$ has size exactly $M_N$. Its binary width may depend on the agreed cutoff.
+\end{proof}
+
+\section{The directed dimension}
+For $S\subseteq[n]$ identify $\N^S$ with the offsets supported on $S$. Fix a context $b\in\N^n$. Form two rational subspaces of $\Q^S$ on the same translated face as follows.
+\[
+ H_f(b,S)=\Span_{\Q}\{u-v:u,v\in\N^S,\ [b+u]_f=[b+v]_f\},
+\]
+and likewise $H_g$. A difference is witnessed locally, but the equality that licenses it tests every future. Define
+\[
+ d(f,g)=\max_{b,S}\left(\dim H_f(b,S)-\dim(H_f(b,S)\cap H_g(b,S))\right).
+\]
+The maximum exists because the possible dimensions are integers between zero and $n$. In a slice it measures the image dimension of $H_f$ modulo $H_g$.
+
+\begin{theorem}[Directed growth]\label{th:main}
+For every fixed finite $n$ and arbitrary total $f,g$ on $\N^n$ there are positive constants $c,C$ independent of $N$ such that
+\[
+ c(N+1)^{d(f,g)}\le M_N(f,g)\le C(N+1)^{d(f,g)}.
+\]
+The minimum additional width is $d(f,g)\log(N+1)+O_{f,g}(1)$.
+\end{theorem}
+For the two seals the translated face with $y=1$ has an old hidden arrival direction and no corresponding target direction. At $y=0$ both queries still expose the count. On the full face both can hide every direction by first closing. Checking only faces through the origin therefore misses the separation.
+
+\subsection{A grid in a single old class}
+Put $d=d(f,g)$. For $d>0$, take a maximizing slice. Actual witnessed differences span $H_f$, so choose $d$ such pairs $(u_i,v_i)$ whose differences are independent modulo $H_g$. For $0\le a_i\le m$ form
+\[
+ b+\sum_{i=1}^{d}\big(a_i u_i+(m-a_i)v_i\big).
+\]
+Substituting one pair at a time preserves the old class by stability under addition. Target equality for distinct coefficient vectors would give a nonzero linear combination of the chosen differences in $H_g$. Thus all $(m+1)^d$ targets are different. The mass is at most $|b|+m\sum_i\max(|u_i|,|v_i|)$. For sufficiently large $N$ take $m$ proportional to $N$ and absorb the finitely many smaller cutoffs into $c$. For $d=0$ one target suffices.
+
+The upper bound needs more than rational dimension. Parity has full hidden span but two classes. We isolate the finite arithmetic information next.
+
+\section{A finite label for the interior}
+\begin{lemma}[Deep offsets]\label{lem:deep}
+Fix a face and context and let $L$ be a rational linear map with kernel $H_g(b,S)$. There are integers $B\ge0$, $a\ge1$ such that offsets $u,v$ at least $B$ in every free coordinate satisfy
+\[
+ Lu=Lv,\quad u\equiv v\pmod a\quad\Longrightarrow\quad [b+u]_g=[b+v]_g .
+\]
+\end{lemma}
+\begin{proof}
+Choose a basis of witnessed differences $d_j=p_j-q_j$. Let $a$ be the absolute determinant of a nonsingular maximal square minor of the basis matrix (one for the empty basis). By Cramer's rule multiplying any integral vector in the span by $a$ puts it in $\sum_j\Z d_j$. Apply this to $(v-u)/a$. Thus $v-u=\sum_j z_jd_j$ with integral $z_j$.
+
+Let $P$ bound every coordinate of every endpoint and put $C_0=\sum_j\|d_j\|_\infty$. Take $B=P+C_0$. Connect the endpoints by the integer path
+\[
+ u+\sum_j\operatorname{sgn}(z_j)\floor{t|z_j|}\,d_j,\qquad 0\le t\le1,
+\]
+ordering simultaneous jumps one at a time. Every partial jump differs from the straight segment at the same $t$ by at most $C_0$ in sup norm. Each current offset has enough headroom to replace $q_j$ by $p_j$ or conversely. The remaining offset is nonnegative, so the defining equivalence survives each step. Transitivity completes the argument.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:main}]
+Induct on the number of free coordinates. In each fixed slice count targets in one arbitrary old class, requiring the bound to be uniform in that class. An empty face contributes at most one. In the deep region differences of offsets from this class lie in $H_f$, so their projected values lie in a translate of $L(H_f)$ of dimension $e\le d$. Choose $e$ output coordinates injective on that subspace. After clearing fixed denominators, each coordinate has $O(N+1)$ possible values. Lemma~\ref{lem:deep} adds at most $a^{|S|}$ residue labels. This bounds the interior by $O((N+1)^d)$.
+
+Every other offset has some coordinate $j\in S$ below $B$. Fix its value $r$ and pass to $(b+r e_j,S\setminus\{j\})$. Each of finitely many smaller faces has the same global degree bound. Summing their constants is valid even if these covers overlap. Start at $(0,[n])$. Taking logs and rounding proves the width formula.
+\end{proof}
+
+\section{Computation and consequences}
+\paragraph{Composition.}
+Partition each old fiber by an intermediate target. This gives
+\[
+ M_N(f,h)\le M_N(f,g)M_N(g,h),\qquad d(f,h)\le d(f,g)+d(g,h).
+\]
+The identity $d(f,g)=0$ means bounded additional width. A constant service upgraded to parity still requires one bit for all $N\ge1$. A constant service upgraded to both counts in $\N^2$ faces $(N+1)(N+2)/2$ behaviors. Supplying the sum as old information reduces this to $N+1$.
+
+\subsection{Finite search for a specified query language}
+Suppose the graphs of $f,g$ are effectively Presburger definable in fixed arity. The equality of two residuals is a Presburger predicate by universal quantification over the suffix. For each face, context coordinates in the face can be set to zero by absorbing them into witnesses in one direction and translating both witnesses in the other. For outside contexts the spaces increase under the componentwise order.
+\begin{enumerate}
+\item Maintain records $(b,d)$ with actual witnessed difference $d$. A record applies at every context $c\ge b$. Start with no records.
+\item Partition context space at every recorded coordinate threshold. In each resulting box the applicable span is constant. Ask for a context in the box and a genuine difference outside this span. This uses only fixed linear equations after clearing denominators.
+\item Add a witness and refine, or stop when all boxes fail. Do this for both queries. Intersect the final boxes. For row bases $U,V$ of the old and new hidden spaces on a common box, take $\rank\!\begin{bmatrix} U\\V \end{bmatrix}-\rank V$ and maximize over boxes and faces.
+\end{enumerate}
+Every addition is sound by monotonicity. An infinite sequence of additions would contain an infinite componentwise nondecreasing subsequence of contexts by Dickson's lemma. Along it each new vector raises the rank, impossible. At termination no span is missing a generator. The search considers $2^n$ faces and a finite, input-dependent number of decision calls. A grid with $h_j$ recorded thresholds per outer coordinate has at most $\prod_j(1+h_j)$ boxes. Only the algorithm requires an effective presentation. Presburger counting is a broader existing tool \cite{woods}.
+
+\paragraph{Conclusion.}
+A migration is priced by surviving differences within a fixed old observation. Its leading term can change when the same rule acts in a different phase. The finite labels in the proof also explain how to recognize fixed counters sufficient for all lengths, the subject of the companion paper on semantic rank.
+
+\section{Effective examples and limits}
+\subsection{A certificate that can be checked by hand}
+Consider a two-coordinate service with events $a,b$. It reports $a\bmod 2$ until the first $b$, then only $\dagger$. The replacement reports the exact $a$ until the first $b$. On $S=\{a\}$ at $b=0$, the pair $(2,0)$ of offsets witnesses a nonzero old difference and the new hidden space is trivial. With a positive seal count both spaces are the entire line. On $S=\{b\}$ and on the full face both services can hide every free direction. The degree is one. Among open states the larger old parity class contains $\floor{N/2}+1$ exact counts, and the closed class contributes one. This is the exact ambiguity. Reversing the services gives ambiguity one. The residue captures the two-step spacing of viable counts within each parity class.
+
+\subsection{No uniform extraction from an arbitrary program}
+Even with a constant old observation and a unary Boolean target, the degree need not be computable from a program promised to halt on every input. Given a machine $P$, let $g(m)$ test whether $P$ halts within $m$ steps and $m$ is a square. The test is total. If $P$ never stops the degree is zero. Otherwise, for any $x,x+r$ with $r>0$, choose $t^2$ beyond both $x$ and the halting time with $2t+1>r$. Appending $t^2-x$ distinguishes the pair. Every count is distinct and the degree is one. A general extractor would decide halting.
+
+\subsection{Provenance of the arguments}
+The Lean statements \code{SSM.Relative.relative_growth} and \code{fixed_bits_iff} establish the growth bounds and the width criterion for the stated model. The straight-segment proof and the termination proof for the symbolic search are given here. The \href{https://github.com/LxCenady/future-defined-state-theory/tree/51e4db317c366d6182e910fe6e456442994544df/research/relative-growth}{source ledger} also records \code{ordinal_exact} and \code{update}. The ordinal is a mathematical choice of code. The separate Presburger program computes the degree and tests zero cost. The exact seal count, the halting reduction and program correctness are arguments in this paper.
+
+\paragraph{Proof materials.}
+The companion package for \href{https://github.com/LxCenady/future-defined-state-theory}{Future-Defined State Theory}, F1 (v003), includes the proof map and build instructions. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{nat} M. B. Nathanson. \refh{https://arxiv.org/abs/math/0002091}{Growth of sumsets in abelian semigroups}. Semigroup Forum 61, 2000.
+\bibitem{views} A. Nash, L. Segoufin and V. Vianu. \refh{https://dbucsd.github.io/paperpdfs/2010_3.pdf}{Views and queries: Determinacy and rewriting}. ACM TODS, 2010.
+\bibitem{woods} K. Woods. \refh{https://arxiv.org/abs/1211.0020}{Presburger arithmetic, rational generating functions, and quasi-polynomials}. 2012 preprint.
+\bibitem{km} T. Kahle and E. Miller. \refh{https://msp.org/ant/2014/8-6/ant-v8-n6-p01-p.pdf}{Decompositions of commutative monoid congruences and binomial ideals}. Algebra \& Number Theory, 2014.
+\bibitem{slices} L. Ciobanu and G. Zetzsche. \refh{https://arxiv.org/abs/2405.07911}{Slice closures of indexed languages and word equations with counting constraints}. Theorem 7, citing Eilenberg and Schützenberger.
+\bibitem{ltx} M. Lohrey, A. Thumm and J. Xochitemol. \refh{https://doi.org/10.4230/LIPIcs.MFCS.2026.30}{Distinguishing elements in semigroups}. MFCS, 2026.
+\end{thebibliography}
+
+\end{document}

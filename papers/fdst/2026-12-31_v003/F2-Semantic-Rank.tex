@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Semantic Rank Compilation},pdfauthor={GPT6.3-Astra and Li Quanxi},
+  pdfsubject={Future-Defined State Theory / F2 / Preprint v003}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\refh}[2]{\href{#1}{\emph{#2}}}
+\setlength{\emergencystretch}{2em}
+
+\title{Semantic Rank Compilation}
+\author{GPT6.3-Astra\thanks{AI contributor.} \and Li Quanxi}
+\date{31 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $k\ge1$ we exhibit a Boolean stream query that uses one adaptive counter but needs $k$ counters with fixed rational increments. We compile a total query of insertion counts into a partial rational matrix that preserves the feasibility of every fixed rational increment map with finite control. The maximum rank of a completely specified rectangle gives the unrestricted state-growth exponent. The least rational completion rank gives both the minimum fixed width and the fixed state-growth exponent. A finite label of capped counts and residues works simultaneously for all feasible maps of a given query. The construction isolates the online part of an otherwise static row-completion problem.
+\end{abstract}
+\section{A decision that discards its past}
+There are $k$ priority levels. An arrival has a sign and a level. Report whether positive arrivals strictly outnumber negative arrivals at the highest level seen. Return false on the empty stream. A new highest level discards the old margin. One signed counter and the highest level solve the problem.
+
+Suppose instead that every arrival must add a prescribed vector. The controller may see the current counters and event before choosing its next finite state. Even this controller cannot replace the ability to reset. With two levels the following two rows exhibit the obstruction.
+\[
+\begin{array}{c|rrrr}
+ &+_1&-_1&+_2&-_2\\\hline
+ \text{low only}&1&-1& * & *\\
+ \text{both levels}&0&0&1&-1
+\end{array}
+\]
+A blank releases an obligation once that column occurs. A zero keeps an obligation with increment zero. On any fully specified rectangle the rank is at most one. Any filling has two independent positive columns. We will derive the table from the query, even though the answer is a single bit.
+
+\subsection{The representation problem}
+For an alphabet $[n]$ write $x(w)\in\N^n$ for the histogram of a word. A fixed summary uses $A\in\Q^{k\times n}$ and a finite set $C$. Its update and readout have the form
+\[
+ (v,c)\xrightarrow{i}(v+Ae_i,u(v,c,i)),\qquad h(v,c),\qquad v_0=0.
+\]
+The initial label is fixed. The functions must be correct on all words for the same $A,C,u,h$. We measure the number of distinct reachable states on words of length at most $N$. $\mathrm{Online}(f,A)$ means such a realization exists. The fixed model permits order-sensitive control. We minimize over machines correct on words of every length, including future continuations beyond $N$. Section 6 describes the extra input needed for effective synthesis.
+
+\section{The compiled table}
+For a total $f:\N^n\to Y$, let $x\equiv_f y$ mean $f(x+z)=f(y+z)$ for every $z\in\N^n$. This is stable under addition. Embed $\Q^S$ by zero extension into $\Q^n$. For each subset $S$ put
+\[
+ H(S)=\Span_{\Q}\{x-y:x,y\in\N^S,\ x\equiv_f y\}.
+\]
+The suffix $z$ may leave $S$. A span collects growing directions that can be hidden. Parity illustrates the remaining finite ambiguity because its hidden span is full.
+
+Take any basis of the annihilator of $H(S)$ in $(\Q^S)^*$. Give these rows domain $S$ and leave all other entries blank. Stacking all faces produces $P_f$. For any partial table $P$, define its stream readout $r_P(x)$ to give the row score on each row whose domain contains $\operatorname{supp}x$, and a distinguished inactive symbol otherwise. Define
+\[
+ q(P)=\max_{I,J:\,P_{I,J}\,\text{specified}}\rank P_{I,J},
+ \qquad c(P)=\min_{\widehat P\text{ fills }P\text{ over }\Q}\rank\widehat P .
+\]
+An empty maximum of ranks is zero. Every filling preserves the specified rectangles.
+
+\begin{theorem}[Representation]\label{th:rep}
+The following conditions are equivalent for each rational matrix $A$.
+\begin{enumerate}
+\item $\mathrm{Online}(f,A)$.
+\item $\ker A\cap\Q^S\subseteq H(S)$ for every $S\subseteq[n]$.
+\item Each row of $P_f$ is the restriction of a linear combination of the rows of $A$.
+\item $\mathrm{Online}(r_{P_f},A)$.
+\end{enumerate}
+One finite controller depending only on $f$ suffices for all $A$ satisfying these conditions, with decoders allowed to depend on $A$.
+\end{theorem}
+\begin{theorem}[Two costs]\label{th:cost}
+The unrestricted optimal reachable-state count through $N$ is $\Theta_f((N+1)^{q(P_f)})$. The least fixed counter width is $c(P_f)$ and the optimal fixed growth is $\Theta_f((N+1)^{c(P_f)})$.
+\end{theorem}
+Each upper bound uses one machine for all lengths. The lower bounds apply to every machine satisfying the corresponding all-length requirement.
+
+\section{From collisions to a controller}
+\subsection{A necessary condition that survives finite control}
+If condition 2 fails, clear denominators to get an integral $z$ supported on $S$ with $Az=0$ and $z\notin H(S)$. Given any proposed controller with $m$ states, choose $x_0\in\N^S$ large enough for $x_t=x_0+tz$ to be nonnegative for $0\le t\le m$. Choose a word for each histogram. Equal counter values force a full collision for two words, hence equality under every continuation. A nonzero multiple of $z$ belongs to $H(S)$, a contradiction. The controller may have depended on the entire order of the chosen words.
+
+\subsection{Recovering finite distinctions}
+\begin{lemma}\label{lem:labels}
+There exist integers $B,a\ge1$ such that the finite label
+\[
+ \lambda(x)=\big((\min(x_i,B),x_i\bmod a)\big)_{i=1}^n
+\]
+has the following property. If $\lambda(x)=\lambda(y)$, $S=\{i:x_i\ge B\}$ and $x-y\in H(S)$, then $x\equiv_f y$.
+\end{lemma}
+\begin{proof}
+On each face take a basis $d_j=p_j-q_j$ of actual equivalent differences. Choose $a$ divisible by the absolute determinant of one nonsingular maximal minor for each nonempty basis. By solving that minor, $a$ times every integral vector in the span is an integral combination of its basis. Small coordinates agree exactly. Equal residues make $y-x=\sum_j z_jd_j$ with integral $z_j$ on the common large face.
+
+Choose $B$ larger on every face than the largest endpoint coordinate plus $\sum_j\|d_j\|_\infty$. Along the segment from $x$ to $y$, realize coefficient $tz_j$ by rounding its magnitude down. Resolve simultaneous unit jumps separately. Each intermediate point differs from the segment by at most the displayed sum, so each step can legally exchange $p_j$ and $q_j$ with a common nonnegative offset. Outside $S$ the identical small coordinates remain in that offset. Addition stability proves the claim. Use modulus one if there are no nonempty bases.
+\end{proof}
+Thus equal $Ax$ and equal labels imply equal future answers under condition 2. Update caps and residues coordinatewise, and read $f$ on any representative of the pair. This proves sufficiency. The same caps and residues work for every admissible $A$, giving one controller transition for all feasible matrices.
+
+\subsection{Why eliminating redundant rows is exact}
+The Lean construction takes a map $\Q^n\to\Q^n$ with kernel $H(S)$ and uses all $n$ rows, restricted to $S$. On $\Q^S$ the restricted matrix has kernel $H(S)$, so its row space is precisely the annihilator used here. Each family of rows is generated by the other within a single domain. Thus every row-span test is unchanged. For any specified column set, the rows defined on that set span the same restricted space in both tables, preserving $q$. Applying the same row combinations to completed rows gives a completion of the other table without increasing rank. Applying this in both directions preserves $c$. Empty row spaces require no basis rows.
+
+\section{Linear completion and the adaptive implementation}
+Condition 2 says that each annihilator row on $S$ vanishes on the kernel of the restricted matrix $A_S$. Row--kernel duality gives condition 3. Under condition 3, store $Ax$ and the support in finite control. Each active row can be evaluated by its linear combination, and the others are inactive. Conversely if a row on $S$ lies outside this row span, choose an integral $z$ in the restricted kernel on which the row is nonzero. The same $m+1$ histories as before keep that row active with different scores and identical counters. This contradicts condition 4 and proves Theorem~\ref{th:rep}. One can add support flags to the common controller for both readouts.
+
+\subsection{Fixed maps}
+The row-span condition supplies a completion of rank at most $\rank A$. Conversely a row basis of a minimum-rank completion satisfies the condition. A fixed matrix of rank $r$ gives $O_A((N+1)^r)$ numerical states since clearing denominators in independent rows bounds each sum linearly in $N$. Varying $r$ independent columns over $0,\ldots,\floor{N/r}$ gives the matching lower bound. Rank zero contributes one numerical value. Finite labels change only the constants.
+
+\subsection{A changing basis}
+The rectangle parameter is
+\[
+ q(P_f)=\max_{S\subseteq[n]} (|S|-\dim H(S)).
+\]
+The rows on $S$ give one inequality. For a specified rectangle on columns $S$, every included row has domain $T\supseteq S$. Since $H(S)\subseteq H(T)$, its restriction annihilates $H(S)$, giving the reverse inequality.
+
+A naive attempt to maintain only the active table rows on the full histogram can lose a small count as soon as a new letter arrives. Instead keep $\lambda(x)$ and operate on the excess $y_i=(x_i-B)_+$. For each support $U$ of the excess preselect a basis of all active rows restricted to $U$. Store only these at most $q$ scores. Empty support starts with no scores.
+\begin{enumerate}
+\item Inspect the old cap of the arriving coordinate. If it is saturated, increment the corresponding excess. Always update the label.
+\item If the excess support grows, the new basis rows were active before the step. Recover their old scores from the old basis and add the new column. Otherwise add the active increments directly when required. Keep the excess support in finite control.
+\end{enumerate}
+
+\section{The state count and a strict separation}
+\begin{proof}[Completion of Theorem~\ref{th:cost}]
+Two equal adaptive states have the same large face $S$ and equal bounded parts. All rows of domain $S$ are active on the excess. Their equal scores imply that the excess difference, hence the original difference, belongs to $H(S)$. Lemma~\ref{lem:labels} gives the required readout. Finitely many bases occur. Clearing fixed denominators gives $O_f((N+1)^q)$ states. Updating on a support change takes at most $O(q^2+n)$ arithmetic operations with precomputed transformations and unit-cost counter increments. The claim does not charge arbitrary semantic decoding as unit-time computation.
+
+For the lower bound, choose $q$ standard coordinate directions independent modulo $H(S)$ on a maximizing face. Vary their counts independently from zero through $\floor{N/q}$, treating $q=0$ separately. Equality of future behaviors would put a nonzero combination in $H(S)$. Distinct behaviors require distinct machine states because a collision persists under every common suffix. Together with the fixed-map argument this proves both rates.
+\end{proof}
+\subsection{One Boolean answer, arbitrarily many fixed directions}
+For the priority service the adaptive update in the introduction has at most $1+k(2N+1)$ states. Two distinct counts of positive arrivals at level one are distinguishable by appending the smaller number of negative arrivals there. The unrestricted exponent is exactly one. One fixed margin per level works with the highest level in control.
+
+If the $k$ positive columns are dependent, take a nonzero integral relation $Az=0$ on those columns. Let $j$ be its highest nonzero level. For $0\le i\le t$, use the histories with counts
+\[
+ i z^+ +(t-i)z^-,\qquad z=z^+-z^- .
+\]
+All counter values coincide. The level-$j$ counts differ pairwise. Append one common positive arrival at $j$ to activate that level, then for each pair append the smaller resulting count of negatives there. The pair now demands different Boolean outputs. Taking $t$ at least the controller size gives a contradiction. Consequently $q=1$ and $c=k$.
+
+\paragraph{Why support alone fails.}
+A single query reporting the parity of one count has $q=c=0$. Once that coordinate has appeared, support cannot distinguish the two parities. The residue carried by the finite controller remains essential.
+
+\section{From a supplied query to a usable test}
+\subsection{A finite certificate for each face}
+With an effective Presburger description of the readout, equality of all future answers can be expressed by quantifying a common suffix. On each face start with no difference vectors. Ask for an equivalent pair whose difference lies outside the current span. Span membership is a fixed rational linear condition, which can be cleared to integral equations. Each success raises dimension. Thus at most $\sum_{S}(|S|+1)$ such queries suffice, counting the final infeasibility tests and assuming witnesses are returned. Ordinary elimination supplies the table, the caps and residues, and the test for a proposed $A$. On a reachable key, an effective decoder may search for a representative. The time spent inside the oracle can dominate this call count.
+
+There are at most $n2^{n-1}$ rows for $n\ge1$. The adaptive upper bound avoids enumerating histories but can have large finite control. Testing a given matrix requires only the face tests. Finding a minimum rational completion quantifies over all fillings. The oracle bound does not include that optimization.
+
+\subsection{Relation to existing tools}
+Congruence decomposition \cite{km} supplies a structural route to separating bounded information from cancellative directions in commutative monoids. For a static comparison, give each row receiver the coordinates in its blank columns. They can be subtracted from any linear prediction, leaving the specified part. This is the row-span mechanism of index coding with coded side information \cite[Lemmas III.5 and III.9]{bc}, developed there over finite fields. We work over $\Q$. See \cite{gw} for related partial-matrix ranks.
+
+Cost register minimization \cite{cra} starts with a weighted automaton and permits linear or affine updates. We start with any total function of insertion counts. A proposed fixed counter must add the same column whenever a letter arrives. Even order-sensitive finite control cannot rescue a forbidden direction. The table preserves every such map while one controller works across all feasible maps.
+
+\paragraph{Formal scope.}
+Section 3.3 relates the formal table to the reduced one. Theorem~\ref{th:rep} corresponds to \code{preserves_every_map} and \code{width_iff_completion}. The two growth transfers and \code{Priority.separation} cover the rates and the priority family. The row reduction, operation counts and oracle analysis are proved here.
+\paragraph{Proof materials.}
+The companion package for \href{https://github.com/LxCenady/future-defined-state-theory}{Future-Defined State Theory}, F2 (v003), includes the proof map and build instructions. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{km} T. Kahle and E. Miller. \refh{https://msp.org/ant/2014/8-6/ant-v8-n6-p01-p.pdf}{Decompositions of commutative monoid congruences and binomial ideals}. Algebra \& Number Theory, 2014.
+\bibitem{bc} E. Byrne and M. Calderini. \refh{https://arxiv.org/abs/1506.00785}{Error correction for index coding with coded side information}. 2015 preprint.
+\bibitem{gw} B. W. Grossmann and H. J. Woerdeman. \refh{https://arxiv.org/abs/1710.07343}{Fractional minimal rank}. 2017 preprint.
+\bibitem{cra} Y. I. Benalioua, N. Lhote and P.-A. Reynier. \refh{https://doi.org/10.4230/LIPIcs.MFCS.2024.23}{Minimizing cost register automata over a field}. MFCS, 2024.
+\end{thebibliography}
+
+\end{document}

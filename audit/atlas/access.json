@@ -1,0 +1,1616 @@
+{
+  "E82.Active.DB": [
+    "E82.Blocks.Bits"
+  ],
+  "E82.Active.Feasible": [
+    "E82.Active.DB",
+    "E82.Active.selected",
+    "E82.Blocks.Bits"
+  ],
+  "E82.Active.achievable": [
+    "E82.Active.DB",
+    "E82.Active.Feasible",
+    "E82.Active.pageSuffix",
+    "E82.Active.pageSuffix_eq",
+    "E82.Active.selected",
+    "E82.Blocks.Bits",
+    "E82.Blocks.assemble",
+    "E82.Blocks.assemble_correct",
+    "E82.Blocks.prefixStore",
+    "E82.Blocks.suffixSend"
+  ],
+  "E82.Active.blocks_iff": [
+    "E82.Active.Feasible",
+    "E82.Active.feasible_iff",
+    "E82.Blocks.Feasible",
+    "E82.Blocks.storage_iff"
+  ],
+  "E82.Active.embed": [
+    "E82.Active.DB",
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body"
+  ],
+  "E82.Active.feasible_iff": [
+    "E82.Active.Feasible",
+    "E82.Active.achievable",
+    "E82.Active.to_blocks",
+    "E82.Blocks.Feasible",
+    "E82.Blocks.storage_iff"
+  ],
+  "E82.Active.min_refill": [
+    "E82.Active.Feasible",
+    "E82.Active.blocks_iff",
+    "E82.Blocks.Feasible",
+    "E82.Blocks.min_refill"
+  ],
+  "E82.Active.min_storage": [
+    "E82.Active.Feasible",
+    "E82.Active.achievable",
+    "E82.Active.feasible_iff"
+  ],
+  "E82.Active.pageSuffix": [
+    "E82.Blocks.Bits"
+  ],
+  "E82.Active.pageSuffix_eq": [
+    "E82.Active.DB",
+    "E82.Active.pageSuffix",
+    "E82.Active.selected",
+    "E82.Blocks.Bits",
+    "E82.Blocks.suffixSend"
+  ],
+  "E82.Active.selected": [
+    "E82.Active.DB",
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body"
+  ],
+  "E82.Active.selected_embed": [
+    "E82.Active.embed",
+    "E82.Active.selected",
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body"
+  ],
+  "E82.Active.to_blocks": [
+    "E82.Active.DB",
+    "E82.Active.Feasible",
+    "E82.Active.embed",
+    "E82.Active.selected",
+    "E82.Active.selected_embed",
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body",
+    "E82.Blocks.Feasible"
+  ],
+  "E82.BlindUpper.card_filter_pairs": [],
+  "E82.BlindUpper.fallback_count": [],
+  "E82.BlindUpper.mem_row": [
+    "E82.BlindUpper.reply",
+    "E82.BlindUpper.row"
+  ],
+  "E82.BlindUpper.reply": [],
+  "E82.BlindUpper.row": [
+    "E82.BlindUpper.success"
+  ],
+  "E82.BlindUpper.row_correct": [
+    "E82.BlindUpper.mem_row",
+    "E82.BlindUpper.reply",
+    "E82.BlindUpper.row"
+  ],
+  "E82.BlindUpper.row_freq": [
+    "E82.BlindUpper.card_filter_pairs",
+    "E82.BlindUpper.row",
+    "E82.BlindUpper.success_freq"
+  ],
+  "E82.BlindUpper.success": [
+    "E82.BlindUpper.reply"
+  ],
+  "E82.BlindUpper.success_count": [
+    "E82.BlindUpper.card_filter_pairs",
+    "E82.BlindUpper.fallback_count",
+    "E82.BlindUpper.reply",
+    "E82.BlindUpper.success"
+  ],
+  "E82.BlindUpper.success_freq": [
+    "E82.BlindUpper.success",
+    "E82.BlindUpper.success_count"
+  ],
+  "E82.Blocks.Bits": [],
+  "E82.Blocks.Body": [
+    "E82.Blocks.Bits"
+  ],
+  "E82.Blocks.Feasible": [
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body"
+  ],
+  "E82.Blocks.achievable": [
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body",
+    "E82.Blocks.Feasible",
+    "E82.Blocks.assemble",
+    "E82.Blocks.assemble_correct",
+    "E82.Blocks.prefixStore",
+    "E82.Blocks.suffixSend"
+  ],
+  "E82.Blocks.assemble": [
+    "E82.Blocks.Bits"
+  ],
+  "E82.Blocks.assemble_correct": [
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body",
+    "E82.Blocks.assemble",
+    "E82.Blocks.prefixStore",
+    "E82.Blocks.read_prefix",
+    "E82.Blocks.suffixSend"
+  ],
+  "E82.Blocks.feasible_iff": [
+    "E82.Blocks.Feasible",
+    "E82.Blocks.achievable",
+    "E82.Blocks.lower_bound"
+  ],
+  "E82.Blocks.lower_bound": [
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body",
+    "E82.Blocks.Feasible",
+    "E82.Blocks.transcript_injective"
+  ],
+  "E82.Blocks.min_refill": [
+    "E82.Blocks.Feasible",
+    "E82.Blocks.min_refill_iff"
+  ],
+  "E82.Blocks.min_refill_iff": [
+    "E82.Blocks.Feasible",
+    "E82.Blocks.storage_iff"
+  ],
+  "E82.Blocks.min_storage": [
+    "E82.Blocks.Feasible",
+    "E82.Blocks.achievable",
+    "E82.Blocks.storage_iff"
+  ],
+  "E82.Blocks.no_queries": [
+    "E82.Blocks.Feasible"
+  ],
+  "E82.Blocks.prefixStore": [
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body"
+  ],
+  "E82.Blocks.read_prefix": [
+    "E82.Blocks.Body",
+    "E82.Blocks.prefixStore"
+  ],
+  "E82.Blocks.refill_plateau": [
+    "E82.Blocks.Feasible",
+    "E82.Blocks.min_refill"
+  ],
+  "E82.Blocks.storage_iff": [
+    "E82.Blocks.Feasible",
+    "E82.Blocks.feasible_iff"
+  ],
+  "E82.Blocks.suffixSend": [
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body"
+  ],
+  "E82.Blocks.transcript_injective": [
+    "E82.Blocks.Bits",
+    "E82.Blocks.Body"
+  ],
+  "E82.Blocks.zero_refill_iff": [
+    "E82.Blocks.Feasible",
+    "E82.Blocks.storage_iff"
+  ],
+  "E82.Blocks.zero_storage_iff": [
+    "E82.Blocks.Feasible",
+    "E82.Blocks.min_refill_iff"
+  ],
+  "E82.Blocks.zero_width": [
+    "E82.Blocks.Feasible"
+  ],
+  "E82.Family.Path": [],
+  "E82.Family.achievable": [
+    "E82.Family.Path",
+    "E82.Family.cover_upper",
+    "E82.Family.pages",
+    "E82.Family.path_count",
+    "E82.Family.plan_frequency",
+    "E82.Family.want",
+    "E82.Joint.Code",
+    "E82.Schedule.PlanCover",
+    "E82.Schedule.sufficient"
+  ],
+  "E82.Family.coefficient": [],
+  "E82.Family.converse": [
+    "E82.Family.Path",
+    "E82.Family.hard",
+    "E82.Family.pages",
+    "E82.Family.path_cap",
+    "E82.Family.path_count",
+    "E82.Family.want",
+    "E82.Joint.Code",
+    "E82.Slice.block_lower"
+  ],
+  "E82.Family.cover_upper": [
+    "E82.Product.greedy_cover",
+    "E82.Schedule.PlanCover"
+  ],
+  "E82.Family.easy": [
+    "E82.Family.Path",
+    "E82.Family.hit",
+    "E82.Family.pages",
+    "E82.Family.want",
+    "E82.Schedule.PlanCover"
+  ],
+  "E82.Family.hard": [
+    "E82.Family.Path",
+    "E82.Family.hit",
+    "E82.Family.pages",
+    "E82.Family.want",
+    "E82.Schedule.PlanCover"
+  ],
+  "E82.Family.hit": [
+    "E82.Family.Path",
+    "E82.Family.pages",
+    "E82.Family.want"
+  ],
+  "E82.Family.pages": [
+    "E82.Family.Path"
+  ],
+  "E82.Family.path_cap": [
+    "E82.Family.Path",
+    "E82.Family.hit",
+    "E82.Family.pages",
+    "E82.Family.want"
+  ],
+  "E82.Family.path_count": [
+    "E82.Family.Path"
+  ],
+  "E82.Family.plan_frequency": [
+    "E82.Family.Path",
+    "E82.Family.pages",
+    "E82.Family.want"
+  ],
+  "E82.Family.want": [
+    "E82.Family.Path"
+  ],
+  "E82.Fibres.Bits": [],
+  "E82.Fibres.BoxCover": [
+    "E82.Fibres.Bits"
+  ],
+  "E82.Fibres.Protocol": [
+    "E82.Fibres.Bits"
+  ],
+  "E82.Fibres.ReadCover": [
+    "E82.Fibres.Bits"
+  ],
+  "E82.Fibres.ReadDetermines": [
+    "E82.Fibres.Bits"
+  ],
+  "E82.Fibres.ReadProtocol": [
+    "E82.Fibres.Bits"
+  ],
+  "E82.Fibres.answer_bound": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.Protocol",
+    "E82.Fibres.answers",
+    "E82.Fibres.card_bits",
+    "E82.Fibres.card_le_decode"
+  ],
+  "E82.Fibres.answers": [
+    "E82.Fibres.Bits"
+  ],
+  "E82.Fibres.cache_iff_cover": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.BoxCover",
+    "E82.Fibres.Protocol",
+    "E82.Fibres.answer_bound",
+    "E82.Fibres.answers",
+    "E82.Fibres.joint",
+    "E82.Fibres.joint_witness",
+    "E82.Fibres.mem_answers",
+    "E82.Fibres.mem_joint",
+    "E82.Fibres.protocol_iff"
+  ],
+  "E82.Fibres.card_bits": [
+    "E82.Fibres.Bits"
+  ],
+  "E82.Fibres.card_le_decode": [],
+  "E82.Fibres.joint": [],
+  "E82.Fibres.joint_bits": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.Protocol",
+    "E82.Fibres.joint",
+    "E82.Fibres.joint_bound"
+  ],
+  "E82.Fibres.joint_bound": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.Protocol",
+    "E82.Fibres.card_bits",
+    "E82.Fibres.card_le_decode",
+    "E82.Fibres.joint",
+    "E82.Fibres.joint_witness"
+  ],
+  "E82.Fibres.joint_witness": [
+    "E82.Fibres.joint"
+  ],
+  "E82.Fibres.mem_answers": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.answers"
+  ],
+  "E82.Fibres.mem_joint": [
+    "E82.Fibres.joint"
+  ],
+  "E82.Fibres.protocol_iff": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.Protocol",
+    "E82.Fibres.answer_bound",
+    "E82.Fibres.answers",
+    "E82.Fibres.card_bits",
+    "E82.Fibres.mem_answers"
+  ],
+  "E82.Fibres.read_cache_iff_cover": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.ReadCover",
+    "E82.Fibres.ReadDetermines",
+    "E82.Fibres.ReadProtocol",
+    "E82.Fibres.answers",
+    "E82.Fibres.read_protocol_iff"
+  ],
+  "E82.Fibres.read_forget": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.Protocol",
+    "E82.Fibres.ReadProtocol"
+  ],
+  "E82.Fibres.read_protocol_iff": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.Protocol",
+    "E82.Fibres.ReadDetermines",
+    "E82.Fibres.ReadProtocol",
+    "E82.Fibres.answer_bound",
+    "E82.Fibres.answers",
+    "E82.Fibres.protocol_iff",
+    "E82.Fibres.read_forget"
+  ],
+  "E82.Fibres.sample": [],
+  "E82.Fibres.sampleOld": [],
+  "E82.Fibres.sample_meets_bounds": [
+    "E82.Fibres.card_le_decode",
+    "E82.Fibres.joint",
+    "E82.Fibres.joint_witness",
+    "E82.Fibres.sample",
+    "E82.Fibres.sampleOld",
+    "E82.Fibres.width"
+  ],
+  "E82.Fibres.sample_no_cache": [
+    "E82.Fibres.Bits",
+    "E82.Fibres.Protocol",
+    "E82.Fibres.card_bits",
+    "E82.Fibres.sample",
+    "E82.Fibres.sampleOld",
+    "E82.Fibres.width"
+  ],
+  "E82.Fibres.width": [],
+  "E82.Greedy.CoversExcept": [],
+  "E82.Greedy.greedy_cover": [
+    "E82.Greedy.CoversExcept",
+    "E82.Greedy.repeated_halving"
+  ],
+  "E82.Greedy.greedy_round": [
+    "E82.Greedy.CoversExcept",
+    "E82.Greedy.greedy_step",
+    "E82.Greedy.hits"
+  ],
+  "E82.Greedy.greedy_step": [
+    "E82.Greedy.hits",
+    "E82.Greedy.incidence"
+  ],
+  "E82.Greedy.hits": [],
+  "E82.Greedy.incidence": [
+    "E82.Greedy.hits"
+  ],
+  "E82.Greedy.repeated_halving": [
+    "E82.Greedy.CoversExcept",
+    "E82.Greedy.greedy_round"
+  ],
+  "E82.Joint.Code": [],
+  "E82.Joint.choices": [
+    "E82.Joint.fits"
+  ],
+  "E82.Joint.count_choices": [
+    "E82.BlindUpper.card_filter_pairs",
+    "E82.Joint.choices",
+    "E82.Joint.fits"
+  ],
+  "E82.Joint.fits": [],
+  "E82.Joint.serves": [
+    "E82.Joint.fits"
+  ],
+  "E82.Joint.simulate": [
+    "E82.Joint.choices",
+    "E82.Joint.count_choices",
+    "E82.Joint.fits",
+    "E82.Joint.serves",
+    "E82.Product.greedy_cover"
+  ],
+  "E82.Joint.sum_achievable": [
+    "E82.Joint.Code",
+    "E82.Joint.serves",
+    "E82.Joint.simulate",
+    "E82.Joint.sum_from_cover"
+  ],
+  "E82.Joint.sum_converse": [
+    "E82.Joint.Code",
+    "E82.SumLower.successPairs",
+    "E82.SumLower.total_bound"
+  ],
+  "E82.Joint.sum_from_cover": [
+    "E82.Joint.Code",
+    "E82.Joint.fits",
+    "E82.Joint.serves"
+  ],
+  "E82.PageGap.Input": [
+    "E82.Blocks.Bits"
+  ],
+  "E82.PageGap.Pair": [
+    "E82.Blocks.Bits"
+  ],
+  "E82.PageGap.Position": [],
+  "E82.PageGap.Serves": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair",
+    "E82.PageGap.demand",
+    "E82.PageGap.pack",
+    "E82.PageGap.page"
+  ],
+  "E82.PageGap.Slots": [
+    "E82.PageGap.Position"
+  ],
+  "E82.PageGap.blank": [
+    "E82.PageGap.Input"
+  ],
+  "E82.PageGap.cell": [],
+  "E82.PageGap.coded_lower": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair",
+    "E82.PageGap.Serves",
+    "E82.PageGap.complete_input",
+    "E82.PageGap.demand",
+    "E82.PageGap.pack",
+    "E82.PageGap.page",
+    "E82.PageGap.unpack",
+    "E82.PageGap.unpack_pack"
+  ],
+  "E82.PageGap.coded_min": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Serves",
+    "E82.PageGap.coded_lower",
+    "E82.PageGap.xorStore",
+    "E82.PageGap.xor_serves"
+  ],
+  "E82.PageGap.complete_input": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair",
+    "E82.PageGap.demand",
+    "E82.PageGap.page"
+  ],
+  "E82.PageGap.demand": [
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair"
+  ],
+  "E82.PageGap.demand_unseen": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.demand",
+    "E82.PageGap.unseen"
+  ],
+  "E82.PageGap.firstSlots": [
+    "E82.PageGap.Position",
+    "E82.PageGap.Slots",
+    "E82.PageGap.cell"
+  ],
+  "E82.PageGap.firstSlots_serves": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair",
+    "E82.PageGap.Serves",
+    "E82.PageGap.demand",
+    "E82.PageGap.firstSlots",
+    "E82.PageGap.pack",
+    "E82.PageGap.page",
+    "E82.PageGap.select",
+    "E82.PageGap.unpack",
+    "E82.PageGap.unpack_pack"
+  ],
+  "E82.PageGap.omitted_unchanged": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Position",
+    "E82.PageGap.Slots",
+    "E82.PageGap.blank",
+    "E82.PageGap.select",
+    "E82.PageGap.spike"
+  ],
+  "E82.PageGap.pack": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Pair",
+    "E82.PageGap.cell"
+  ],
+  "E82.PageGap.page": [
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair"
+  ],
+  "E82.PageGap.raw_lower": [
+    "E82.PageGap.Position",
+    "E82.PageGap.Serves",
+    "E82.PageGap.Slots",
+    "E82.PageGap.raw_witness",
+    "E82.PageGap.select",
+    "E82.PageGap.unseen",
+    "E82.PageGap.unseen_owner"
+  ],
+  "E82.PageGap.raw_min": [
+    "E82.PageGap.Serves",
+    "E82.PageGap.Slots",
+    "E82.PageGap.firstSlots",
+    "E82.PageGap.firstSlots_serves",
+    "E82.PageGap.raw_lower",
+    "E82.PageGap.select"
+  ],
+  "E82.PageGap.raw_witness": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair",
+    "E82.PageGap.Position",
+    "E82.PageGap.Serves",
+    "E82.PageGap.Slots",
+    "E82.PageGap.blank",
+    "E82.PageGap.demand",
+    "E82.PageGap.demand_unseen",
+    "E82.PageGap.omitted_unchanged",
+    "E82.PageGap.pack",
+    "E82.PageGap.page",
+    "E82.PageGap.select",
+    "E82.PageGap.spike",
+    "E82.PageGap.unseen"
+  ],
+  "E82.PageGap.select": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Position",
+    "E82.PageGap.Slots"
+  ],
+  "E82.PageGap.separation": [
+    "E82.PageGap.Serves",
+    "E82.PageGap.Slots",
+    "E82.PageGap.raw_lower",
+    "E82.PageGap.select",
+    "E82.PageGap.xorStore",
+    "E82.PageGap.xor_serves"
+  ],
+  "E82.PageGap.spike": [
+    "E82.PageGap.Input",
+    "E82.PageGap.Position"
+  ],
+  "E82.PageGap.unpack": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Pair",
+    "E82.PageGap.cell"
+  ],
+  "E82.PageGap.unpack_pack": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Pair",
+    "E82.PageGap.cell",
+    "E82.PageGap.pack",
+    "E82.PageGap.unpack"
+  ],
+  "E82.PageGap.unseen": [],
+  "E82.PageGap.unseen_owner": [
+    "E82.PageGap.unseen"
+  ],
+  "E82.PageGap.xorDecode": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Pair",
+    "E82.PageGap.unpack"
+  ],
+  "E82.PageGap.xorStore": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input"
+  ],
+  "E82.PageGap.xor_correct": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair",
+    "E82.PageGap.demand",
+    "E82.PageGap.pack",
+    "E82.PageGap.page",
+    "E82.PageGap.unpack",
+    "E82.PageGap.unpack_pack",
+    "E82.PageGap.xorDecode",
+    "E82.PageGap.xorStore"
+  ],
+  "E82.PageGap.xor_serves": [
+    "E82.Blocks.Bits",
+    "E82.PageGap.Input",
+    "E82.PageGap.Pair",
+    "E82.PageGap.Serves",
+    "E82.PageGap.demand",
+    "E82.PageGap.pack",
+    "E82.PageGap.page",
+    "E82.PageGap.xorDecode",
+    "E82.PageGap.xorStore",
+    "E82.PageGap.xor_correct"
+  ],
+  "E82.Product.Covers": [
+    "E82.Product.Label"
+  ],
+  "E82.Product.CoversExcept": [],
+  "E82.Product.Label": [],
+  "E82.Product.certificate_bounds": [
+    "E82.Product.Covers",
+    "E82.Product.Label",
+    "E82.Product.col_lower",
+    "E82.Product.row_upper"
+  ],
+  "E82.Product.col_lower": [
+    "E82.Product.Covers",
+    "E82.Product.Label"
+  ],
+  "E82.Product.greedy_cover": [
+    "E82.Product.CoversExcept",
+    "E82.Product.repeated_halving"
+  ],
+  "E82.Product.greedy_round": [
+    "E82.Product.CoversExcept",
+    "E82.Product.greedy_step",
+    "E82.Product.hits"
+  ],
+  "E82.Product.greedy_step": [
+    "E82.Product.hits",
+    "E82.Product.incidence"
+  ],
+  "E82.Product.hits": [],
+  "E82.Product.incidence": [
+    "E82.Product.hits"
+  ],
+  "E82.Product.repeated_halving": [
+    "E82.Product.CoversExcept",
+    "E82.Product.greedy_round"
+  ],
+  "E82.Product.row_upper": [
+    "E82.Product.Covers",
+    "E82.Product.Label",
+    "E82.Product.greedy_cover"
+  ],
+  "E82.Schedule.PlanCover": [],
+  "E82.Schedule.evade": [
+    "E82.Joint.Code",
+    "E82.SumLower.injection_bound",
+    "E82.SumLower.success"
+  ],
+  "E82.Schedule.necessary": [
+    "E82.Joint.Code",
+    "E82.Schedule.PlanCover",
+    "E82.Schedule.evade"
+  ],
+  "E82.Schedule.plan_iff": [
+    "E82.Joint.Code",
+    "E82.Schedule.PlanCover",
+    "E82.Schedule.necessary",
+    "E82.Schedule.sufficient"
+  ],
+  "E82.Schedule.single_iff": [
+    "E82.Joint.Code",
+    "E82.Schedule.PlanCover",
+    "E82.Schedule.plan_iff",
+    "E82.Schedule.sufficient"
+  ],
+  "E82.Schedule.sufficient": [
+    "E82.Joint.Code",
+    "E82.Schedule.PlanCover"
+  ],
+  "E82.Selector.Cell": [],
+  "E82.Selector.Cover": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair",
+    "E82.Selector.Track",
+    "E82.Selector.region"
+  ],
+  "E82.Selector.DB": [],
+  "E82.Selector.Pair": [],
+  "E82.Selector.Pre": [
+    "E82.Selector.DB",
+    "E82.Selector.evalDB",
+    "E82.Selector.masked"
+  ],
+  "E82.Selector.Track": [
+    "E82.Selector.Pair"
+  ],
+  "E82.Selector.bucket_scheme": [
+    "E82.Selector.Cell",
+    "E82.Selector.Cover",
+    "E82.Selector.Pair",
+    "E82.Selector.Pre",
+    "E82.Selector.Track",
+    "E82.Selector.card_track",
+    "E82.Selector.in_region",
+    "E82.Selector.pre_iff",
+    "E82.Selector.region"
+  ],
+  "E82.Selector.card_region": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair",
+    "E82.Selector.region"
+  ],
+  "E82.Selector.card_track": [
+    "E82.Selector.Pair",
+    "E82.Selector.Track"
+  ],
+  "E82.Selector.cell_bound": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair",
+    "E82.Selector.card_region",
+    "E82.Selector.region"
+  ],
+  "E82.Selector.evalDB": [
+    "E82.Selector.DB",
+    "E82.Selector.Track"
+  ],
+  "E82.Selector.expansion": [],
+  "E82.Selector.full_cell": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair",
+    "E82.Selector.card_region",
+    "E82.Selector.region"
+  ],
+  "E82.Selector.in_region": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair",
+    "E82.Selector.region"
+  ],
+  "E82.Selector.less_than_double": [
+    "E82.Selector.expansion"
+  ],
+  "E82.Selector.masked": [],
+  "E82.Selector.pre_exact": [
+    "E82.Selector.Pre",
+    "E82.Selector.bucket_scheme",
+    "E82.Selector.less_than_double",
+    "E82.Selector.pre_lower"
+  ],
+  "E82.Selector.pre_iff": [
+    "E82.Selector.Cell",
+    "E82.Selector.Cover",
+    "E82.Selector.DB",
+    "E82.Selector.Pair",
+    "E82.Selector.Pre",
+    "E82.Selector.Track",
+    "E82.Selector.evalDB",
+    "E82.Selector.masked",
+    "E82.Selector.region",
+    "E82.Selector.reply",
+    "E82.Selector.reply_ok",
+    "E82.Selector.to_cover"
+  ],
+  "E82.Selector.pre_lower": [
+    "E82.Selector.Cell",
+    "E82.Selector.Cover",
+    "E82.Selector.Pair",
+    "E82.Selector.Pre",
+    "E82.Selector.Track",
+    "E82.Selector.card_track",
+    "E82.Selector.cell_bound",
+    "E82.Selector.region",
+    "E82.Selector.to_cover"
+  ],
+  "E82.Selector.pre_upper": [
+    "E82.Greedy.greedy_cover",
+    "E82.Selector.Cell",
+    "E82.Selector.Cover",
+    "E82.Selector.Pair",
+    "E82.Selector.Pre",
+    "E82.Selector.Track",
+    "E82.Selector.card_track",
+    "E82.Selector.full_cell",
+    "E82.Selector.pre_iff",
+    "E82.Selector.region",
+    "E82.Selector.shift",
+    "E82.Selector.shift_region"
+  ],
+  "E82.Selector.region": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair"
+  ],
+  "E82.Selector.reply": [
+    "E82.Selector.Cell"
+  ],
+  "E82.Selector.reply_ok": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair",
+    "E82.Selector.in_region",
+    "E82.Selector.masked",
+    "E82.Selector.region",
+    "E82.Selector.reply"
+  ],
+  "E82.Selector.shift": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair"
+  ],
+  "E82.Selector.shift_region": [
+    "E82.Selector.Cell",
+    "E82.Selector.Pair",
+    "E82.Selector.in_region",
+    "E82.Selector.region",
+    "E82.Selector.shift"
+  ],
+  "E82.Selector.sparse": [
+    "E82.Selector.DB",
+    "E82.Selector.Track"
+  ],
+  "E82.Selector.to_cover": [
+    "E82.Selector.Cell",
+    "E82.Selector.Cover",
+    "E82.Selector.DB",
+    "E82.Selector.Pair",
+    "E82.Selector.Pre",
+    "E82.Selector.Track",
+    "E82.Selector.evalDB",
+    "E82.Selector.in_region",
+    "E82.Selector.masked",
+    "E82.Selector.region",
+    "E82.Selector.sparse"
+  ],
+  "E82.Slice.avoid_all": [
+    "E82.Joint.Code",
+    "E82.Schedule.PlanCover",
+    "E82.SumLower.injection_bound",
+    "E82.SumLower.success"
+  ],
+  "E82.Slice.block_lower": [
+    "E82.Joint.Code",
+    "E82.Schedule.PlanCover",
+    "E82.Slice.avoid_all",
+    "E82.Slice.lift_block"
+  ],
+  "E82.Slice.lift_block": [
+    "E82.Joint.Code",
+    "E82.Slice.restrictHead",
+    "E82.Slice.sum_survivors",
+    "E82.Slice.survivors"
+  ],
+  "E82.Slice.lift_lower": [
+    "E82.Joint.Code",
+    "E82.Slice.lift_block"
+  ],
+  "E82.Slice.restrictHead": [
+    "E82.Joint.Code",
+    "E82.Slice.survivors"
+  ],
+  "E82.Slice.schedule_lower": [
+    "E82.Joint.Code",
+    "E82.Schedule.PlanCover",
+    "E82.Schedule.necessary",
+    "E82.Slice.lift_lower"
+  ],
+  "E82.Slice.sum_survivors": [
+    "E82.Joint.Code",
+    "E82.Slice.survivors",
+    "E82.SumLower.successPairs",
+    "E82.SumLower.total_bound"
+  ],
+  "E82.Slice.survivors": [
+    "E82.Joint.Code"
+  ],
+  "E82.SumLower.ReadsOnly": [],
+  "E82.SumLower.count_pairs": [
+    "E82.SumLower.success",
+    "E82.SumLower.successPairs"
+  ],
+  "E82.SumLower.count_weights": [],
+  "E82.SumLower.injection_bound": [
+    "E82.SumLower.recover_page",
+    "E82.SumLower.success"
+  ],
+  "E82.SumLower.recover_page": [],
+  "E82.SumLower.selector_bound": [
+    "E82.SumLower.ReadsOnly",
+    "E82.SumLower.injection_bound",
+    "E82.SumLower.success"
+  ],
+  "E82.SumLower.success": [],
+  "E82.SumLower.successPairs": [],
+  "E82.SumLower.total_bound": [
+    "E82.SumLower.ReadsOnly",
+    "E82.SumLower.count_pairs",
+    "E82.SumLower.count_weights",
+    "E82.SumLower.selector_bound",
+    "E82.SumLower.success",
+    "E82.SumLower.successPairs"
+  ],
+  "E83.Budget.bank_count": [
+    "E82.Joint.Code",
+    "E82.SumLower.successPairs",
+    "E82.SumLower.total_bound"
+  ],
+  "E83.Budget.full_reply": [
+    "E82.Joint.Code",
+    "E83.Budget.residual"
+  ],
+  "E83.Budget.geometric": [],
+  "E83.Budget.linear_le_pow": [],
+  "E83.Budget.local_factor": [
+    "E83.Budget.linear_le_pow"
+  ],
+  "E83.Budget.residual": [
+    "E82.Joint.Code",
+    "E83.Budget.truncated"
+  ],
+  "E83.Budget.strict_factor": [
+    "E83.Budget.geometric"
+  ],
+  "E83.Budget.tradeoff": [
+    "E82.Joint.Code",
+    "E83.Budget.strict_factor",
+    "E83.Budget.volume"
+  ],
+  "E83.Budget.truncated": [
+    "E82.Joint.Code",
+    "E83.Budget.tradeoff"
+  ],
+  "E83.Budget.volume": [
+    "E82.Joint.Code",
+    "E82.SumLower.successPairs",
+    "E83.Budget.bank_count",
+    "E83.Budget.local_factor"
+  ],
+  "E83.Exact.feasible_iff": [
+    "E82.Joint.Code",
+    "E83.Budget.full_reply",
+    "E83.Exact.pad",
+    "E83.Tight.Bits",
+    "E83.Tight.Feasible",
+    "E83.Tight.feasible_at_budget"
+  ],
+  "E83.Exact.minimum_bits": [
+    "E83.Exact.feasible_iff",
+    "E83.Tight.Feasible",
+    "E83.Tight.feasible_at_budget"
+  ],
+  "E83.Exact.pad": [
+    "E82.Joint.Code",
+    "E83.Tight.Bits",
+    "E83.Tight.Feasible"
+  ],
+  "E83.Limit.FamilyLower": [],
+  "E83.Limit.PlanUpper": [],
+  "E83.Limit.ceil_log": [],
+  "E83.Limit.dimension_tendsto": [],
+  "E83.Limit.extra": [],
+  "E83.Limit.extra_nonneg": [
+    "E83.Limit.extra",
+    "E83.Limit.log_floor"
+  ],
+  "E83.Limit.factor": [],
+  "E83.Limit.factor_bound": [],
+  "E83.Limit.factor_ge": [
+    "E83.Limit.factor"
+  ],
+  "E83.Limit.factor_tendsto": [
+    "E83.Limit.dimension_tendsto",
+    "E83.Limit.factor"
+  ],
+  "E83.Limit.finite_gap_ratio": [
+    "E83.Limit.lowerError",
+    "E83.Limit.rate",
+    "E83.Limit.ratio_bounds",
+    "E83.Limit.target",
+    "E83.Limit.upperError",
+    "E83.Protocol.G",
+    "E83.Protocol.full",
+    "E83.Protocol.lower",
+    "E83.Protocol.upper"
+  ],
+  "E83.Limit.from_finite": [
+    "E83.Limit.FamilyLower",
+    "E83.Limit.PlanUpper",
+    "E83.Limit.lowerError",
+    "E83.Limit.lower_error_zero",
+    "E83.Limit.rate",
+    "E83.Limit.ratio_bounds",
+    "E83.Limit.target",
+    "E83.Limit.upperError",
+    "E83.Limit.upper_error_zero"
+  ],
+  "E83.Limit.hitting_log": [
+    "E83.Limit.extra",
+    "E83.Limit.log_floor",
+    "E83.Limit.loss"
+  ],
+  "E83.Limit.law_filter": [
+    "E83.Limit.FamilyLower",
+    "E83.Limit.PlanUpper",
+    "E83.Limit.from_finite",
+    "E83.Limit.target",
+    "E83.Protocol.G",
+    "E83.Protocol.full",
+    "E83.Protocol.lower",
+    "E83.Protocol.upper"
+  ],
+  "E83.Limit.law_sequence": [
+    "E83.Limit.law_filter",
+    "E83.Protocol.G"
+  ],
+  "E83.Limit.log_floor": [],
+  "E83.Limit.loss": [],
+  "E83.Limit.loss_pos": [
+    "E83.Limit.loss"
+  ],
+  "E83.Limit.lowerError": [
+    "E83.Limit.factor",
+    "E83.Limit.loss",
+    "E83.Limit.rate",
+    "E83.Limit.target"
+  ],
+  "E83.Limit.lower_error_zero": [
+    "E83.Limit.factor",
+    "E83.Limit.factor_tendsto",
+    "E83.Limit.loss",
+    "E83.Limit.lowerError",
+    "E83.Limit.rate",
+    "E83.Limit.target",
+    "E83.Limit.target_tendsto"
+  ],
+  "E83.Limit.lower_estimate": [
+    "E83.Limit.FamilyLower",
+    "E83.Limit.extra",
+    "E83.Limit.extra_nonneg",
+    "E83.Limit.factor",
+    "E83.Limit.factor_ge",
+    "E83.Limit.loss",
+    "E83.Limit.loss_pos",
+    "E83.Limit.rate",
+    "E83.Limit.rate_pos",
+    "E83.Limit.split_estimate",
+    "E83.Limit.target"
+  ],
+  "E83.Limit.plan_estimate": [
+    "E83.Limit.PlanUpper",
+    "E83.Limit.ceil_log",
+    "E83.Limit.extra",
+    "E83.Limit.log_floor",
+    "E83.Limit.rate"
+  ],
+  "E83.Limit.rate": [],
+  "E83.Limit.rate_pos": [
+    "E83.Limit.rate"
+  ],
+  "E83.Limit.ratio_bounds": [
+    "E83.Limit.FamilyLower",
+    "E83.Limit.PlanUpper",
+    "E83.Limit.factor",
+    "E83.Limit.factor_ge",
+    "E83.Limit.loss",
+    "E83.Limit.lowerError",
+    "E83.Limit.lower_estimate",
+    "E83.Limit.rate",
+    "E83.Limit.rate_pos",
+    "E83.Limit.target",
+    "E83.Limit.target_ge",
+    "E83.Limit.upperError",
+    "E83.Limit.upper_estimate"
+  ],
+  "E83.Limit.split_estimate": [
+    "E83.Limit.FamilyLower",
+    "E83.Limit.extra",
+    "E83.Limit.factor",
+    "E83.Limit.factor_bound",
+    "E83.Limit.factor_ge",
+    "E83.Limit.hitting_log",
+    "E83.Limit.loss",
+    "E83.Limit.split_log"
+  ],
+  "E83.Limit.split_log": [],
+  "E83.Limit.target": [
+    "E83.Limit.extra",
+    "E83.Limit.rate"
+  ],
+  "E83.Limit.target_ge": [
+    "E83.Limit.extra",
+    "E83.Limit.extra_nonneg",
+    "E83.Limit.rate",
+    "E83.Limit.target"
+  ],
+  "E83.Limit.target_tendsto": [
+    "E83.Limit.extra",
+    "E83.Limit.rate",
+    "E83.Limit.rate_pos",
+    "E83.Limit.target"
+  ],
+  "E83.Limit.uniform_law": [
+    "E83.Limit.law_filter",
+    "E83.Limit.target",
+    "E83.Protocol.G"
+  ],
+  "E83.Limit.upperError": [
+    "E83.Limit.rate",
+    "E83.Limit.target"
+  ],
+  "E83.Limit.upper_error_zero": [
+    "E83.Limit.rate",
+    "E83.Limit.target",
+    "E83.Limit.target_tendsto",
+    "E83.Limit.upperError"
+  ],
+  "E83.Limit.upper_estimate": [
+    "E83.Limit.PlanUpper",
+    "E83.Limit.extra",
+    "E83.Limit.plan_estimate",
+    "E83.Limit.rate",
+    "E83.Limit.rate_pos",
+    "E83.Limit.target",
+    "E83.Limit.target_ge"
+  ],
+  "E83.Model.Adaptive": [
+    "E83.Model.Task"
+  ],
+  "E83.Model.Allowed": [
+    "E83.Model.Task",
+    "E83.Weighted.Guarantee"
+  ],
+  "E83.Model.DB": [
+    "E83.Model.Task"
+  ],
+  "E83.Model.Pre": [
+    "E83.Model.Task"
+  ],
+  "E83.Model.Task": [],
+  "E83.Model.Tree": [],
+  "E83.Model.Word": [],
+  "E83.Model.adBits": [
+    "E83.Model.Adaptive",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.ad_exists"
+  ],
+  "E83.Model.ad_exists": [
+    "E83.Model.Adaptive",
+    "E83.Model.DB",
+    "E83.Model.Task",
+    "E83.Model.Tree",
+    "E83.Model.Word",
+    "E83.Model.fixed_tree",
+    "E83.Model.packing",
+    "E83.Model.run"
+  ],
+  "E83.Model.ad_min": [
+    "E83.Model.Adaptive",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.adBits",
+    "E83.Model.ad_exists"
+  ],
+  "E83.Model.ad_opt": [
+    "E83.Model.Adaptive",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.adBits",
+    "E83.Model.ad_exists"
+  ],
+  "E83.Model.fixed_tree": [
+    "E83.Model.Tree",
+    "E83.Model.run"
+  ],
+  "E83.Model.full_bound": [
+    "E83.Model.Adaptive",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.adBits",
+    "E83.Model.ad_opt",
+    "E83.Model.gap",
+    "E83.Model.preBits",
+    "E83.Model.pre_min",
+    "E83.Model.store_replies"
+  ],
+  "E83.Model.gap": [
+    "E83.Model.Task",
+    "E83.Model.adBits",
+    "E83.Model.preBits"
+  ],
+  "E83.Model.mask": [],
+  "E83.Model.pack_pre": [
+    "E83.Model.DB",
+    "E83.Model.Pre",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.mask",
+    "E83.Model.packing"
+  ],
+  "E83.Model.packing": [
+    "E83.Model.Word"
+  ],
+  "E83.Model.plan_bound": [
+    "E83.Model.Adaptive",
+    "E83.Model.Allowed",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.adBits",
+    "E83.Model.ad_opt",
+    "E83.Model.gap",
+    "E83.Model.preBits",
+    "E83.Model.pre_min",
+    "E83.Model.store_schedule",
+    "E83.Weighted.Guarantee",
+    "E83.Weighted.plan_book"
+  ],
+  "E83.Model.preBits": [
+    "E83.Model.Pre",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.pre_exists"
+  ],
+  "E83.Model.pre_exists": [
+    "E83.Model.Adaptive",
+    "E83.Model.Pre",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.adBits",
+    "E83.Model.ad_opt",
+    "E83.Model.store_replies"
+  ],
+  "E83.Model.pre_min": [
+    "E83.Model.Pre",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.preBits",
+    "E83.Model.pre_exists"
+  ],
+  "E83.Model.pre_opt": [
+    "E83.Model.Pre",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.preBits",
+    "E83.Model.pre_exists"
+  ],
+  "E83.Model.replay": [
+    "E83.Model.Tree"
+  ],
+  "E83.Model.replay_iff": [
+    "E83.Model.Tree",
+    "E83.Model.mask",
+    "E83.Model.replay",
+    "E83.Model.run"
+  ],
+  "E83.Model.run": [
+    "E83.Model.Tree"
+  ],
+  "E83.Model.store_replies": [
+    "E83.Model.Adaptive",
+    "E83.Model.DB",
+    "E83.Model.Pre",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.pack_pre",
+    "E83.Model.run"
+  ],
+  "E83.Model.store_schedule": [
+    "E83.Model.Adaptive",
+    "E83.Model.DB",
+    "E83.Model.Pre",
+    "E83.Model.Task",
+    "E83.Model.Word",
+    "E83.Model.mask",
+    "E83.Model.pack_pre",
+    "E83.Model.replay",
+    "E83.Model.replay_iff",
+    "E83.Model.run"
+  ],
+  "E83.Prefix.Code": [
+    "E82.Joint.Code",
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.DB": [
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.Feasible": [
+    "E83.Prefix.Code",
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.at_budget": [
+    "E82.Joint.Code",
+    "E83.Prefix.Code",
+    "E83.Prefix.liftCode",
+    "E83.Prefix.pack",
+    "E83.Prefix.width_eq",
+    "E83.Tight.Bits",
+    "E83.Tight.at_budget"
+  ],
+  "E83.Prefix.feasible_iff": [
+    "E83.Budget.residual",
+    "E83.Exact.pad",
+    "E83.Prefix.Code",
+    "E83.Prefix.Feasible",
+    "E83.Prefix.lift_feasible",
+    "E83.Prefix.width_eq",
+    "E83.Tight.Bits",
+    "E83.Tight.Feasible",
+    "E83.Tight.feasible_at_budget"
+  ],
+  "E83.Prefix.high": [
+    "E83.Prefix.DB",
+    "E83.Prefix.splitPage",
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.liftCode": [
+    "E83.Prefix.Code",
+    "E83.Prefix.high",
+    "E83.Prefix.low",
+    "E83.Prefix.pack",
+    "E83.Prefix.project",
+    "E83.Prefix.splitPage",
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.lift_feasible": [
+    "E82.Joint.Code",
+    "E83.Prefix.Code",
+    "E83.Prefix.Feasible",
+    "E83.Prefix.liftCode",
+    "E83.Prefix.project",
+    "E83.Prefix.same_plan",
+    "E83.Tight.Bits",
+    "E83.Tight.Feasible"
+  ],
+  "E83.Prefix.low": [
+    "E83.Prefix.splitPage",
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.minimum_bits": [
+    "E83.Prefix.Feasible",
+    "E83.Prefix.feasible_iff"
+  ],
+  "E83.Prefix.pack": [
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.project": [
+    "E83.Prefix.DB",
+    "E83.Prefix.low",
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.same_plan": [
+    "E83.Prefix.Code",
+    "E83.Prefix.DB",
+    "E83.Prefix.high",
+    "E83.Prefix.liftCode",
+    "E83.Prefix.pack",
+    "E83.Prefix.project",
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.splitPage": [
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.split_values": [
+    "E83.Prefix.splitPage",
+    "E83.Tight.Bits"
+  ],
+  "E83.Prefix.width_eq": [],
+  "E83.Protocol.G": [
+    "E83.Protocol.attainable"
+  ],
+  "E83.Protocol.asCode": [
+    "E82.Family.Path",
+    "E82.Family.pages",
+    "E82.Family.want",
+    "E82.Joint.Code",
+    "E83.Model.Pre",
+    "E83.Model.Word",
+    "E83.Model.mask",
+    "E83.Protocol.hard"
+  ],
+  "E83.Protocol.attainable": [
+    "E83.Model.Allowed",
+    "E83.Model.Task",
+    "E83.Model.gap"
+  ],
+  "E83.Protocol.attained": [
+    "E83.Model.Allowed",
+    "E83.Model.Task",
+    "E83.Model.gap",
+    "E83.Protocol.G",
+    "E83.Protocol.attainable",
+    "E83.Protocol.bounded"
+  ],
+  "E83.Protocol.bounded": [
+    "E83.Model.Allowed",
+    "E83.Model.Task",
+    "E83.Model.full_bound",
+    "E83.Model.gap",
+    "E83.Protocol.attainable"
+  ],
+  "E83.Protocol.full": [
+    "E83.Protocol.G",
+    "E83.Protocol.attainable",
+    "E83.Protocol.bounded"
+  ],
+  "E83.Protocol.gap_le": [
+    "E83.Model.Allowed",
+    "E83.Model.Task",
+    "E83.Model.gap",
+    "E83.Protocol.G",
+    "E83.Protocol.attainable",
+    "E83.Protocol.bounded"
+  ],
+  "E83.Protocol.hard": [
+    "E82.Family.Path",
+    "E82.Family.pages",
+    "E82.Family.want",
+    "E83.Model.Task",
+    "E83.Model.Word"
+  ],
+  "E83.Protocol.hard_ad_zero": [
+    "E82.Family.Path",
+    "E83.Model.Adaptive",
+    "E83.Model.DB",
+    "E83.Model.Word",
+    "E83.Model.adBits",
+    "E83.Model.ad_min",
+    "E83.Model.run",
+    "E83.Protocol.hard"
+  ],
+  "E83.Protocol.hard_allowed": [
+    "E82.Family.Path",
+    "E82.Family.pages",
+    "E82.Family.path_count",
+    "E82.Family.plan_frequency",
+    "E82.Family.want",
+    "E83.Model.Allowed",
+    "E83.Protocol.hard",
+    "E83.Weighted.Guarantee"
+  ],
+  "E83.Protocol.hard_lower": [
+    "E82.Family.converse",
+    "E83.Model.Pre",
+    "E83.Model.Word",
+    "E83.Model.adBits",
+    "E83.Model.gap",
+    "E83.Model.preBits",
+    "E83.Model.pre_opt",
+    "E83.Protocol.asCode",
+    "E83.Protocol.hard",
+    "E83.Protocol.hard_ad_zero",
+    "E83.Protocol.normalize"
+  ],
+  "E83.Protocol.lower": [
+    "E83.Model.gap",
+    "E83.Protocol.G",
+    "E83.Protocol.gap_le",
+    "E83.Protocol.hard",
+    "E83.Protocol.hard_allowed",
+    "E83.Protocol.hard_lower"
+  ],
+  "E83.Protocol.normalize": [
+    "E82.Family.coefficient"
+  ],
+  "E83.Protocol.upper": [
+    "E83.Model.Allowed",
+    "E83.Model.Task",
+    "E83.Model.gap",
+    "E83.Model.plan_bound",
+    "E83.Protocol.G",
+    "E83.Protocol.attainable"
+  ],
+  "E83.Tight.Bits": [],
+  "E83.Tight.Bucket": [],
+  "E83.Tight.Feasible": [
+    "E82.Joint.Code",
+    "E83.Tight.Bits"
+  ],
+  "E83.Tight.State": [
+    "E83.Tight.Bucket"
+  ],
+  "E83.Tight.achievable": [
+    "E82.Joint.Code",
+    "E83.Tight.Bits",
+    "E83.Tight.code_budget",
+    "E83.Tight.exact_cost",
+    "E83.Tight.mixedCode"
+  ],
+  "E83.Tight.address_hit": [
+    "E83.Tight.Bucket",
+    "E83.Tight.readSet",
+    "E83.Tight.record"
+  ],
+  "E83.Tight.at_budget": [
+    "E82.Joint.Code",
+    "E83.Tight.Bits",
+    "E83.Tight.code_budget",
+    "E83.Tight.exact_cost",
+    "E83.Tight.mixedCode"
+  ],
+  "E83.Tight.bank_pages": [
+    "E83.Tight.Bucket",
+    "E83.Tight.State",
+    "E83.Tight.readSet"
+  ],
+  "E83.Tight.code_budget": [
+    "E83.Tight.Bits",
+    "E83.Tight.State",
+    "E83.Tight.mixedCode",
+    "E83.Tight.packState",
+    "E83.Tight.pairing",
+    "E83.Tight.total_pages"
+  ],
+  "E83.Tight.exact_cost": [],
+  "E83.Tight.feasible_at_budget": [
+    "E82.Joint.Code",
+    "E83.Tight.Bits",
+    "E83.Tight.Feasible",
+    "E83.Tight.at_budget"
+  ],
+  "E83.Tight.mixedCode": [
+    "E82.Joint.Code",
+    "E83.Tight.Bits",
+    "E83.Tight.Bucket",
+    "E83.Tight.State",
+    "E83.Tight.packState",
+    "E83.Tight.pairing",
+    "E83.Tight.readSet",
+    "E83.Tight.record"
+  ],
+  "E83.Tight.packState": [
+    "E83.Tight.Bits",
+    "E83.Tight.Bucket",
+    "E83.Tight.State"
+  ],
+  "E83.Tight.pairing": [
+    "E83.Tight.Bucket"
+  ],
+  "E83.Tight.plan_cover": [
+    "E82.Schedule.PlanCover",
+    "E83.Tight.Bits",
+    "E83.Tight.Bucket",
+    "E83.Tight.State",
+    "E83.Tight.address_hit",
+    "E83.Tight.packState",
+    "E83.Tight.pairing",
+    "E83.Tight.readSet",
+    "E83.Tight.record"
+  ],
+  "E83.Tight.readSet": [
+    "E83.Tight.Bucket",
+    "E83.Tight.State"
+  ],
+  "E83.Tight.record": [
+    "E83.Tight.Bucket",
+    "E83.Tight.State"
+  ],
+  "E83.Tight.state_card": [
+    "E83.Tight.Bucket",
+    "E83.Tight.State"
+  ],
+  "E83.Tight.total_pages": [
+    "E83.Tight.Bucket",
+    "E83.Tight.State",
+    "E83.Tight.bank_pages",
+    "E83.Tight.readSet"
+  ],
+  "E83.Weighted.Guarantee": [],
+  "E83.Weighted.plan_book": [
+    "E82.Product.CoversExcept",
+    "E83.Weighted.Guarantee",
+    "E83.Weighted.rounds",
+    "E83.Weighted.step",
+    "E83.Weighted.tensor"
+  ],
+  "E83.Weighted.round_bound": [
+    "E82.Product.CoversExcept",
+    "E82.Product.hits"
+  ],
+  "E83.Weighted.rounds": [
+    "E82.Product.CoversExcept",
+    "E82.Product.hits",
+    "E83.Weighted.round_bound"
+  ],
+  "E83.Weighted.step": [
+    "E82.Product.hits",
+    "E83.Weighted.Guarantee"
+  ],
+  "E83.Weighted.tensor": [
+    "E83.Weighted.Guarantee"
+  ]
+}

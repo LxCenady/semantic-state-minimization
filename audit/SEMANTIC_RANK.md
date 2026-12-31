@@ -1,5 +1,7 @@
 # From future equivalence to two exact state exponents
 
+[FDST F2 preprint](../papers/fdst/2026-12-31_v003/F2-Semantic-Rank.pdf) · [Statement-by-statement coverage](../papers/fdst/2026-12-31_v003/COVERAGE.md)
+
 [Reproduce the Lean tree](RUN.md) · [v001 coverage](PAPER_COVERAGE.md) · [Declaration graph](generated/dependency_tree.json)
 
 This extension starts with a query. The partial matrix from Theorem 12 becomes an intermediate representation. These results extend the scope of v001 and are separate from the manuscript audit. See the [constructive results](CONSTRUCTION.md) for subsequent synthesis algorithms, sharp controller parameters and limits.

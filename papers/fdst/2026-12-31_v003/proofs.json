@@ -1,0 +1,826 @@
+{
+  "version": "2026-12-31_v003",
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "claims": [
+    {
+      "paper": "F1",
+      "claim": "Proposition 1",
+      "status": "model",
+      "scope": "The basic state factorization. Maximality follows by the induction given in the paper.",
+      "entrypoints": [
+        "FutureObs.necessary",
+        "FutureObs.sufficient"
+      ]
+    },
+    {
+      "paper": "F1",
+      "claim": "Equation 1",
+      "status": "model",
+      "scope": "Formal specialization to old and target residuals in a bounded count domain. The general finite-fibre counting argument is in the text.",
+      "entrypoints": [
+        "SSM.Relative.fixed_bits_iff"
+      ]
+    },
+    {
+      "paper": "F1",
+      "claim": "Proposition 2",
+      "status": "formal",
+      "scope": "A single injection within each old class over all cutoffs. The construction uses classical choice.",
+      "entrypoints": [
+        "SSM.Relative.ordinal_exact",
+        "SSM.Relative.ordinal_bound",
+        "SSM.Relative.update",
+        "SSM.Relative.exact"
+      ]
+    },
+    {
+      "paper": "F1",
+      "claim": "Theorem 3",
+      "status": "formal",
+      "scope": "Two-sided polynomial bounds for the maximum conditional class count. Bit width follows by taking logs and rounding.",
+      "entrypoints": [
+        "SSM.Relative.lower",
+        "SSM.Relative.upper",
+        "SSM.Relative.relative_growth"
+      ]
+    },
+    {
+      "paper": "F1",
+      "claim": "Lemma 4",
+      "status": "paper",
+      "scope": "The rounded straight-segment proof is on paper. The checked upper bound uses its own argument.",
+      "entrypoints": []
+    },
+    {
+      "paper": "F1",
+      "claim": "Section 5",
+      "status": "formal",
+      "scope": "Bounded cost, zero cost and composition.",
+      "entrypoints": [
+        "SSM.Relative.bounded_iff",
+        "SSM.Relative.free_iff",
+        "SSM.Relative.through",
+        "SSM.Relative.triangle"
+      ]
+    },
+    {
+      "paper": "F1",
+      "claim": "Sections 5.1 and 6",
+      "status": "paper",
+      "scope": "Presburger search and termination, undecidability for arbitrary total programs, and exact example counts are mathematical arguments. The optional program is an independent implementation.",
+      "entrypoints": []
+    },
+    {
+      "paper": "F1",
+      "claim": "Section 1",
+      "status": "model",
+      "scope": "The formal gate returns zero after closing. An appended arrival distinguishes an open zero from a closed state. The paper uses a distinct closed symbol and proves the exact count for N at least two.",
+      "entrypoints": [
+        "SSM.Relative.Example.same_hidden",
+        "SSM.Relative.Example.zero_unshifted",
+        "SSM.Relative.Example.relative_one"
+      ]
+    },
+    {
+      "paper": "F2",
+      "claim": "Theorem 1",
+      "status": "formal",
+      "scope": "All rational increment maps, including redundant rows, on actual words. See Section 3.3 for the change of presentation.",
+      "entrypoints": [
+        "SSM.Semantic.uniform_criterion",
+        "SSM.Semantic.online_iff",
+        "SSM.Semantic.preserves_every_map",
+        "SSM.Semantic.width_iff_completion"
+      ]
+    },
+    {
+      "paper": "F2",
+      "claim": "Lemma 3",
+      "status": "model",
+      "scope": "Uniform finite labels and update. The determinant and path argument in the paper is an alternative proof.",
+      "entrypoints": [
+        "SSM.Semantic.policy_exists",
+        "SSM.Semantic.label_update"
+      ]
+    },
+    {
+      "paper": "F2",
+      "claim": "Section 3.3",
+      "status": "paper",
+      "scope": "Proof that using a basis instead of a padded kernel map preserves the two ranks and each row-span test. No Lean claim for the separate row bound.",
+      "entrypoints": []
+    },
+    {
+      "paper": "F2",
+      "claim": "Theorem 2",
+      "status": "formal",
+      "scope": "All-length reachable-state bounds for the original function via the formal table.",
+      "entrypoints": [
+        "SSM.Semantic.all_length_lower",
+        "SSM.Semantic.adaptive_compiler",
+        "SSM.Semantic.fixed_lower",
+        "SSM.Semantic.fixed_attained"
+      ]
+    },
+    {
+      "paper": "F2",
+      "claim": "Sections 4 and 5",
+      "status": "model",
+      "scope": "Intrinsic degree and affine realization. The arithmetic update count in the paper assumes precomputed transforms.",
+      "entrypoints": [
+        "SSM.Semantic.intrinsic_degree",
+        "SSM.Semantic.affine_realization"
+      ]
+    },
+    {
+      "paper": "F2",
+      "claim": "Section 5.1",
+      "status": "formal",
+      "scope": "For every positive number of priority levels the exponents are one and the number of levels.",
+      "entrypoints": [
+        "SSM.Priority.separation"
+      ]
+    },
+    {
+      "paper": "F2",
+      "claim": "Section 6",
+      "status": "paper",
+      "scope": "The Presburger witness-oracle bound excludes the time spent inside each call and does not solve general rational minimum completion.",
+      "entrypoints": []
+    },
+    {
+      "paper": "F3",
+      "claim": "Theorem 1",
+      "status": "paper",
+      "scope": "The fixed-layout minimax converse and greedy covering rate are given on paper.",
+      "entrypoints": []
+    },
+    {
+      "paper": "F3",
+      "claim": "Lemma 2",
+      "status": "model",
+      "scope": "Specialized slicing bounds for the hard family. The general minimax-distribution statement is on paper.",
+      "entrypoints": [
+        "E82.Slice.lift_block",
+        "E82.Slice.block_lower",
+        "E82.Slice.schedule_lower"
+      ]
+    },
+    {
+      "paper": "F3",
+      "claim": "Theorem 3",
+      "status": "formal",
+      "scope": "Uniform relative error over K at least one. N and b both grow, with fixed rho strictly between zero and one.",
+      "entrypoints": [
+        "E83.Protocol.upper",
+        "E83.Protocol.lower",
+        "E83.Limit.uniform_law"
+      ]
+    },
+    {
+      "paper": "F3",
+      "claim": "Theorem 4",
+      "status": "formal",
+      "scope": "Page budget between K and 2K, full product inputs, only the local address as header, b at most w and 2 K 2^d strictly below 2^b.",
+      "entrypoints": [
+        "E83.Budget.tradeoff",
+        "E83.Prefix.feasible_iff",
+        "E83.Prefix.minimum_bits"
+      ]
+    },
+    {
+      "paper": "F3",
+      "claim": "Section 7",
+      "status": "paper",
+      "scope": "The byte values and packed layout illustrate the finite theorem. Word-operation costs are outside the bit-count proof.",
+      "entrypoints": []
+    }
+  ],
+  "entrypoints": {
+    "FutureObs.necessary": {
+      "source": "lean/Core.lean",
+      "line": 19,
+      "axioms": [
+        "propext"
+      ]
+    },
+    "FutureObs.sufficient": {
+      "source": "lean/Core.lean",
+      "line": 35,
+      "axioms": []
+    },
+    "SSM.Relative.fixed_bits_iff": {
+      "source": "research/relative-growth/RelativeOrdinal.lean",
+      "line": 168,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.ordinal_exact": {
+      "source": "research/relative-growth/RelativeOrdinal.lean",
+      "line": 95,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.ordinal_bound": {
+      "source": "research/relative-growth/RelativeOrdinal.lean",
+      "line": 115,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.update": {
+      "source": "research/relative-growth/RelativeOrdinal.lean",
+      "line": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.exact": {
+      "source": "research/relative-growth/RelativeOrdinal.lean",
+      "line": 153,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.lower": {
+      "source": "research/relative-growth/RelativeLower.lean",
+      "line": 117,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.upper": {
+      "source": "research/relative-growth/RelativeUpper.lean",
+      "line": 129,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.relative_growth": {
+      "source": "research/relative-growth/RelativeGrowth.lean",
+      "line": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.bounded_iff": {
+      "source": "research/relative-growth/RelativeGrowth.lean",
+      "line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.free_iff": {
+      "source": "research/relative-growth/RelativeGrowth.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.through": {
+      "source": "research/relative-growth/RelativeGrowth.lean",
+      "line": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.triangle": {
+      "source": "research/relative-growth/RelativeGrowth.lean",
+      "line": 76,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.Example.same_hidden": {
+      "source": "research/relative-growth/RelativeExample.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.Example.zero_unshifted": {
+      "source": "research/relative-growth/RelativeExample.lean",
+      "line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Relative.Example.relative_one": {
+      "source": "research/relative-growth/RelativeExample.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.uniform_criterion": {
+      "source": "advanced/OnlineCriterion.lean",
+      "line": 153,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.online_iff": {
+      "source": "advanced/OnlineCriterion.lean",
+      "line": 161,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.preserves_every_map": {
+      "source": "advanced/SemanticTable.lean",
+      "line": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.width_iff_completion": {
+      "source": "advanced/SemanticTable.lean",
+      "line": 202,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.policy_exists": {
+      "source": "advanced/FiniteLabels.lean",
+      "line": 111,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.label_update": {
+      "source": "advanced/FiniteLabels.lean",
+      "line": 25,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.all_length_lower": {
+      "source": "advanced/AdaptiveTransfer.lean",
+      "line": 158,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.adaptive_compiler": {
+      "source": "advanced/AdaptiveTransfer.lean",
+      "line": 165,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.fixed_lower": {
+      "source": "advanced/FixedTransfer.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.fixed_attained": {
+      "source": "advanced/FixedTransfer.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.intrinsic_degree": {
+      "source": "advanced/Distinguished.lean",
+      "line": 164,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Semantic.affine_realization": {
+      "source": "advanced/AffineRegisters.lean",
+      "line": 153,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SSM.Priority.separation": {
+      "source": "advanced/Priority.lean",
+      "line": 258,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E82.Slice.lift_block": {
+      "source": "research/physical-access/lean/Slice.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E82.Slice.block_lower": {
+      "source": "research/physical-access/lean/Slice.lean",
+      "line": 166,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E82.Slice.schedule_lower": {
+      "source": "research/physical-access/lean/Slice.lean",
+      "line": 99,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E83.Protocol.upper": {
+      "source": "research/physical-access/lean/Protocol83.lean",
+      "line": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E83.Protocol.lower": {
+      "source": "research/physical-access/lean/Protocol83.lean",
+      "line": 152,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E83.Limit.uniform_law": {
+      "source": "research/physical-access/lean/Law83.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E83.Budget.tradeoff": {
+      "source": "research/physical-access/lean/Budget83.lean",
+      "line": 164,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E83.Prefix.feasible_iff": {
+      "source": "research/physical-access/lean/Prefix83.lean",
+      "line": 112,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "E83.Prefix.minimum_bits": {
+      "source": "research/physical-access/lean/Prefix83.lean",
+      "line": 128,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "modules": {
+    "advanced/Adaptive.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "bec11ce3ec94487a8ecb513ec3de98e73264aacfdb166efbe09ba95ed3ad73e4"
+    },
+    "advanced/AdaptiveTransfer.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "e5952314b0f1dcc6df80f0bc896e50353e0f6a737466ac1a8254c2a1b25961a2"
+    },
+    "advanced/AffineRegisters.lean": {
+      "used_by": [
+        "F2"
+      ],
+      "sha256": "6495e9317341c336bfbc96e0c3d6a9fdb098f1c4e849fd3b57ebe7b3cc0337a8"
+    },
+    "advanced/Distinguished.lean": {
+      "used_by": [
+        "F2"
+      ],
+      "sha256": "ca216a245f8ac6eba6350be2fcd93a37d3bddb0339597f216b5bd8696e437676"
+    },
+    "advanced/FiniteLabels.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "6c9580160056e40c96cd4724fcbd7efe47e52c3697aa6bccc3df96a86ba18fe7"
+    },
+    "advanced/FixedMatrix.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "bf043c84834cbf632631d4d371e5d47d652fd8a44d5552e7bf35a7bf6a024fe4"
+    },
+    "advanced/FixedTransfer.lean": {
+      "used_by": [
+        "F2"
+      ],
+      "sha256": "5a672049a51dea77c6d1a8007cd5e974ce72fcf6352614817f5bda88536b39a6"
+    },
+    "advanced/Growth.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "4790074dda2d105f5b0f18c84a2299a43a82c008588d6606b5f1306cb1a2150a"
+    },
+    "advanced/OnlineCriterion.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "cb0cf8501c30976f92cd8996f2bbb78f8911828193998efff083f08cef00400b"
+    },
+    "advanced/Priority.lean": {
+      "used_by": [
+        "F2"
+      ],
+      "sha256": "c8b2821ce1f3eb8dafe52cefe5bfd39ea70a6d8dabbcad175c49083228ff562c"
+    },
+    "advanced/RankThreePolynomial.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "0a1946ec773dba2ebfaed16566754a1305454bd529ed01b34e398b28dd281365"
+    },
+    "advanced/RationalKernel.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "cb8ae927adfcb0eff8442ed2a856126559e8f88106b7c1e3a2306bf1c8b74ff6"
+    },
+    "advanced/Semantic.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "5d335dad6f414a54eae2c4e7d4ecbd960eb188f53934e1d523a2f297f7a259db"
+    },
+    "advanced/SemanticTable.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "f765d0a220f9cbd46194d94ef95325b262385451140c73577f7ad9f9e3146447"
+    },
+    "advanced/ShortSuffix.lean": {
+      "used_by": [
+        "F1"
+      ],
+      "sha256": "13b87f33a14143960d5851b0342eacb609e5097116115849768781e0f3619d33"
+    },
+    "advanced/Stability.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "2c7661d418557cde0bbe0bc4457304d6464df337820e845ee1f932944df498fe"
+    },
+    "advanced/StreamingBridge.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "e1b7e2095cf3b35e7f14fb6c69237b15b6948c4fb5688a33079c3b03a77da98a"
+    },
+    "independent/FixedKernel.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "ed9d10ad7fce7eae42b4bcdfb655afa8a3d703f7e55d063af70f8082bf64154c"
+    },
+    "lean/Core.lean": {
+      "used_by": [
+        "F1"
+      ],
+      "sha256": "9b0414e86f6595cb7e9c49e7f8067ad27099939d9b9ab4f41c7626347701934e"
+    },
+    "lean/Past.lean": {
+      "used_by": [
+        "F1",
+        "F2"
+      ],
+      "sha256": "3f27a20ac589eec99d007ba9d14ff3bdbafb6851a548b41a7c7ef749b8ad6d86"
+    },
+    "research/physical-access/lean/BlindUpper.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "71c83a7d0dbada692201f92b98b10c3a665a4042536eaa66cd00a13d04288147"
+    },
+    "research/physical-access/lean/Budget83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "cbb2d2201244262f836a7917078f9f4951eeb0935aa0fb8a056f60b7dbe267fc"
+    },
+    "research/physical-access/lean/Exact83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "e93f905df166a2f7d7a4db6f7ed9b332e6d65897057a1cf9daf5766ee0f05515"
+    },
+    "research/physical-access/lean/Family.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "0135c389d2a62a6f8b770f34c6b20cf53c0eddf69c21a29b7ecff17cddf05bd3"
+    },
+    "research/physical-access/lean/Joint.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "d310cf8c47d245287fb8d605c90d829ef0f0545815aaaba29b14de15a0eae813"
+    },
+    "research/physical-access/lean/Law83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "4652bf5789f97b614792b4cb0c4d1031c7f7474c7999630f8a83e98d6f635626"
+    },
+    "research/physical-access/lean/Limit83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "2dab17a5cf6e9f45df09f57f5819dcd3959e098b6906ca02df3155c67396d909"
+    },
+    "research/physical-access/lean/Lower83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "5343a126e452cddf841bbc6cc42b6e202e5aa0ad32d5820e71a5fe70c93c1727"
+    },
+    "research/physical-access/lean/Model83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "2d24cc8ceeed310ae0ce11cc416c8b7f248709efef1fb57c9fd61adf011936ab"
+    },
+    "research/physical-access/lean/Prefix83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "a425798549913609e877f85c04987d743ad40cf3ad709d156d6c7051bf6027c9"
+    },
+    "research/physical-access/lean/Product.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "e6818f1f1b408a621852705c86bea1434ba39e4649f5429a4b9bc1dafcf4ea9f"
+    },
+    "research/physical-access/lean/Protocol83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "9e1d916ae91de3b0a80a0c6a08bc8e92d78fa44c6846ac66dd2802ab654c7981"
+    },
+    "research/physical-access/lean/Quant83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "dae9a5cc56b705869e7db53ec3cc4c79ea76637c6153665a14916fc75917e8ba"
+    },
+    "research/physical-access/lean/Schedule.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "20b2cf8d691981e3e70a08a2133ef2c6a9610f23de6d54cb4d42f4a8b006845c"
+    },
+    "research/physical-access/lean/Slice.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "5d16b42e14f18c6cd72fa71ae42e7d098c1733452d2c02889d6ad06b8082f417"
+    },
+    "research/physical-access/lean/SumLower.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "74e1dff616c0d8419dd25c3e1d4a209ea0458095f731922a5cc2d08cf92980b7"
+    },
+    "research/physical-access/lean/Tight83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "a415a3949c5415adf4a86d51c3645b5d2acdd980315b94b6f7abee60d1627136"
+    },
+    "research/physical-access/lean/Weighted83.lean": {
+      "used_by": [
+        "F3"
+      ],
+      "sha256": "d9d43820c829fb1c58aea8bf89d2bf0c7693954bb2bb6e35c95f7213232b48f3"
+    },
+    "research/relative-growth/RelativeCore.lean": {
+      "used_by": [
+        "F1"
+      ],
+      "sha256": "609ed1b4cb8a52ea67386b5a003117d5a72d06e135056e092513ff87a19effb8"
+    },
+    "research/relative-growth/RelativeExample.lean": {
+      "used_by": [
+        "F1"
+      ],
+      "sha256": "a1f5cb4513c799687b8e646047324b78bbccfb337d4d271fff6d70ac92e373ab"
+    },
+    "research/relative-growth/RelativeGrowth.lean": {
+      "used_by": [
+        "F1"
+      ],
+      "sha256": "4c91956d384b590d649cb2ff6e1ed749af2d4d0d00dee4893e7253b1c92bc565"
+    },
+    "research/relative-growth/RelativeLower.lean": {
+      "used_by": [
+        "F1"
+      ],
+      "sha256": "43d7ea1f3aa68bc5d1007d99b7135aa51d002f290ede44a2495f53bcbeb23d15"
+    },
+    "research/relative-growth/RelativeOrdinal.lean": {
+      "used_by": [
+        "F1"
+      ],
+      "sha256": "cdfc3f5c38da15ce88a4a4e9467eb63025b4afa7f83fcc4d20302f90f6b8bb2f"
+    },
+    "research/relative-growth/RelativeUpper.lean": {
+      "used_by": [
+        "F1"
+      ],
+      "sha256": "c735f473c6560980b04a9cdffa1f8145b7104ba6687507c0a0bd90bf4f451b05"
+    }
+  }
+}

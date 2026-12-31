@@ -10,3 +10,6 @@ __pycache__/
 
 /independent/build/
 /independent/build-std/
+
+# Superseded local FDST review copy, retained outside the release.
+/papers/fdst/2026-12-31_v002/

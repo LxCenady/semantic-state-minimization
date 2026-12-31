@@ -6,4 +6,6 @@ Copyright © 2026 LxCenady.
 - The notes, README, synthetic result tables and verification logs are licensed under [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - The two license texts retain their own terms. Cited books, papers, external software and linked resources remain subject to their respective terms.
 
-For attribution, use **LxCenady, Semantic State Minimization**, link to the [repository](https://github.com/LxCenady/semantic-state-minimization) and the license, identify the revision you used and indicate any changes.
+For historical SSM materials, attribute **LxCenady, Semantic State Minimization**. For the FDST series, identify the authors, paper, version and date using the [citation records](papers/fdst/2026-12-31_v003/citations.bib). Link to the [repository](https://github.com/LxCenady/future-defined-state-theory) and applicable license, identify the revision you used and indicate any changes.
+
+The licenses above cover the code, proofs, documentation and records listed here. This revision assigns no additional license to the preprint PDFs or their manuscript text.

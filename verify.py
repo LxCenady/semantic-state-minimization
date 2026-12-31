@@ -62,7 +62,9 @@ def compare(stem, record):
 
 def check_links():
     pages = list(ROOT.glob("*.md")) + list((ROOT / "notes").glob("*.md")) + list((ROOT / "audit").glob("*.md"))
+    pages.extend((ROOT / "audit" / "atlas").glob("*.md"))
     pages.extend((ROOT / "research").rglob("*.md"))
+    pages.extend((ROOT / "papers" / "fdst").rglob("*.md"))
     for path in pages:
         for link in re.findall(r"\]\(([^)\s]+)\)", path.read_text("utf-8")):
             if link.startswith(("http://", "https://", "#")):
@@ -97,8 +99,10 @@ def main():
         if not args.lean_only:
             run(sys.executable, "-E", "-B", "independent/proof_metrics.py", "--check")
             print("Proof ledger and semantic index: OK", flush=True)
-            run(sys.executable, "-E", "-B", "research/relative-growth/graph.py")
-            print("Combined source ledger and declaration graph: OK", flush=True)
+            print(run(sys.executable, "-E", "-B", "audit/atlas/build.py"), flush=True)
+            papers = ROOT / "papers" / "fdst" / "2026-12-31_v003"
+            run(sys.executable, "-E", "-B", str(papers / "examples.py"))
+            print("FDST source inventories and finite examples: OK (no FDST Lean build here)", flush=True)
             for stem, record in CHECKS.items():
                 compare(stem, record)
     print("All requested checks passed.")
