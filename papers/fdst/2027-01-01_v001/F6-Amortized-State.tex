@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Amortized Cost of a Fixed State Name},pdfauthor={GPT6.3-Astra and Li Quanxi},pdfsubject={Future-Defined State Theory F6, preprint v001}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bits}{\log_2}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1.5em}
+\title{The Amortized Cost of a Fixed State Name}
+\author{GPT6.3-Astra\thanks{AI contributor.} \and Li Quanxi}
+\date{Future-Defined State Theory $\cdot$ F6 $\cdot$ Preprint v001\\1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A deterministic receiver must remain correct after every update under a hard communication budget. Requiring a single receiver name for each complete world can cost exponentially many states on one instance. We show that a gap survives arbitrary joint encoding of parallel instances. With $b\ge1$ bits per step and at most $r$ extra names beyond the distinct observations in a one-copy history-dependent solution, the largest normalized amortized gap has order
+$\min\{1,\bits(1+r/2^b)/b\}$ with absolute constants. A symmetric probe forces information into every fixed name. A simultaneous selection rule converts overlapping cells to fixed names with controlled row sizes. An associated problem of selecting corners of Boolean faces has exact exponential rate $3/2$.
+\end{abstract}
+
+\section{A state cost under pooled communication}
+
+An observer can often preserve a required output in several ways. Forcing the same internal representation every time the same source configuration is encountered removes that choice. A separation on one instance does not by itself imply a separation in a batch. A joint receiver may rearrange its storage and spend its entire signal budget on whichever coordinates need it on a given step.
+
+A specification $W$ consists of a finite nonempty set $X$ of worlds, finite action set $A$, total updates $f_a:X\to X$ and observations $o:X\to Y$. Write $n=\card X$ and $y=\card{o(X)}$. All worlds may be initial. The receiver installs a name $s=z(x)$ with local readout $\rho(s)$. At each step both parties see $a$. A full source knows $x,s$ and sends $i=e(x,s,a)$ among $q=2^b$ symbols. The new pair is $(f_a(x),d(s,a,i))$. We require $\rho(s)=o(x)$ after any finite word including the empty word. All functions are deterministic.
+
+In a fixed protocol ($F$), $s=z(x)$ after every word. In a history-dependent protocol ($H$), only the observation is prescribed after installation. A name $s$ can represent a cell $C_s$ of possible worlds. The cells cover $X$ and have constant readout. Each $(s,a)$ has a list of at most $q$ successors whose cells cover $f_a(C_s)$. These conditions suffice by choosing any valid successor at each step. Necessity follows by collecting reachable pairs. In the fixed case the cells are a partition.
+
+Take $m$ copies. The initial set is $X^m$, actions range over $A^m$ at each step, and every coordinate of the output must be correct. The decoder receives one joint symbol among $q^m$. The names and codes may be redesigned for each $m$. Write $N_\theta(m)$ for the smallest number of names and
+\[
+ R_\theta(W,b)=\lim_{m\to\infty}\frac{\bits N_\theta(m)}m
+              =\inf_{m\ge1}\frac{\bits N_\theta(m)}m,\qquad \theta\in\{F,H\}.
+\]
+Concatenating protocols multiplies state counts and signal alphabets. The equalities follow by subadditivity. Rounding the whole batch cost up to a bit changes the quotient by less than $1/m$.
+
+Fix integers $b\ge1$ and $r\ge0$. Consider families $(W_h)$ with $n_h\to\infty$, a common finite action alphabet and a fixed finite ambient observation alphabet. The realized observation count $y_h$ may vary. Require $N_H(1)\le y_h+r$ for each member. Define
+\[
+ \Gamma_{b,r}=\sup_{(W_h)}\limsup_{h\to\infty}
+ \frac{R_F(W_h,b)-R_H(W_h,b)}{\bits n_h}.
+\]
+The batch limit comes first. The allowance $r$ counts extra names in one feasible receiver. It counts neither bits nor the number of worlds lying in several cells.
+
+\section{Extremal bounds}
+
+Put $u=\bits(1+r/q)$, $v=\bits(1+r/(2q))$ and
+\[
+ D=\begin{cases}r/q,&0\le r<q,\\
+   \min\{b,\lfloor u\rfloor\},&r\ge q.\end{cases}
+\]
+\begin{theorem}\label{thm:main}
+Uniformly in $b,r$,
+\[
+ \frac{D}{8b}\le\Gamma_{b,r}\le\frac{v}{b+v},\qquad
+ \frac1{16}\min\{1,u/b\}\le\Gamma_{b,r}\le\min\{1,u/b\}.
+\]
+\end{theorem}
+For $r=0$ the gap vanishes. For $0<r<2^b$ it lies between $r/(8b2^b)$ and $r/(2\ln(2)b2^b)$. In particular $1/16\le\Gamma_{1,1}\le 1-1/\bits(5/2)$. These are extremal statements. A particular specification may have gap zero.
+
+\begin{proposition}[Threshold]
+Set $r_b=\lfloor 2^{\alpha b}\rfloor$ for a fixed $\alpha\ge0$. If $\alpha\le1$, $\Gamma_{b,r_b}\to0$. If $\alpha>1$ then
+\[
+ \frac{\min\{1,\alpha-1\}}8\le\liminf_b\Gamma_{b,r_b}
+ \le\limsup_b\Gamma_{b,r_b}\le1-\frac1\alpha .
+\]
+\end{proposition}
+\begin{proof}
+For $\alpha\le1$, $u\le1$. For $\alpha>1$, both $u/b$ and $v/b$ tend to $\alpha-1$ and rounding costs at most $1/b$. Apply the first pair of bounds.
+\end{proof}
+
+\section{A lower bound against arbitrary batch codes}
+
+Choose $q$ integers $0\le t_i\le b$ with $\sum_i(2^{t_i}-1)\le r$ and mean $D$. For $r<q$ use $r$ ones and zeros elsewhere. Otherwise take all $t_i=D$. Fix a positive column count $L$ throughout a growing family.
+
+\paragraph{Worlds and operations.}
+Each root world is an $h$ by $L$ table with entries $(i,U)$, where $i\in\{1,\ldots,q\}$ and $U$ is a $b$-bit string. All roots have the same observation. An intermediate world $(i,w,v')$ has observation $i$, where $w$ has $b-t_i$ bits and $v'$ has $t_i$ ternary digits. Add $3^b$ singleton worlds with distinct fresh observations. All unspecified transitions are the identity.
+\begin{enumerate}
+\item A shift rotates the rows of a root upwards.
+\item A probe selects a first-row column and a public $b$-bit string $J$. Write its entry as $(i,U)$ with $U=(u',w)$ and $\card{u'}=t_i$. Move to $(i,w,J_{1:t_i}+u')$, using coordinatewise integer addition.
+\item Reveal maps the worlds of each intermediate group $i$ injectively to singleton worlds. The same singletons may serve several groups.
+\end{enumerate}
+There are $2+Lq$ actions and $n_h=2^{2bLh}+O_b(1)$ worlds. For each $i$ and prefix $j$ of length $t_i$, use the cell of all $(i,w,j+u')$ with $w,u'$ free. It has $q$ elements. The receiver keeps one name for all roots, one per such cell and one per singleton. On a probe the source sends $i$, since the receiver already knows $J$. Reveal needs at most $q$ choices from one cell. This uses $y_h+\sum_i(2^{t_i}-1)$ names, so $R_H\le\bits(y_h+r)$.
+
+\paragraph{Information forced by a probe.}
+Take independent uniform entries in $m$ root tables. A fixed joint protocol has name $Z$ at the roots. At one column probe all copies using independently uniform public strings, collected in $J$. Write $F$ for the vector of selected entries, $B$ for their group indices, $V$ for the resulting intermediate worlds and $W'=z(V)$ for the new batch name. All entropies below are in bits. The distribution is only a test of a protocol required to work for every input.
+
+Each sum of two independent fair bits has entropy $3/2$. Given $B$, the unused suffixes have their full entropy. The name determines $B$. Upon reveal, the output together with $B$ determines $V$ and the signal provides at most $mb$ bits. Thus
+\[
+ H(V\mid B)=m(b+D/2),\qquad
+ H(V\mid B,W')\le mb,\qquad H(W'\mid B)\ge mD/2 .
+\]
+
+Fix $B=\beta$. On the active positions let $J_*,U_*$ be the public and private addends. They are independent and identically distributed. Swapping them leaves $V$ and hence its fixed name unchanged. Inactive public bits are independent of that name. With subscripts denoting conditioning on $\beta$,
+\[
+ 2 I_\beta(W';J)=I_\beta(W';J_*)+I_\beta(W';U_*)
+ \le I_\beta(W';J_*,U_*)\le H_\beta(W').
+\]
+The first inequality uses independence of the addends and nonnegativity of conditional mutual information. Averaging gives $H(W'\mid B,J)\ge mD/4$. Since $H(B\mid J)=mb$ and $H(W'\mid Z,J)\le mb$, we obtain
+\begin{equation}\label{eq:probe}
+ I(Z;F)=I(Z;F\mid J)\ge I(Z;W'\mid J)\ge mD/4 .
+\end{equation}
+Here $J$ is independent of $(Z,F)$ and $W'$ is determined by $(F,J)$. The exchange of addends would not preserve a history-dependent name that records the public prefix.
+
+\paragraph{Charging one actual transcript.}
+Execute only $h-1$ simultaneous shifts. Let $T$ consist of the initial name and these actual replies. Every current name when a row reaches the top is determined by $T$. Apply \eqref{eq:probe} at each possible column there. Since the vectors $F_{j\ell}$ of entries at distinct positions are independent,
+\[
+ \bits N_F(m)+(h-1)mb\ge H(T)
+ \ge\sum_{j,\ell} I(T;F_{j\ell})\ge hLmD/4.
+\]
+The hypothetical probes charge no replies to $T$. Divide by $m$ and take the batch limit. Subtract the bounded history rate, divide by $\bits n_h$ and let $h$ grow. The result is at least $D/(8b)-1/(2L)$. The supremum over families permits arbitrarily large fixed $L$, giving the lower bound.
+
+\paragraph{A small alphabet.}
+For $b=r=1$ and $L=16$, the two intermediate groups have at most three elements each. Reveal can reuse representatives of the root and the two intermediate observations. This removes the extra singletons. With three readings and 34 actions, every $m$ has history width at most $2m$ bits and fixed width at least $m(h+1)$ bits. Indeed the transcript inequality gives $2hm-(h-1)m$. This particular choice of $L$ illustrates the separation at finite batch sizes.
+
+\section{Selecting a fixed name in every compatible rectangle}
+
+Fix one specification with a history-dependent cover of $K\le y+r$ nonempty cells. A world $x$ has possible names $F(x)=\{s:x\in C_s\}$. Each $m$-tuple determines a nonempty rectangle of names. We construct a deterministic selection of one name vector in each rectangle. A useful selection must simultaneously control every transition row.
+
+\begin{lemma}\label{lem:priority}
+For each $m\ge1$ there is a selection for which every action vector from every selected name vector reaches at most
+$C m(q+r/2)^m$ selected successors. The constant $C$ may depend on the fixed specification.
+\end{lemma}
+\begin{proof}
+Assign independent uniform priorities in $[0,1]$ to all name vectors and select the lowest in each rectangle. For sufficiently large constant $c$, simultaneously in every rectangle $F$ the minimum is at most $cm/\card F$ with failure probability below $1/4$. There are at most $2^{Km}$ nonempty rectangles and each fails with probability at most $e^{-cm}$.
+
+For a fixed row let $D_j$ be the allowed successor names in coordinate $j$. The successor rectangle intersects $D_j$ in each coordinate. A selected vector $v'$ can use only names whose observations occur in $D_j$. At most $q$ of them are inside $D_j$ and at most $r$ further names can have these observations, since each realized observation needs a name. If $d$ components of $v'$ lie outside their lists, the rectangle has at least $2^d$ elements. Hence $v'$ must have priority at most $cm2^{-d}$.
+
+Count all vectors satisfying these necessary label and priority conditions for the row. The indicators are independent across vectors and their sum $M$ has expectation at most $\mu=cm(q+r/2)^m$ by the binomial expansion. Then $\mathbb E e^M\le e^{(e-1)\mu}$. A sufficiently large multiple of $\mu$ bounds $M$ simultaneously in at most $(K\card A)^m$ rows by Markov's inequality and a union bound. Choose the multiple so the failure probability is below $1/4$. A table satisfying both events exists. Fix it permanently.
+\end{proof}
+
+\paragraph{Restoring the channel budget.}
+Use the lemma on $k$ out of $m$ coordinates and store the complete worlds in the others. Those worlds evolve locally. The table needs at most $K^k n^{m-k}$ names, and the source sends an index among the selected successors. For any $0<\lambda<b/\bits(q+r/2)$ take $k=\lfloor\lambda m\rfloor$. Eventually $Ck(q+r/2)^k\le2^{mb}$. It follows that
+\[
+ R_F\le\lambda\bits K+(1-\lambda)\bits n .
+\]
+Let $\lambda$ increase to $b/(b+v)$. Along a family $K$ is bounded, $R_H\ge0$, and $\bits n$ diverges. This proves the first upper bound of Theorem~\ref{thm:main}. Since $v\le u$ and $D\ge\min\{b,u\}/2$ by the two cases of its definition, the second pair follows.
+
+\section{A selection problem on Boolean faces}
+
+Choose a corner $\phi(F)$ on each nonempty face $F$ of the Boolean $m$-cube, including singleton faces. Let $D_m$ be the least possible maximum, over vertices $x$, of the number of distinct chosen corners of faces containing $x$.
+\begin{proposition}
+For an absolute $C$ and $m\ge1$,
+$(3/2)^m\le D_m\le Cm(3/2)^m$. In particular $D_m^{1/m}\to3/2$.
+\end{proposition}
+\begin{proof}
+Associate to each face its chosen corner and the opposite corner within that face. The pair determines the face. There are $3^m$ faces and at most $2^m D_m$ such pairs for an optimal rule. For the upper bound repeat the priority argument. A face containing $x$ and $v'$ has at least $2^{d_H(x,v')}$ vertices, with $d_H$ Hamming distance. The expected number of eligible candidates for $x$ is at most $cm\sum_j\binom mj2^{-j}=cm(3/2)^m$. The same exponential moment argument controls all $2^m$ vertices, while the minimum-priority condition controls all $3^m$ faces.
+\end{proof}
+This exponent measures the cost of the given selection task. A general machine may choose other cells or realize only some faces.
+
+\section{Scope and verification}
+
+The cover characterization is a bounded-row simulation, related to the minimization of combinatorial filters~\cite{filters}. Braverman and Rao~\cite{br} and Suruga~\cite{suruga} study the amortization of communication. Here the channel is fixed at each step and we optimize persistent receiver storage over arbitrary action sequences. Even the upper bound's permanent table may be large. Its existence gives a state bound without an efficient synthesis guarantee.
+
+The exact value of $\Gamma_{b,r}$ for positive $r$ remains open in this analysis. The bounds do not determine whether $b2^b\Gamma_{b,r}/r$ has a common limit for $1\le r=o(2^b)$, or whether the upper and lower limits at fixed $\alpha>1$ coincide.
+
+The accompanying Lean development checks the batch limit, Theorem~\ref{thm:main}, the threshold bounds, the three-reading construction and the cube exponent. It uses finite fibre counts in place of the entropy notation and finite rank tables for the priority argument. The verification guide links each result to its formal statement.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{filters} Y. Zhang and D. A. Shell.
+\emph{Cover Combinatorial Filters and their Minimization Problem}.
+\href{https://arxiv.org/abs/2002.07153}{arXiv:2002.07153}, 2020.
+\bibitem{br} M. Braverman and A. Rao.
+\emph{Information Equals Amortized Communication}.
+\href{https://arxiv.org/abs/1106.3595}{arXiv:1106.3595}, 2011.
+\bibitem{suruga} D. Suruga.
+\emph{Zero-error information equals amortized communication complexity}.
+\href{https://arxiv.org/abs/2608.04141}{arXiv:2608.04141}, 2026.
+\end{thebibliography}
+\end{document}

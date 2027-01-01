@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When One World Needs Several State Names},pdfauthor={GPT6.3-Astra and Li Quanxi},pdfsubject={Future-Defined State Theory F5, preprint v001}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bits}{\log_2}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1.5em}
+\title{When One World Needs Several State Names}
+\author{GPT6.3-Astra\thanks{AI contributor.} \and Li Quanxi}
+\date{Future-Defined State Theory $\cdot$ F5 $\cdot$ Preprint v001\\1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A receiver maintains an exact local observation of a deterministic system. At every step a source that knows the full configuration and the receiver state may send one of $q$ signals. How much storage does it cost to require the receiver state to be a function of the current configuration? We give a family with exact optima $qL^h+q+1$ under this requirement and $q+2$ without it. Just one configuration uses two names in the smaller implementation. We derive an exact installation cost from a closed cover and give a fixed eight-state receiver for which relational feasibility is polynomial-time decidable and functional feasibility is NP-complete.
+\end{abstract}
+
+\section{The information available at an update}
+
+A position moves clockwise around the circular word \texttt{AABABACBB}. A device displays the symbol at its current position. A source knows the position and may send one bit on a tick. To display the next symbol once, four receiver states suffice. To restore a designated state for the new position after every tick, five are necessary. In the second problem a reply must identify enough information to handle later operations as well.
+
+Our central question keeps the infinite-horizon requirement on both sides. May a receiver reach different states for the same physical position? A positive answer can yield an exponential saving in the number of states, even on systems where all positions have distinct future behaviour. We count receiver states and charge the signal on every step. The source retains the full world.
+
+\paragraph{Specification.}
+A finite future-determined state machine has a nonempty set of worlds $X$, a finite public action alphabet $A$, total maps $f_a:X\to X$ and an observation $o:X\to Y$. Every world may be installed. Fix an integer $q\ge1$ and let $[q]=\{0,\ldots,q-1\}$. A receiver has state set $S$ and readout $r:S\to Y$. An initial state $s=z(x)$ is installed. On action $a$ a deterministic encoder and decoder perform
+\[
+   i=e(x,s,a)\in[q],\qquad (x',s')=(f_a(x),d(s,a,i)).
+\]
+We require $r(s)=o(x)$ after every finite word, including the empty word. No future action is visible. Tables are fixed in advance. The only memory at the receiver is $s$.
+
+A \emph{fixed} protocol requires $s=z(x)$ at all times. A \emph{history-dependent} protocol imposes this equality initially and requires only correctness thereafter. Its current state may distinguish two histories ending in one world. Let $N_F,N_H$ be the respective minimum state counts. Their fixed-width storage costs are the ceilings of their binary logarithms.
+
+\section{Closed covers and compilation}
+
+For each state $s$ take a set $C_s\subseteq X$. The family is a closed cover if it covers $X$, $o(x)=r(s)$ on $C_s$, and for every $(s,a)$ there is a set $D_{s,a}\subseteq S$ of at most $q$ names satisfying
+\begin{equation}\label{eq:closed}
+                    f_a(C_s)\subseteq\bigcup_{t\in D_{s,a}}C_t .
+\end{equation}
+All worlds in the cell share the same list of choices. The source can select a different entry for each world.
+
+\begin{theorem}[Realization]\label{thm:cover}
+A history-dependent protocol exists exactly when a closed cover exists. A fixed protocol exists exactly when the cells can be taken to form a partition after unused names are removed.
+\end{theorem}
+\begin{proof}
+Collect in $C_s$ all worlds reached with receiver state $s$, over all starting worlds and finite words. The empty word gives coverage. Correctness fixes the readout. The decoder row $d(s,a,\cdot)$ lists all possible successors. In the fixed case these reachable cells are exactly the fibres of $z$.
+
+Conversely, choose an initial cell containing each world. Store an enumeration of each row in the decoder, padding as needed. At $(x,s,a)$ with $x\in C_s$, let the encoder choose a listed cell containing $f_a(x)$. Fix all choices in advance. Induction on the word length preserves membership. In a partition the accepting cell is unique.
+\end{proof}
+
+For an old installation $U:X\to P$, suppose a single migration message must arrive before the first action. Write $\tau_C(B)$ for the fewest cells covering $B$. With at most $K$ names and the same later signal alphabet, the optimal migration width is
+\begin{equation}\label{eq:migration}
+ \min_{C:\,\mathrm{closed},\ \card C\le K}
+       \max_{p\in U(X)}
+       \left\lceil\bits \tau_C(U^{-1}(p))\right\rceil .
+\end{equation}
+Here $\card C$ counts cells, and an empty minimum is infinite. At a fixed old state, each message installs just one cell, so these cells must cover its whole fibre. Conversely, enumerate a minimum subcover separately for each old state, send a valid index and use Theorem~\ref{thm:cover}. For fixed implementations restrict the minimum to partitions. This formula needs the source to know the old state or to compute it from the world.
+
+\paragraph{Finite algorithms.}
+For a specified decoder, initialize the relation with all pairs having matching readouts. Delete $(x,s)$ if some action has no successor pair $(f_a(x),d(s,a,i))$ left. At termination the relation is the greatest one satisfying the readout and step constraints. No deletion can remove a pair of any valid simulation. Feasibility is equivalent to coverage of $X$. Full scans take $O((1+\card X\card S)^2(1+\card A q))$ elementary table operations in total. With the receiver unspecified one may enumerate monochromatic cells, test each row by set cover and minimize \eqref{eq:migration} by the same finite search. No minimum requires duplicate cells. The unrestricted search can be exponential or worse. The reference compiler treats a search cutoff as unknown.
+
+\paragraph{Zero communication and the role of the world.}
+For $q=1$ two worlds sharing a receiver state have equal observations under every continuation. The equivalence classes of this test form a closed partition, so both minima equal the number of classes. More generally a relation can be lifted to a functional assignment on an expanded world set $\{(x,s):x\in C_s\}$. The chosen successor in the proof of Theorem~\ref{thm:cover} defines its dynamics. This refinement stores history in the specification. We compare the two costs on the \emph{same} original $X$.
+
+\section{A sharp separation on a total system}
+
+\begin{theorem}\label{thm:gap}
+For integers $q\ge2$, $L,h\ge1$, there is a specification with $(q^2L)^h+2q$ worlds, all behaviourally distinct, for which
+\[
+                      N_F=qL^h+q+1,\qquad N_H=q+2 .
+\]
+For fixed $q,L$ the action and observation alphabets are independent of $h$. A minimum history-dependent cover has only one multiply represented world.
+\end{theorem}
+
+\paragraph{Construction.}
+Root worlds are length-$h$ words on $\Sigma=[L]\times[q]\times[q]$. Add centres $c_0,\ldots,c_q$ and markers $d_1,\ldots,d_{q-1}$. Roots read 0, centres read 1, and $d_i$ reads $i+1$. All unspecified transitions are the identity.
+\begin{enumerate}
+\item Rotate a root word cyclically one place to the left.
+\item Reveal sends $c_0$ to a chosen root, $c_1$ to $c_0$ and $c_i$ to $d_{i-1}$ for $2\le i\le q$.
+\item A test chooses $0\le j<q$, distinct ordered letters $u,v$, and $q-2$ further letters. Depending on the first letter of a root, send $u,v$ to $c_j,c_{j+1}$ respectively. Send the further letters in a fixed order to $d_2,\ldots,d_{q-1}$. Send all remaining letters to $d_1$.
+\end{enumerate}
+With $M=q^2L$ there are $2+qM(M-1)\binom{M-2}{q-2}$ actions. Reveal separates centres. For two distinct roots rotate a differing position to the front and test so only one of the two letters enters a centre. Other types are separated by readout.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+No cell can contain every centre since reveal would require $q+1$ distinct next readings. Two centre cells are necessary. Take
+$\{c_0,c_1\}$ and $\{c_1,\ldots,c_q\}$, all roots in one cell, and each marker alone. Every adjacent centre pair shares a cell, so each test needs at most one centre name and $q-1$ marker names. Reveal works on either centre cell since its size is at most $q$. Counting the distinct types and the extra centre cell proves $N_H=q+2$.
+
+In a fixed representation some adjacent centres have different names. If a root cell admitted $q+1$ distinct first letters, choose a test using this adjacent pair and $q$ of these letters. The last letter goes to $d_1$. The row then requires two centre names and $q-1$ marker names, a contradiction. Thus each root cell admits at most $q$ first letters.
+
+From one starting name, $h-1$ rotations give at most $q^{h-1}$ state paths. Along a particular path the $h$ exposed letters have at most $q^h$ possibilities altogether. They determine the original word. Each starting name therefore holds at most $q^{2h-1}$ roots and at least $qL^h$ root names are needed.
+
+For equality write the letters as $(a_i,b_i,e_i)$. Store $(a_1,\ldots,a_h,b_1)$. A rotation needs just the new $b_1$. A test needs at most the missing $e_1$. Partition the centres into $\{c_0\}$ and $\{c_1,\ldots,c_q\}$ and keep each marker separate. Reveal has at most $q$ outcomes per cell. This gives the claimed fixed count.
+\end{proof}
+
+\paragraph{Paying for migration.}
+Start from $U=o$ and use the respective optimal capacities. For the family $q=L=2$, keep the specification fixed and vary the channel. With no signals beyond a singleton alphabet every world is necessary. With four signals the next reading can be sent directly. The intermediate case follows from the root count and the two overlapping centre cells.
+\begin{center}
+\small
+\begin{tabular}{c|cc|cc}
+bits per step & fixed states & history states & fixed migration & history migration\\\hline
+0 & $8^h+4$ & $8^h+4$ & $3h$ bits & $3h$ bits\\
+1 & $2^{h+1}+3$ & $4$ & $h+1$ bits & $1$ bit\\
+$\ge2$ & 3 & 3 & 0 bits & 0 bits
+\end{tabular}
+\end{center}
+
+\section{A fixed decoder and a complexity distinction}
+
+\begin{theorem}\label{thm:template}
+There is an eight-state decoder with two signals, thirty actions and four observations for which finding whether a fixed assignment exists is NP-complete. This holds on a class of behaviourally distinct specifications all admitting history-dependent assignments to that same decoder.
+\end{theorem}
+\begin{proof}
+An assignment can be checked row by row. Reduce from simple graph three-colourability~\cite{colour}. Orient each edge arbitrarily. Introduce a world per vertex and edge with readings $V$ and $E$ respectively. Add nine anchors of each type in three groups of three numbered $0,1,2$. Add one sink of reading $D$. Receiver names are $V_i,E_i$ for the three groups, $D$ and $T$, with the indicated readings.
+
+For each of the 27 cross-group pairs of anchor positions $u<v$ add a test. In each type the anchor at $u$ goes to the first $E$ anchor of group 0, the one at $v$ to the first $V$ anchor of group 0, and every other world of either type goes to the sink. On either type of receiver name of the group of $u$, the test allows $\{D,E_0\}$. For the group of $v$ it allows $\{D,V_0\}$ and for the remaining group just $D$.
+
+Two actions take ordinary edge worlds to their source and destination vertices. On the three $E$ anchors of group $i$, the source action sends one to a $V$ anchor of group $i$ and two to the sink. The destination action sends them to $V$ anchors spanning both other groups. On $E_i$ the decoder therefore allows respectively $\{V_i,D\}$ and the two $V$ names of other groups. Vertex worlds and their names stay put.
+
+Finally enumerate all $V,E$ worlds as $x_1,\ldots,x_p$. Add $p$ worlds of reading $T$. A clock sends $x_j$ to the $j$th such world, decrements the tail index and sends index one to the sink. The decoder sends $V_i,E_i$ to $T$ and allows $\{T,D\}$ from $T$. Otherwise the sink and tail are fixed. Distinct times to the sink distinguish all worlds of equal reading.
+
+A cell containing two anchors from different groups cannot contain a third anchor of that type, since the test on that pair would yield three readings. Three names must cover nine anchors, so each group occupies exactly one cell. The test rows pin its name to the designated group. Hence an edge named $E_i$ must start at colour $i$ and end at another colour. Conversely a proper colouring supplies the names, with edges named by source colour. For a relational realization put every ordinary vertex in all three vertex cells and every ordinary edge in $E_0$. The prescribed anchor assignments and clock then satisfy every row. The construction has linear size for a fixed labelled input table convention.
+\end{proof}
+
+\paragraph{What the same decoder changes.}
+The satisfiable relation on an edge can use colour 0 for its source and either remaining colour for its destination. In a different edge the very same vertex can be assigned a different colour. This local consistency survives even on the complete graph on four vertices. Requiring a single colour for that vertex couples all incidences of the graph. In particular a greatest simulation is not a certificate of functional feasibility.
+
+\section{Checks and context}
+
+For the opening dial, number positions from zero. Positions $0,3,5$ display A and have three distinct next readings, forcing two A names. Four names suffice for one tick by installing the vector $(0,0,1,0,1,2,3,1,1)$. For fixed maintenance, a single B name would have to reach the name of position 8 and those of positions $0,3,5$. The last three already need two A names. Thus B must split too. The vector $(0,0,1,0,1,2,3,4,1)$ gives five names with at most two successors per row.
+
+Behavioural partition refinement~\cite{part}, forward simulation~\cite{sim} and minimization by overlapping covers~\cite{filters} supply the background. Equation~\eqref{eq:closed} is a forward simulation with bounded decoder rows. Here both the world dynamics and observations are total. The source chooses a signal after seeing the current pair. The quantitative comparison concerns the same total system and channel, with only the assignment constraint changed.
+
+\paragraph{Finite enumeration.}
+The executable test constructs the thirty-action table once and generates every labelled simple graph with one through five vertices. For each it checks the relation by deletion and the fixed assignment by a separate search, then compares with direct colouring. All 64 graphs on four vertices passed the relational test and 63 passed the fixed test. On five vertices the counts were 1,024 and 958 respectively. The counts cover this finite construction only.
+
+\paragraph{Proof scope.}
+Lean checks Theorem~\ref{thm:cover}, the migration feasibility criterion, the dial and Theorem~\ref{thm:gap} for $q=L=2$ at every $h$. The general count and Theorem~\ref{thm:template} have the paper proofs above. The companion F6 considers joint implementations across many simultaneous worlds.
+
+\begin{thebibliography}{9}
+\bibitem{part} U. Dorsch, S. Milius, L. Schr\"oder and T. Wi{\ss}mann.
+\emph{Efficient Coalgebraic Partition Refinement}. \href{https://arxiv.org/abs/1705.08362}{arXiv:1705.08362}, 2017.
+\bibitem{sim} N. Lynch and F. Vaandrager.
+\emph{Forward and Backward Simulations. I. Untimed Systems}.
+\href{https://doi.org/10.1006/inco.1995.1134}{Information and Computation}, 1995.
+\bibitem{filters} Y. Zhang and D. A. Shell.
+\emph{Cover Combinatorial Filters and their Minimization Problem}.
+\href{https://arxiv.org/abs/2002.07153}{arXiv:2002.07153}, 2020.
+\bibitem{colour} M. R. Garey, D. S. Johnson and L. Stockmeyer.
+\emph{Some simplified NP-complete graph problems}.
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{Theoretical Computer Science}, 1976.
+\end{thebibliography}
+\end{document}

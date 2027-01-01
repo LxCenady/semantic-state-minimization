@@ -1,0 +1,12 @@
+{
+  "symmetry": {
+    "partitions": 21147,
+    "within_reveal_bound": 18755
+  },
+  "cube": {
+    "dimension": 3,
+    "orders": 40320,
+    "faces": 27,
+    "min_max_load_over_orders": 5
+  }
+}

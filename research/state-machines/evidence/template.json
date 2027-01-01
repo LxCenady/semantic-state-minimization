@@ -1,0 +1,42 @@
+{
+  "decoder_states": 8,
+  "actions": 30,
+  "max_choices": 2,
+  "graphs": [
+    {
+      "vertices": 1,
+      "graphs": 1,
+      "hist": 1,
+      "canonical": 1,
+      "verified_edges": 2400
+    },
+    {
+      "vertices": 2,
+      "graphs": 2,
+      "hist": 2,
+      "canonical": 2,
+      "verified_edges": 5340
+    },
+    {
+      "vertices": 3,
+      "graphs": 8,
+      "hist": 8,
+      "canonical": 8,
+      "verified_edges": 24240
+    },
+    {
+      "vertices": 4,
+      "graphs": 64,
+      "hist": 64,
+      "canonical": 63,
+      "verified_edges": 221010
+    },
+    {
+      "vertices": 5,
+      "graphs": 1024,
+      "hist": 1024,
+      "canonical": 958,
+      "verified_edges": 3992820
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "family": [
+    {
+      "q": 2,
+      "L": 2,
+      "h": 1,
+      "worlds": 12,
+      "actions": 114,
+      "constructed_states": [
+        7,
+        4
+      ],
+      "migration_bits": [
+        2,
+        1
+      ],
+      "incidence_actions_checked": [
+        1368,
+        1482
+      ],
+      "verified_without_receiver_feedback": true,
+      "independent_optima": [
+        7,
+        4
+      ],
+      "cover_nodes": 25
+    },
+    {
+      "q": 2,
+      "L": 2,
+      "h": 2,
+      "worlds": 68,
+      "actions": 114,
+      "constructed_states": [
+        11,
+        4
+      ],
+      "migration_bits": [
+        3,
+        1
+      ],
+      "incidence_actions_checked": [
+        7752,
+        7866
+      ],
+      "verified_without_receiver_feedback": true
+    },
+    {
+      "q": 2,
+      "L": 2,
+      "h": 3,
+      "worlds": 516,
+      "actions": 114,
+      "constructed_states": [
+        19,
+        4
+      ],
+      "migration_bits": [
+        4,
+        1
+      ],
+      "incidence_actions_checked": [
+        58824,
+        58938
+      ],
+      "verified_without_receiver_feedback": true
+    },
+    {
+      "q": 2,
+      "L": 2,
+      "h": 4,
+      "worlds": 4100,
+      "actions": 114,
+      "constructed_states": [
+        35,
+        4
+      ],
+      "migration_bits": [
+        5,
+        1
+      ],
+      "incidence_actions_checked": [
+        467400,
+        467514
+      ],
+      "verified_without_receiver_feedback": true
+    },
+    {
+      "q": 2,
+      "L": 1,
+      "h": 1,
+      "worlds": 8,
+      "actions": 26,
+      "constructed_states": [
+        5,
+        4
+      ],
+      "migration_bits": [
+        1,
+        1
+      ],
+      "incidence_actions_checked": [
+        208,
+        234
+      ],
+      "verified_without_receiver_feedback": true,
+      "independent_optima": [
+        5,
+        4
+      ],
+      "cover_nodes": 25
+    }
+  ],
+  "ring": {
+    "history_states": 5,
+    "visits": 1223
+  },
+  "same_cells_source_sees_only_current_symbol": "infeasible even with unbounded reply"
+}

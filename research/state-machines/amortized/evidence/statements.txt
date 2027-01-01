@@ -1,0 +1,61 @@
+FDBlock.batch_limit {X A Y : Type} {q : ℕ} [Fintype X] [Nonempty X] (fix : Bool) (f : X → A → X) (o : X → Y)
+  (hq : 0 < q) :
+  Filter.Tendsto (fun m => Real.log ↑(FDBlock.states fix f o hq m) / ↑m) Filter.atTop
+    (nhds (if fix = true then FDBlock.rate f o q else FDBlock.hRate f o q))
+FDBlock.bit_limit {X A Y : Type} [Fintype X] [Nonempty X] (fix : Bool) (f : X → A → X) (o : X → Y) {q : ℕ}
+  (hq : 0 < q) :
+  Filter.Tendsto (fun m => ↑(E84.bits (FDBlock.states fix f o hq m)) / ↑m) Filter.atTop
+    (nhds ((if fix = true then FDBlock.rate f o q else FDBlock.hRate f o q) / Real.log 2))
+FDBlock.theorem_A {b : ℕ} (hb : 0 < b) (r : ℕ) :
+  FDBlock.D b r / (8 * ↑b) ≤ FDBlock.Gamma b r ∧
+    FDBlock.Gamma b r ≤ FDBlock.overheadBits b r / (↑b + FDBlock.overheadBits b r)
+FDBlock.uniform_order {b : ℕ} (hb : 0 < b) (r : ℕ) :
+  1 / 16 * min 1 (FDBlock.u b r / ↑b) ≤ FDBlock.Gamma b r ∧ FDBlock.Gamma b r ≤ min 1 (FDBlock.u b r / ↑b)
+FDBlock.sparse_estimate {b r : ℕ} (hb : 0 < b) (h : r < 2 ^ b) :
+  ↑r / (8 * ↑b * 2 ^ b) ≤ FDBlock.Gamma b r ∧ FDBlock.Gamma b r ≤ ↑r / (2 * Real.log 2 * ↑b * 2 ^ b)
+FDBlock.zero_extra {b : ℕ} (hb : 0 < b) : FDBlock.Gamma b 0 = 0
+FDBlock.below {a : ℝ} (ha : a ≤ 1) : Filter.Tendsto (FDBlock.curve a) Filter.atTop (nhds 0)
+FDBlock.above {a : ℝ} (ha : 1 < a) :
+  min 1 (a - 1) / 8 ≤ Filter.liminf (FDBlock.curve a) Filter.atTop ∧
+    Filter.liminf (FDBlock.curve a) Filter.atTop ≤ Filter.limsup (FDBlock.curve a) Filter.atTop ∧
+      Filter.limsup (FDBlock.curve a) Filter.atTop ≤ 1 - 1 / a
+FDBlock.one_bit_width (n : ℕ) :
+  ∃ g,
+    Fintype.card FDBlock.Letter.Mini.Y = 3 ∧
+      Fintype.card (FDBlock.Letter.Mini.S g) = 4 ∧
+        Fintype.card (FDBlock.Letter.Act 1 16) = 34 ∧
+          ∀ (m : ℕ),
+            E84.bits (FDBlock.states false FDBlock.Letter.Mini.move FDBlock.Letter.Mini.obs ⋯ m) ≤ 2 * m ∧
+              m * (n + 2) ≤ E84.bits (FDBlock.states true FDBlock.Letter.Mini.move FDBlock.Letter.Mini.obs ⋯ m)
+FDBlock.Cube.lower (m : ℕ) : (3 / 2) ^ m ≤ ↑(FDBlock.Cube.D m)
+FDBlock.Cube.upper (m : ℕ) (hm : 0 < m) : ↑(FDBlock.Cube.D m) ≤ FDBlock.Cube.C * ↑m * (3 / 2) ^ m
+FDBlock.Cube.root_limit : Filter.Tendsto (fun m => ↑(FDBlock.Cube.D m) ^ (1 / ↑m)) Filter.atTop (nhds (3 / 2))
+FDStar.hist_exact {n : ℕ} (p : Equiv.Perm (Split.W n)) :
+  FDRelation.Realizable (FDStar.act p) Split.o Split.observe 2 ∧
+    ∀ (S : Type) [inst : Fintype S] (r : S → Fin 3),
+      FDRelation.Realizable (FDStar.act p) Split.o r 2 → 4 ≤ Fintype.card S
+FDStar.upper {n : ℕ} (π : Equiv.Perm (Split.W n)) : 42 * FDStar.need π ≤ 20 * 8 ^ (n + 1) + 1341
+FDStar.finite_bad {n k E : ℕ} (D : Finset (Split.W n)) (hd : FDStar.Starts (FDStar.spin n) D) (hD : D.card ≤ E)
+  (hk : FDStar.N n < k * E) (hs : 52 * E ≤ FDStar.N n)
+  (hl : ↑k * (21 + Real.log (2 ^ k)) ≤ Real.log (↑(FDStar.N n) + 1)) :
+  ↑(FDStar.bad n E).card ≤ 2 * (↑(FDStar.N n) + 1) * (↑(FDStar.N n).factorial * Real.exp (-↑(FDStar.N n)))
+FDStar.theorem_C {ε : ℝ} (hε : 0 < ε) :
+  Filter.Tendsto (fun n => ↑(FDStar.countOK ε n).card / ↑(Fintype.card (Equiv.Perm (Split.W n)))) Filter.atTop (nhds 1)
+def FDBlock.values : ℕ → ℕ → Set ℝ :=
+fun q r =>
+  {a |
+    ∃ A Y x fy n u,
+      Filter.Tendsto n Filter.atTop Filter.atTop ∧
+        (∀ (i : ℕ), FDBlock.Sample A Y q r (n i) (u i)) ∧
+          a = Filter.limsup (fun i => u i / Real.log ↑(n i)) Filter.atTop}
+def FDBlock.Gamma : ℕ → ℕ → ℝ :=
+fun b r => sSup (FDBlock.values (2 ^ b) r)
+def FDBlock.Cube.D : ℕ → ℕ :=
+fun m => Nat.find ⋯
+def FDStar.countOK : ℝ → (n : ℕ) → Finset (Equiv.Perm (Split.W n)) :=
+fun ε n =>
+  {p |
+    (1 / 3 - ε) * ↑(FDStar.N n) ≤ ↑(FDStar.need p) ∧
+      42 * FDStar.need p ≤ 20 * FDStar.N n + 1341 ∧ E84.bits (FDStar.need p) = 3 * (n + 1) - 1}
+def FDStar.need : {n : ℕ} → Equiv.Perm (Split.W n) → ℕ :=
+fun {n} π => Nat.find ⋯

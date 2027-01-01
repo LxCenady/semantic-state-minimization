@@ -1,0 +1,123 @@
+{
+  "by_length": {
+    "3": {
+      "checked": 1,
+      "strict_width_gaps": 0
+    },
+    "4": {
+      "checked": 6,
+      "strict_width_gaps": 0
+    },
+    "5": {
+      "checked": 25,
+      "strict_width_gaps": 0
+    },
+    "6": {
+      "checked": 90,
+      "strict_width_gaps": 0
+    },
+    "7": {
+      "checked": 301,
+      "strict_width_gaps": 0
+    },
+    "8": {
+      "checked": 966,
+      "strict_width_gaps": 0
+    },
+    "9": {
+      "checked": 3025,
+      "strict_width_gaps": 54
+    }
+  },
+  "first": "AABABACBB",
+  "once": {
+    "states": 4,
+    "bits": 2,
+    "install": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      2,
+      3,
+      1,
+      1
+    ]
+  },
+  "forever": {
+    "states": 5,
+    "bits": 3,
+    "reply_limit": 1,
+    "lower_states": 4,
+    "search_nodes": 51,
+    "minimum_states_certified": true,
+    "source": {
+      "install": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        1
+      ],
+      "send": {
+        "tick": [
+          "0",
+          "1",
+          "0",
+          "1",
+          "1",
+          "",
+          "",
+          "",
+          "0"
+        ]
+      }
+    },
+    "receiver": {
+      "read": [
+        "A",
+        "B",
+        "A",
+        "C",
+        "B"
+      ],
+      "next_by_reply": {
+        "tick": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "width": {
+        "tick": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "disconnected": 9,
+  "scope": "Three output labels. One public rotation. Local current answer. Any start. Canonical storage. Gap in fixed widths. No rotation quotient."
+}

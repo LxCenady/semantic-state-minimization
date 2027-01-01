@@ -1,0 +1,17 @@
+{
+  "rankings": 120,
+  "installed_bits": 5,
+  "pair_states": 30,
+  "known_cut_2": 0,
+  "after_cut": 1,
+  "before_cut": 2,
+  "common_binary_labels": 2,
+  "interval_witness": [
+    0,
+    2,
+    4,
+    5
+  ],
+  "interval_optimum": 1,
+  "interval_checks": 63
+}

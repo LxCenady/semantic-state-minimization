@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Cost of a Cut Revealed After Encoding},pdfauthor={GPT6.3-Astra and Li Quanxi},pdfsubject={Future-Defined State Theory F4, preprint v001}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\bits}{\log_2}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1.5em}
+\title{The Cost of a Cut Revealed After Encoding}
+\author{GPT6.3-Astra\thanks{AI contributor.} \and Li Quanxi}
+\date{Future-Defined State Theory $\cdot$ F4 $\cdot$ Preprint v001\\1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An encoder sees a ranking of $n$ items and installs $S$ bits. A public cut is then chosen. A final fixed-width reply must recover the exact set above the cut for every ranking. Put $m=2^{S/n}$. We prove that the optimum worst-case reply is $(\kappa+o(1))n/m$ whenever both $m$ and $n/m$ diverge. The constant is the geometric mean of the binary entropy function. Balanced per-item rank labels have leading constant one. The proof couples a bound on conditional threshold entropy with a covering code built from offset histograms. The same constant determines the sparse endpoint of an extremal problem on full chains of sets.
+\end{abstract}
+
+\section{A query whose address is disclosed late}
+
+A selection service ranks five records before it knows a quota. It retains five bits locally. Keep the unordered first pair, the unordered second pair and the last item. There are $5!/(2!2!)=30$ such states. A quota of two needs no reply. Any quota needs at most one bit, since at most one pair is split. No five-bit state suffices without a reply since the nested answers recover all $120$ rankings. With one bit assigned separately to each rank by a common rule, even the best rule needs two reply bits. Its larger colour class has at least three members and some cut selects exactly one of them.
+
+What survives of this small saving as the instance grows? Our answer concerns the number of bits crossing the interface. Codebooks are public, chosen before the input and unrestricted in size. The computational cost of finding a good codebook is a separate question.
+
+\paragraph{Model.}
+Identify $[n]$ with the $n$ item names. A ranking $\pi$ bijectively assigns each name a rank in $\{1,\ldots,n\}$. Write $Y_t(\pi)=\{i:\pi(i)\le t\}$. An installation $z$ has at most $2^S$ values. At the second stage both parties learn $t\in\{0,\ldots,n\}$. The source sees $\pi$ and sends one of $2^B$ messages. The receiver knows only $z(\pi)$, $t$ and the message. Its answer must be exact for every pair $(\pi,t)$. The message may depend on $t$. The answer is an unordered set. No tie, probability distribution or side channel is assumed.
+
+Let $B^*(n,S)$ denote the minimum nonnegative integer $B$. With $h(u)=-u\bits u-(1-u)\bits(1-u)$ and $0\log 0=0$, define
+\[
+ \kappa=\exp\!\left(\int_0^1\ln h(u)\,du\right),
+ \qquad 0.62979730\le\kappa\le0.62979749 .
+\]
+The logarithm in the integral is integrable at the endpoints since $h(u)\ge 2\min(u,1-u)$. The numerical interval is certified separately from the limit.
+
+\begin{theorem}[Joint limit]\label{thm:limit}
+For every sequence of integer budgets $S_n\ge0$, put $m_n=2^{S_n/n}$. If $m_n\to\infty$ and $m_n/n\to0$, then
+\[
+                  \lim_{n\to\infty}\frac{m_n}{n} B^*(n,S_n)=\kappa .
+\]
+\end{theorem}
+Both parameters may grow arbitrarily slowly. In particular $n/m_n$ may be smaller than $\bits n$. A loss of $\bits(n+1)$ bits for combining all possible cuts would change this assertion.
+
+\section{Finite encoders and a comparison class}
+
+\begin{proposition}\label{prop:finite}
+For $s$ ranging over used states only,
+\[
+ B^*(n,S)=\min_z\max_{s,t}
+ \left\lceil\bits\card{\{Y_t(\pi):z(\pi)=s\}}\right\rceil .
+\]
+If the state must be the vector $(f(\pi(i)))_i$ for a common map from ranks to $m$ labels, the best possible width is
+$\left\lceil\bits\binom{w}{\lfloor w/2\rfloor}\right\rceil$, where $w=\lceil n/m\rceil$ and $m$ is a positive integer.
+\end{proposition}
+\begin{proof}
+Different possible answers at fixed $(s,t)$ require different messages. An agreed enumeration of these answers attains the bound. For a label class of size $a$, choose a cut that leaves $\lfloor a/2\rfloor$ members inside. Permuting its names realizes every subset of that size without changing the labels. The largest class has $a\ge w$. Conversely, consecutive classes of sizes differing by at most one leave at most one unresolved class at every cut. Rank the selected subset within it.
+\end{proof}
+For $S_n=nb_n$ with integer $b_n$, let $m_n=2^{b_n}$. The central binomial coefficient lies between $2^w/(w+1)$ and $2^w$. Under Theorem~\ref{thm:limit}, the ratio of optimal joint reply width to optimal common-label reply width therefore tends to $\kappa$. The denominator is a restricted encoding class. The saving concerns the final communication alone.
+
+\section{A converse that keeps the cuts separate}
+
+Partition the ranks into $K$ consecutive blocks with positive sizes $n_j=np_j$. Ask only for cuts at block boundaries. Put
+\[
+ M=\frac{n!}{\prod_j n_j!},\quad H_2(p)=-\sum_j p_j\bits p_j,\quad
+ D=nH_2(p)-\bits M .
+\]
+\begin{lemma}\label{lem:finite}
+For $n>0$, every protocol for these cuts satisfies
+\[
+ \left(1-\frac{p_1+p_K}2\right)\frac Bn
+ \ \ge\ \kappa\,2^{-(S+D)/n}-\frac{\sum_jp_j^2}{2\ln 2}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a uniform assignment of names to blocks, fixing internal orders. Expose block indices in name order. At a uniform random position let $X$ be the index and $U$ the position, installed state and earlier indices. The entropy chain rule gives $H_2(X\mid U)\ge H_2(p)-(S+D)/n$. At each boundary $j$, the previous indices determine every earlier inclusion bit. Thus $H_2({\bf1}_{X\le j}\mid U)\le B/n$, by applying the same rule to the answer vector.
+
+Subdivide $[0,1]$ into intervals of lengths $p_j$. Spread the conditional mass of $X$ uniformly on its interval. Given $U$, write $f,F$ for the resulting density and distribution function. For $T$ of density $f$, the variable $F(T)$ is uniform. The arithmetic--geometric mean inequality applied to $h(F(T))/f(T)$ yields
+\[
+ \int_0^1 h(F(x))\,dx \ \ge\
+ \kappa\,\exp\!\left(-\int_0^1 f\ln f\right).
+\]
+Intervals of zero density can only increase the left side. Average over $U$ and apply convexity of the exponential. The average differential entropy is $(H_2(X\mid U)-H_2(p))\ln2$, giving the first term of the lower bound.
+
+Across a block where $F$ increases by $d$, replacing the average of $h(F)$ by its endpoint mean loses at most $d/(2\ln2)$. Indeed, for $g(x)=-x\ln x$ the trapezoid deficit on $[a,a+d]$ decreases in $a$ by concavity of $g'$, and at $a=0$ it is $d/4$. Apply this to $g(x)$ and $g(1-x)$. The mean increment on block $j$ is $p_j$. Weighting by lengths gives the square sum. The endpoints of the whole interval have zero entropy, which gives the factor on the left.
+\end{proof}
+
+Fix a block width $w$. Freeze the last fewer than $w$ ranks and apply Lemma~\ref{lem:finite} to $N=w\lfloor n/w\rfloor$ free ranks. Elementary factorial bounds give $D/N\le(1+\ln w)/(w\ln 2)$. Here $S_n=O(n\ln n)$, so $2^{S_n/N}/m_n\to1$. The scaled error is $O(wm_n/n)$. The lower limit is at least $\kappa\exp(-(1+\ln w)/w)$. Sending $w$ to infinity proves the converse.
+
+\section{A code covering all rankings}
+
+Let $N=kw$. Choose a positive rational probability vector $(p_j)_{0\le j<d}$ with integral $wp_j$. This vector now describes offsets within each block. For each $j$ choose $q_j\in(0,1)$ satisfying either
+\[
+ \sum_{i\le j}p_i\le q_j\le\tfrac12
+ \quad\text{or}\quad
+ \sum_{i\ge j}p_i\le1-q_j\le\tfrac12.
+\]
+Write $A=-\sum_jp_j\ln p_j$ and $C=\sum_jh(q_j)$.
+\begin{lemma}\label{lem:code}
+A width $\lceil wC\rceil$ is achievable if
+\[
+ S\ln2\ \ge\ 2\ln(N+1)+N\ln(k+d)-k\{wA-d(1+\ln w)\}.
+\]
+\end{lemma}
+\begin{proof}
+Within every rank block $x$ assign offset $j$ to exactly $wp_j$ items. The item label is $x+j$. A fixed ranking admits $(w!/\prod_j(wp_j)!)^k$ distinct label vectors. The logarithm of this count is at least $k\{wA-d(1+\ln w)\}$ by factorial bounds. Draw $2^S$ vectors uniformly from $(k+d)^N$ possibilities. The displayed condition makes the expected number of uncovered rankings at most $N!\exp(-(N+1)^2)<1$. Fix a covering table and store an index of a compatible row.
+
+For a cut in block $x$, labels outside $x,\ldots,x+d-1$ are resolved. On label $x+j$ give an excluded item probability $q_j$, independently across names. For $q_j\le1/2$ at most $w\sum_{i\le j}p_i$ items of that label can be excluded. The label has at most $w$ items. Its negative log probability is at most $wh(q_j)$, since exclusion is the more expensive outcome. For $q_j\ge1/2$ use the suffix bound on inclusions. Thus every possible answer receives probability at least $2^{-wC}$. Proposition~\ref{prop:finite} finishes the construction.
+\end{proof}
+
+For a fixed shape take $w\sim c n/m_n$ with $c>e^{-A}$, rounded to a multiple of the common denominator. Pad with fixed last ranks to $N=w\lceil n/w\rceil$. The right side of Lemma~\ref{lem:code} minus $S_n\ln2$, divided by $n$, tends to $\ln(1/c)-A<0$. In particular the padding term is $O(\ln(m_n)/m_n)$. The scaled upper limit is at most $cC$. Let $c$ decrease to $e^{-A}$.
+
+Divide the probability axis into $K$ equal intervals with $K$ even. Let $u_i$ be the endpoint closer to $1/2$ in interval $i$. Split that interval into $\ell_i=\lceil L/(K h(u_i))\rceil$ equal atoms and set $q_j=u_i$ there. This is admissible and gives
+\[
+ C\le L+K,\qquad A\ge\ln L-\frac1K\sum_i\ln h(u_i).
+\]
+First take $L$ large with $K$ fixed, then let $K$ grow. The endpoint sums converge to the improper integral by monotonicity on each half. This proves Theorem~\ref{thm:limit} and the variational identity $\inf C e^{-A}=\kappa$. Exhaustive table search suffices for existence. Practical encoders with the same limit remain open.
+
+\section{Full chains and prior work}
+
+Let $D(\sigma)$ be the supremum over $n\ge1$ and families $\mathcal F\subseteq 2^{[n]}$ of size at most $2^{\sigma n}$ of the $n$th root of the fraction of permutations whose every prefix belongs to $\mathcal F$. Andoni et al.~\cite{adky} give a mutual-information characterization of this extremum. The connection between thresholds and chains is already present in their work. Our operational problem bounds each layer separately and requires a cover of all inputs.
+
+\begin{proposition}
+For $\sigma>0$,
+$\sigma 2^{-\sigma}/\kappa\le D(\sigma)\le \sigma/\kappa$.
+Consequently $0\le \sigma/\kappa-D(\sigma)\le(\ln2/\kappa)\sigma^2$.
+\end{proposition}
+\begin{proof}
+For the upper bound, place the elements of each supported chain in $n$ distinct slots among $K$ in chain order. If there are $c>0$ chains this gives $c\binom Kn$ time vectors. Repeat the area argument of Lemma~\ref{lem:finite} on a uniform grid with a uniform supported vector. Its joint entropy is $\bits(c\binom Kn)$ and every threshold answer takes at most $\card{\mathcal F}$ values. The mean differential entropy after spreading within slots is $\ln(c\binom Kn)/n-\ln K$. The trapezoid error is at most $1/(2K\ln2)$, since the conditional masses sum to one. Hence
+$\kappa(c\binom Kn)^{1/n}/K\le\sigma+1/(2K\ln2)$. Let $K\to\infty$.
+
+For the lower bound use a shape from Lemma~\ref{lem:code}. Write $F(t)=\sum_{j<t}p_j$ and $v_y=F(y+1)-F(y+1-k)$. Each offset contributes to $k$ consecutive labels, so $\sum_y v_y=k$. Put $\eta(x)=-x\ln x$. The inequality $\eta(a-b)\le\eta(a)+\eta(1-b)$ for $0\le b\le a\le1$ follows by minimizing the concave sum on the right with $a-b$ fixed. Summing it for the two tails, then using the endpoint bounds of the shape, gives
+\[
+ \sum_y\eta(v_y)\le\sum_{t=1}^{d-1} h(F(t))\ln2\le C\ln2.
+\]
+For the last inequality, charge a boundary at or below $1/2$ to its left atom and a boundary above $1/2$ to its right atom. The charges are distinct and bounded by the corresponding $h(q_j)$.
+
+Sample each item label independently with probabilities $v_y/k$. A compatible vector has at most $wv_y$ occurrences of label $y$. Its negative natural log probability is at most $kw\ln k+wC\ln2$. By the count in Lemma~\ref{lem:code}, the expected fraction of supported permutations is at least
+$\exp(k\{wA-d(1+\ln w)\}-kw\ln k-wC\ln2)$.
+Choose a vector attaining the average or better. Its supported prefixes form a family of size at most $(kw+1)2^{wC}$. For $C/k<\sigma$ send $w$ to infinity along admissible widths to obtain
+$D(\sigma)\ge\exp(A-\ln k-(C/k)\ln2)$.
+
+Take the even grid above with $L=k\sigma-K-1>0$. Now $C<k\sigma$. Let $k$ grow with $K$ fixed and then let $K$ grow. The bound on $A$ gives $D(\sigma)\ge\sigma 2^{-\sigma}/\kappa$. Use $1-e^{-x}\le x$ for the remainder.
+\end{proof}
+
+\section{A finite compiler for interval states}
+
+A smaller design space gives a usable algorithm on instances where exhaustive codebook search is prohibitive. Fix allowed quotas $T\subseteq\{0,\ldots,n\}$ and admissible boundaries $P$ containing $0,n$. An installation records the unordered names in each interval of a chosen partition. Encode the whole ordered list of sets jointly. For consecutive boundaries $a<b$, the required reply is
+\[
+ c(a,b)=\max_{t\in T,\ a<t<b}\left\lceil\bits\binom{b-a}{t-a}\right\rceil,
+ \qquad \max\varnothing=0.
+\]
+At a block boundary no supplement is needed. Inside one block the receiver can unrank a subset among its known names. Every such subset occurs, so the bound is exact.
+
+For a target width $B$, maximize the product of factorials of block lengths. Traverse $P$ in increasing order with $G(0)=1$ and
+\[
+ G(b)=\max_{\substack{a\in P,\ a<b\\c(a,b)\le B}}
+                 G(a)(b-a)!,\qquad \max\varnothing=0 .
+\]
+Each path to $b$ ends in one admissible interval. Induction gives the claimed maximum. Since an ordered partition of the items with those lengths has $n!/\prod_j n_j!$ possibilities, feasibility is exactly $2^SG(n)\ge n!$. Store predecessor pointers and search for the smallest feasible $B$. Evaluating the cost table takes $O(\card P^2(1+\card T))$ binomial queries by direct inspection. After that each decision takes $O(\card P^2)$ integer products and comparisons. The products can have $\Theta(n\log n)$ bits.
+
+This optimum is restricted to interval states. For $T=P=\{0,\ldots,5\}$ and $S=5$ it gives the unrestricted optimum of one bit. If the source instead disappears before the cut is disclosed, the augmented installation has to distinguish $5!$ rankings. Two extra bits then suffice and are necessary, since $2^6<5!\le2^7$. The timing of the same question changes the interface cost.
+
+\paragraph{Verification.}
+The accompanying Lean 4 development gives finite log-loss proofs of the converse and the chain estimate, the covering construction, the joint limit and a rational enclosure from 3,456 integration cells. The programme \code{five.py} independently enumerates the five-item example.
+
+\begin{thebibliography}{9}
+\bibitem{adky} A. Andoni, J. Dallant, L. Kozma and H. Yu.
+\emph{Optimal chain density, entropy, and space-time tradeoffs for the TSP}.
+\href{https://arxiv.org/abs/2607.11311}{arXiv:2607.11311}, 2026.
+\end{thebibliography}
+\end{document}

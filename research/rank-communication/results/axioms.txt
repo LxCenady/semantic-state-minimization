@@ -1,0 +1,143 @@
+MOD	E84Base	13	11	10
+MOD	E84Projection	60	30	27
+MOD	E84Refine	37	25	12
+MOD	E84Intervals	29	20	17
+MOD	E84Plan	89	63	25
+MOD	E84Intervals60	47	34	17
+MOD	E84Arithmetic	13	13	13
+MOD	E84Codec	47	45	18
+MOD	E84Bellman	9	9	9
+MOD	E84Types	58	14	11
+MOD	E84Orbit	10	7	6
+MOD	E84Mode	54	14	11
+MOD	E84Kappa	31	31	28
+MOD	E84Integral	9	9	8
+MOD	E84Tangent	19	15	12
+MOD	E84Risk	18	18	16
+MOD	E84Letter	15	12	10
+MOD	E84History	48	28	24
+MOD	E84Converse	25	25	16
+MOD	E84Finite	12	12	8
+MOD	E84Protocol	29	22	16
+MOD	E84Shape	37	37	20
+MOD	E84Labels	79	13	7
+MOD	E84Cover	4	4	4
+MOD	E84Prefix	16	14	13
+MOD	E84CountRate	5	5	5
+MOD	E84Achieve	6	6	5
+MOD	E84Lower	9	9	7
+MOD	E84LowerLimit	14	12	9
+MOD	E84Round	23	19	15
+MOD	E84Price	6	6	6
+MOD	E84Subdivision	61	37	21
+MOD	E84Quadrature	6	6	6
+MOD	E84Grid	20	20	17
+MOD	E84Design	18	18	16
+MOD	E84Sharp	2	2	2
+MOD	E84Communication	11	8	6
+MOD	E84Defect	8	8	7
+MOD	E84Endpoints	30	21	18
+MOD	E84Order	62	33	26
+MOD	E84Delay	5	5	5
+MOD	E84Bucket	28	22	19
+MOD	E84Ratio	16	12	10
+MOD	E84Color	100	25	19
+MOD	E84ColorCuts	25	16	15
+MOD	E84ColorOpt	17	15	13
+MOD	E84LogBounds	45	25	17
+MOD	E84Nodes	19	9	6
+MOD	E84Certificate	20	13	10
+MOD	E84Constant	6	6	6
+MOD	E84Value	6	6	5
+MOD	E84Strip	6	6	6
+MOD	E84TimeGrid	57	13	8
+MOD	E84Density	8	8	6
+MOD	E84Families	50	11	8
+MOD	E84Square	6	6	6
+MOD	E84Sparse	2	2	2
+MOD	E84Arc	31	25	17
+MOD	E84ArcBound	12	12	8
+MOD	E84ArcCert	5	5	5
+MOD	E84ArcGap	42	42	42
+MOD	E84Compare	13	13	9
+MOD	E84Forest	37	32	17
+MOD	E84Chains	43	29	23
+MOD	E84FibBound	26	17	16
+MOD	E84FibExample	31	20	17
+MOD	E84Three	35	29	26
+MOD	E84Glue	31	29	27
+MOD	E84Precision	440	440	440
+MOD	E84Window	36	24	22
+MOD	E84Envelope	13	13	12
+MOD	E84Heavy	6	6	5
+MOD	E84BandLimit	5	5	5
+MOD	E84Strict	4	4	4
+MOD	E84Wire	52	44	21
+MOD	E84Trace	42	36	16
+MOD	E84All	0	0	0
+AX	propext
+AX	Quot.sound
+AX	Classical.choice
+ROOTS	1760
+'E84.finite_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.sharp_operational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Cert.kappa_decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.online_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.visible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.rolling_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.certified_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.joint_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.refinement_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Cert.kappa_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Cert.kappa_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Three.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Three.no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.one_bit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Bucket.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Bucket.relative_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Bucket.saving_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arith.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arith.projection_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arith.sum_with_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.union_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Plan.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Plan.reservation_iff' depends on axioms: [propext, Quot.sound]
+'E84.Plan.optimal_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Forest.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.fixed_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.exact_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.extension_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.defer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Order.order_is_all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Order.ordered_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Order.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Color.answer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Color.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Color.opt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Color.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Color.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Sparse.finite_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Sparse.sparse_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arc.arc_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arc.arc_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arc.explicit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arc.eventually_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Plan.price_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Plan.reserve_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arith.SplitFrame.field_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arith.SplitFrame.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arith.SplitFrame.rolling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Glue.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Glue.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Glue.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Shape.band_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Shape.label_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Sparse.block_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Sparse.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Sparse.band_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Sparse.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arc.strict_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E84.Arc.explicit_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

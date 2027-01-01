@@ -1,0 +1,97 @@
+{
+  "steps": {
+    "pair": [
+      10
+    ],
+    "front": [
+      10,
+      20
+    ],
+    "back": [
+      10,
+      30,
+      60
+    ],
+    "full": [
+      10,
+      60,
+      120
+    ]
+  },
+  "cut_search": [
+    {
+      "reply": 0,
+      "cuts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "states": 120,
+      "bits": 7,
+      "lower_states": 120,
+      "lower_bits": 7,
+      "certified": true
+    },
+    {
+      "reply": 1,
+      "cuts": [
+        2,
+        3
+      ],
+      "states": 30,
+      "bits": 5,
+      "lower_states": 20,
+      "lower_bits": 5,
+      "certified": true
+    },
+    {
+      "reply": 2,
+      "cuts": [
+        2
+      ],
+      "states": 10,
+      "bits": 4,
+      "lower_states": 10,
+      "lower_bits": 4,
+      "certified": true
+    }
+  ],
+  "migration": {
+    "pair": {
+      "pair": 0,
+      "front": 1,
+      "back": 3,
+      "full": 4,
+      "hybrid": 2
+    },
+    "front": {
+      "pair": 0,
+      "front": 0,
+      "back": 3,
+      "full": 3,
+      "hybrid": 2
+    },
+    "back": {
+      "pair": 0,
+      "front": 1,
+      "back": 0,
+      "full": 1,
+      "hybrid": 0
+    },
+    "full": {
+      "pair": 0,
+      "front": 0,
+      "back": 0,
+      "full": 0,
+      "hybrid": 0
+    },
+    "hybrid": {
+      "pair": 0,
+      "front": 1,
+      "back": 1,
+      "full": 2,
+      "hybrid": 0
+    }
+  }
+}

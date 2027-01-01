@@ -1,0 +1,328 @@
+file	line	kind	name	axioms
+Ranks.lean	9	def	FDBlock.mean	Classical.choice Quot.sound propext
+Ranks.lean	11	theorem	FDBlock.mean_const	Classical.choice Quot.sound propext
+Ranks.lean	15	theorem	FDBlock.mean_le	Classical.choice Quot.sound propext
+Ranks.lean	18	theorem	FDBlock.mean_sum	Classical.choice Quot.sound propext
+Ranks.lean	22	theorem	FDBlock.mean_add	Classical.choice Quot.sound propext
+Ranks.lean	25	theorem	FDBlock.mean_mul	Classical.choice Quot.sound propext
+Ranks.lean	28	theorem	FDBlock.independent	Classical.choice Quot.sound propext
+Ranks.lean	34	def	FDBlock.early	Classical.choice Quot.sound propext
+Ranks.lean	37	lemma	FDBlock.count_early	Classical.choice Quot.sound propext
+Ranks.lean	47	def	FDBlock.noHit	Classical.choice Quot.sound propext
+Ranks.lean	49	lemma	FDBlock.miss	Classical.choice Quot.sound propext
+Ranks.lean	65	def	FDBlock.hit	Classical.choice Quot.sound propext
+Ranks.lean	67	lemma	FDBlock.moment	Classical.choice Quot.sound propext
+Ranks.lean	85	def	FDBlock.misses	Classical.choice Quot.sound propext
+Ranks.lean	88	theorem	FDBlock.mean_miss	Classical.choice Quot.sound propext
+Ranks.lean	108	def	FDBlock.marks	Classical.choice Quot.sound propext
+Ranks.lean	110	theorem	FDBlock.mean_marks	Classical.choice Quot.sound propext
+Select.lean	7	def	FDBlock.outputs	Classical.choice Quot.sound propext
+Select.lean	11	lemma	FDBlock.output_mem	Classical.choice Quot.sound propext
+Select.lean	15	def	FDBlock.limit	Classical.choice Quot.sound propext
+Select.lean	18	theorem	FDBlock.select_table	Classical.choice Quot.sound propext
+Tensor.lean	6	def	FDBlock.factor	Classical.choice Quot.sound propext
+Tensor.lean	7	def	FDBlock.overhead	Classical.choice Quot.sound propext
+Tensor.lean	9	lemma	FDBlock.overhead_pos	Classical.choice Quot.sound propext
+Tensor.lean	11	lemma	FDBlock.room	Classical.choice Quot.sound propext
+Tensor.lean	28	lemma	FDBlock.limit_le	Classical.choice Quot.sound propext
+Tensor.lean	38	def	FDBlock.box	Classical.choice Quot.sound propext
+Tensor.lean	40	def	FDBlock.together	-
+Tensor.lean	43	theorem	FDBlock.tensor	Classical.choice Quot.sound propext
+Cube.lean	7	abbrev	FDBlock.Cube.Face	-
+Cube.lean	8	abbrev	FDBlock.Cube.Vertex	-
+Cube.lean	9	def	FDBlock.Cube.side	Quot.sound propext
+Cube.lean	12	def	FDBlock.Cube.inc	Quot.sound propext
+Cube.lean	13	def	FDBlock.Cube.weight	Classical.choice Quot.sound propext
+Cube.lean	14	def	FDBlock.Cube.opp	-
+Cube.lean	19	def	FDBlock.Cube.Legal	Quot.sound propext
+Cube.lean	20	def	FDBlock.Cube.load	Classical.choice Quot.sound propext
+Cube.lean	21	lemma	FDBlock.Cube.exists_load	Classical.choice Quot.sound propext
+Cube.lean	29	def	FDBlock.Cube.D	Classical.choice Quot.sound propext
+Cube.lean	31	lemma	FDBlock.Cube.optimal	Classical.choice Quot.sound propext
+Cube.lean	36	lemma	FDBlock.Cube.vertices	Classical.choice Quot.sound propext
+Cube.lean	70	theorem	FDBlock.Cube.lower	Classical.choice Quot.sound propext
+Cube.lean	75	def	FDBlock.Cube.C	Classical.choice Quot.sound propext
+Cube.lean	76	theorem	FDBlock.Cube.upper	Classical.choice Quot.sound propext
+Cube.lean	96	theorem	FDBlock.Cube.root_limit	Classical.choice Quot.sound propext
+Compile.lean	10	def	FDBlock.batch	-
+Compile.lean	11	def	FDBlock.read	-
+Compile.lean	12	def	FDBlock.Canon	-
+Compile.lean	15	lemma	FDBlock.listRow	Classical.choice Quot.sound propext
+Compile.lean	28	def	FDBlock.extra	Classical.choice Quot.sound propext
+Compile.lean	31	lemma	FDBlock.extra_le	Classical.choice Quot.sound propext
+Compile.lean	47	def	FDBlock.price	Classical.choice Quot.sound propext
+Compile.lean	50	lemma	FDBlock.price_le	Classical.choice Quot.sound propext
+Compile.lean	59	lemma	FDBlock.pays	Classical.choice Quot.sound propext
+Compile.lean	72	theorem	FDBlock.compile	Classical.choice Quot.sound propext
+Share.lean	8	def	FDBlock.fixedRates	Classical.choice Quot.sound propext
+Share.lean	12	def	FDBlock.rate	Classical.choice Quot.sound propext
+Share.lean	14	lemma	FDBlock.rate_le	Classical.choice Quot.sound propext
+Share.lean	24	lemma	FDBlock.full	Classical.choice Quot.sound propext
+Share.lean	37	theorem	FDBlock.pad	Quot.sound propext
+Share.lean	60	theorem	FDBlock.finite_rate	Classical.choice Quot.sound propext
+Rate.lean	7	lemma	FDBlock.remove_rounding	Classical.choice Quot.sound propext
+Rate.lean	50	theorem	FDBlock.upper_rate	Classical.choice Quot.sound propext
+Fibre.lean	10	def	FDBlock.cell	Classical.choice Quot.sound propext
+Fibre.lean	11	lemma	FDBlock.mem_cell	Classical.choice Quot.sound propext
+Fibre.lean	13	def	FDBlock.mult	Classical.choice Quot.sound propext
+Fibre.lean	14	lemma	FDBlock.mult_pos	Classical.choice Quot.sound propext
+Fibre.lean	18	lemma	FDBlock.sub_mass	Classical.choice Quot.sound propext
+Fibre.lean	30	lemma	FDBlock.menu	Classical.choice Quot.sound propext
+Fibre.lean	42	lemma	FDBlock.by_cells	Classical.choice Quot.sound propext
+Fibre.lean	52	lemma	FDBlock.log_bound	Classical.choice Quot.sound propext
+Fibre.lean	66	lemma	FDBlock.mean_sub	Classical.choice Quot.sound propext
+Fibre.lean	69	lemma	FDBlock.mean_equiv	Classical.choice Quot.sound propext
+Fibre.lean	72	lemma	FDBlock.mean_prod	Classical.choice Quot.sound propext
+Symmetry.lean	10	def	FDBlock.ambiguity	Classical.choice Quot.sound propext
+Symmetry.lean	12	lemma	FDBlock.swap_count	Classical.choice Quot.sound propext
+Symmetry.lean	56	lemma	FDBlock.reveal_count	Classical.choice Quot.sound propext
+Symmetry.lean	67	theorem	FDBlock.local_bound	Classical.choice Quot.sound propext
+DirectSum.lean	7	theorem	FDBlock.mass_code	Classical.choice Quot.sound propext
+DirectSum.lean	19	lemma	FDBlock.mean_coord	Classical.choice Quot.sound propext
+DirectSum.lean	27	lemma	FDBlock.mult_product	Classical.choice Quot.sound propext
+DirectSum.lean	36	lemma	FDBlock.mean_product	Classical.choice Quot.sound propext
+DirectSum.lean	45	theorem	FDBlock.direct_sum	Classical.choice Quot.sound propext
+Letter.lean	8	abbrev	FDBlock.Letter.Word	-
+Letter.lean	9	abbrev	FDBlock.Letter.Pair	-
+Letter.lean	10	abbrev	FDBlock.Letter.Joint	-
+Letter.lean	11	abbrev	FDBlock.Letter.Gate	-
+Letter.lean	12	abbrev	FDBlock.Letter.Mid	-
+Letter.lean	14	def	FDBlock.Letter.tri	propext
+Letter.lean	16	def	FDBlock.Letter.flip	-
+Letter.lean	18	lemma	FDBlock.Letter.flip_id	Classical.choice Quot.sound propext
+Letter.lean	20	lemma	FDBlock.Letter.invariant	Classical.choice Quot.sound propext
+Letter.lean	22	lemma	FDBlock.Letter.separate	Classical.choice Quot.sound propext
+Letter.lean	25	def	FDBlock.Letter.pub	-
+Letter.lean	26	def	FDBlock.Letter.priv	-
+Letter.lean	27	def	FDBlock.Letter.symbol	propext
+Letter.lean	28	def	FDBlock.Letter.value	propext
+Letter.lean	29	def	FDBlock.Letter.turn	-
+Letter.lean	30	def	FDBlock.Letter.swap	Classical.choice Quot.sound propext
+Letter.lean	32	lemma	FDBlock.Letter.swap_val	Classical.choice Quot.sound propext
+Letter.lean	35	lemma	FDBlock.Letter.recover	Classical.choice Quot.sound propext
+Letter.lean	43	def	FDBlock.Letter.active	Classical.choice Quot.sound propext
+Letter.lean	44	def	FDBlock.Letter.gain	Classical.choice Quot.sound propext
+Letter.lean	45	def	FDBlock.Letter.bitcost	Classical.choice Quot.sound propext
+Letter.lean	47	lemma	FDBlock.Letter.bit_mean	Classical.choice Quot.sound propext
+Letter.lean	60	lemma	FDBlock.Letter.letter_mult	Classical.choice Quot.sound propext
+Letter.lean	76	lemma	FDBlock.Letter.word_mean	Classical.choice Quot.sound propext
+Letter.lean	89	theorem	FDBlock.Letter.value_mean	Classical.choice Quot.sound propext
+ProbeBound.lean	9	abbrev	FDBlock.Letter.Many	-
+ProbeBound.lean	10	def	FDBlock.Letter.groups	-
+ProbeBound.lean	11	def	FDBlock.Letter.publicBits	-
+ProbeBound.lean	12	def	FDBlock.Letter.mids	propext
+ProbeBound.lean	13	def	FDBlock.Letter.exchange	Classical.choice Quot.sound propext
+ProbeBound.lean	16	abbrev	FDBlock.Letter.Msg	propext
+ProbeBound.lean	18	theorem	FDBlock.Letter.probes	Classical.choice Quot.sound propext
+World.lean	11	abbrev	FDBlock.Letter.Pos	-
+World.lean	12	abbrev	FDBlock.Letter.Root	-
+World.lean	13	abbrev	FDBlock.Letter.Witness	Classical.choice Quot.sound propext
+World.lean	14	abbrev	FDBlock.Letter.Dummy	-
+World.lean	15	abbrev	FDBlock.Letter.World	Classical.choice Quot.sound propext
+World.lean	16	abbrev	FDBlock.Letter.Out	-
+World.lean	17	abbrev	FDBlock.Letter.Act	-
+World.lean	19	def	FDBlock.Letter.see	Classical.choice Quot.sound propext
+World.lean	24	def	FDBlock.Letter.join	-
+World.lean	25	def	FDBlock.Letter.mid	Classical.choice Quot.sound propext
+World.lean	27	def	FDBlock.Letter.shift	Quot.sound propext
+World.lean	29	def	FDBlock.Letter.step	Classical.choice Quot.sound propext
+World.lean	36	lemma	FDBlock.Letter.onto	Classical.choice Quot.sound propext
+World.lean	42	abbrev	FDBlock.Letter.Label	Classical.choice Quot.sound propext
+World.lean	43	abbrev	FDBlock.Letter.Hist	Classical.choice Quot.sound propext
+World.lean	44	def	FDBlock.Letter.project	Classical.choice Quot.sound propext
+World.lean	45	def	FDBlock.Letter.expand	Classical.choice Quot.sound propext
+World.lean	48	lemma	FDBlock.Letter.mask	Classical.choice Quot.sound propext
+World.lean	56	def	FDBlock.Letter.histRead	Classical.choice Quot.sound propext
+World.lean	61	def	FDBlock.Letter.holds	Classical.choice Quot.sound propext
+World.lean	68	lemma	FDBlock.Letter.assign	Classical.choice Quot.sound propext
+World.lean	72	theorem	FDBlock.Letter.history	Classical.choice Quot.sound propext
+World.lean	111	def	FDBlock.Letter.excess	Classical.choice Quot.sound propext
+World.lean	112	theorem	FDBlock.Letter.history_size	Classical.choice Quot.sound propext
+Transcript.lean	6	abbrev	FDBlock.Letter.Data	-
+Transcript.lean	8	def	FDBlock.Letter.roots	Classical.choice Quot.sound propext
+Transcript.lean	12	def	FDBlock.Letter.centers	Classical.choice Quot.sound propext
+Transcript.lean	14	def	FDBlock.Letter.ask	-
+Transcript.lean	17	lemma	FDBlock.Letter.rotate	Classical.choice Quot.sound propext
+Transcript.lean	25	lemma	FDBlock.Letter.probe	Classical.choice Quot.sound propext
+Transcript.lean	34	def	FDBlock.Letter.eligible	Classical.choice Quot.sound propext
+Transcript.lean	40	theorem	FDBlock.Letter.transcript_bound	Classical.choice Quot.sound propext
+Transcript.lean	93	theorem	FDBlock.Letter.canonical_lower	Classical.choice Quot.sound propext
+Profile.lean	8	def	FDBlock.historyRates	Classical.choice Quot.sound propext
+Profile.lean	13	def	FDBlock.hRate	Classical.choice Quot.sound propext
+Profile.lean	14	def	FDBlock.gap	Classical.choice Quot.sound propext
+Profile.lean	16	lemma	FDBlock.h_nonneg	Classical.choice Quot.sound propext
+Profile.lean	22	lemma	FDBlock.fixed_nonempty	Classical.choice Quot.sound propext
+Profile.lean	33	lemma	FDBlock.h_le	Classical.choice Quot.sound propext
+Profile.lean	46	theorem	FDBlock.basic	Classical.choice Quot.sound propext
+Profile.lean	58	def	FDBlock.Profile	Classical.choice Quot.sound propext
+Profile.lean	66	def	FDBlock.Sample	Classical.choice Quot.sound propext
+Profile.lean	69	def	FDBlock.values	Classical.choice Quot.sound propext
+Profile.lean	74	def	FDBlock.Gamma	Classical.choice Quot.sound propext
+Profile.lean	75	def	FDBlock.fraction	Classical.choice Quot.sound propext
+Profile.lean	77	lemma	FDBlock.profile_upper	Classical.choice Quot.sound propext
+Profile.lean	93	theorem	FDBlock.value_upper	Classical.choice Quot.sound propext
+Family.lean	6	def	FDBlock.Letter.size	Classical.choice Quot.sound propext
+Family.lean	7	def	FDBlock.Letter.amount	Classical.choice Quot.sound propext
+Family.lean	9	def	FDBlock.Letter.slope	Classical.choice Quot.sound propext
+Family.lean	10	def	FDBlock.Letter.ballast	Classical.choice Quot.sound propext
+Family.lean	12	lemma	FDBlock.Letter.slope_pos	Classical.choice Quot.sound propext
+Family.lean	15	lemma	FDBlock.Letter.root_size	Classical.choice Quot.sound propext
+Family.lean	23	lemma	FDBlock.Letter.size_bound	Classical.choice Quot.sound propext
+Family.lean	34	lemma	FDBlock.Letter.grows	Classical.choice Quot.sound propext
+Family.lean	48	def	FDBlock.Letter.reward	Classical.choice Quot.sound propext
+Family.lean	50	lemma	FDBlock.Letter.amount_lower	Classical.choice Quot.sound propext
+Family.lean	61	lemma	FDBlock.Letter.one_family	Classical.choice Quot.sound propext
+Family.lean	69	lemma	FDBlock.Letter.per_family	Classical.choice Quot.sound propext
+Family.lean	99	theorem	FDBlock.Letter.gamma_lower	Classical.choice Quot.sound propext
+Extremal.lean	6	def	FDBlock.bitsLog	Classical.choice Quot.sound propext
+Extremal.lean	7	def	FDBlock.u	Classical.choice Quot.sound propext
+Extremal.lean	8	def	FDBlock.dense	Classical.choice Quot.sound propext
+Extremal.lean	9	def	FDBlock.D	Classical.choice Quot.sound propext
+Extremal.lean	11	def	FDBlock.overheadBits	Classical.choice Quot.sound propext
+Extremal.lean	14	lemma	FDBlock.mask_size	Classical.choice Quot.sound propext
+Extremal.lean	20	lemma	FDBlock.dense_fits	Classical.choice Quot.sound propext
+Extremal.lean	36	theorem	FDBlock.choose_gate	Classical.choice Quot.sound propext
+Extremal.lean	61	lemma	FDBlock.upper_id	Classical.choice Quot.sound propext
+Extremal.lean	78	theorem	FDBlock.theorem_A	Classical.choice Quot.sound propext
+Order.lean	6	lemma	FDBlock.logtwo	Classical.choice Quot.sound propext
+Order.lean	11	lemma	FDBlock.overhead_range	Classical.choice Quot.sound propext
+Order.lean	21	lemma	FDBlock.gamma_range	Classical.choice Quot.sound propext
+Order.lean	32	lemma	FDBlock.u_le	Classical.choice Quot.sound propext
+Order.lean	37	lemma	FDBlock.rounded	Classical.choice Quot.sound propext
+Order.lean	52	theorem	FDBlock.uniform_order	Classical.choice Quot.sound propext
+Order.lean	66	theorem	FDBlock.zero_extra	Classical.choice Quot.sound propext
+Order.lean	70	lemma	FDBlock.sparse_estimate	Classical.choice Quot.sound propext
+BatchLimit.lean	11	def	FDBlock.admissible	Quot.sound propext
+BatchLimit.lean	16	theorem	FDBlock.concatenate	Classical.choice Quot.sound propext
+BatchLimit.lean	58	lemma	FDBlock.available	Classical.choice Quot.sound propext
+BatchLimit.lean	69	def	FDBlock.states	Classical.choice Quot.sound propext
+BatchLimit.lean	71	lemma	FDBlock.achieves	Classical.choice Quot.sound propext
+BatchLimit.lean	76	lemma	FDBlock.states_pos	Classical.choice Quot.sound propext
+BatchLimit.lean	84	theorem	FDBlock.subadd	Classical.choice Quot.sound propext
+BatchLimit.lean	96	theorem	FDBlock.batch_limit	Classical.choice Quot.sound propext
+Stars.lean	9	def	FDStar.star	Quot.sound propext
+Stars.lean	10	def	FDStar.pool	Quot.sound propext
+Stars.lean	11	def	FDStar.incoming	Classical.choice Quot.sound propext
+Stars.lean	14	lemma	FDStar.incoming_size	Classical.choice Quot.sound propext
+Stars.lean	23	lemma	FDStar.edge	Classical.choice Quot.sound propext
+Stars.lean	32	lemma	FDStar.lost	Classical.choice Quot.sound propext
+Stars.lean	43	lemma	FDStar.star_bound	Classical.choice Quot.sound propext
+Stars.lean	49	lemma	FDStar.avoid	Classical.choice Quot.sound propext
+Stars.lean	54	lemma	FDStar.triple	Classical.choice Quot.sound propext
+Stars.lean	72	lemma	FDStar.bucket	Classical.choice Quot.sound propext
+Blocks.lean	8	def	FDStar.linked	Quot.sound propext
+Blocks.lean	9	def	FDStar.Safe	Quot.sound propext
+Blocks.lean	13	structure	FDStar.Good	Quot.sound propext
+Blocks.lean	20	lemma	FDStar.safe_mono	Quot.sound propext
+Blocks.lean	26	lemma	FDStar.separate	Classical.choice Quot.sound propext
+Blocks.lean	48	lemma	FDStar.tiny	Quot.sound propext
+Blocks.lean	55	lemma	FDStar.pairs	Classical.choice Quot.sound propext
+Blocks.lean	73	lemma	FDStar.prepend	Classical.choice Quot.sound propext
+Tile.lean	8	def	FDStar.signature	Quot.sound
+Tile.lean	11	lemma	FDStar.tile	Classical.choice Quot.sound propext
+Partition.lean	7	lemma	FDStar.take_tile	Classical.choice Quot.sound propext
+Partition.lean	19	lemma	FDStar.pack	Classical.choice Quot.sound propext
+Partition.lean	35	theorem	FDStar.partition_bound	Classical.choice Quot.sound propext
+Extra.lean	8	def	FDStar.act	Quot.sound propext
+Extra.lean	12	lemma	FDStar.original	Classical.choice Quot.sound propext
+Extra.lean	48	theorem	FDStar.hist_exact	Classical.choice Quot.sound propext
+Extra.lean	63	def	FDStar.spin	Classical.choice Quot.sound propext
+Extra.lean	71	theorem	FDStar.root_cell	Classical.choice Quot.sound propext
+StarMachine.lean	6	abbrev	FDStar.Label	Quot.sound propext
+StarMachine.lean	8	lemma	FDStar.install	Classical.choice Quot.sound propext
+StarMachine.lean	51	theorem	FDStar.deterministic_upper	Classical.choice Quot.sound propext
+StarMachine.lean	62	def	FDStar.feasible	Quot.sound propext
+StarMachine.lean	66	lemma	FDStar.existsSize	Classical.choice Quot.sound propext
+StarMachine.lean	70	def	FDStar.need	Classical.choice Quot.sound propext
+StarMachine.lean	72	theorem	FDStar.upper	Classical.choice Quot.sound propext
+StarMachine.lean	78	theorem	FDStar.width	Classical.choice Quot.sound propext
+Disclosure.lean	9	abbrev	FDStar.Bin	-
+Disclosure.lean	10	abbrev	FDStar.Bit	-
+Disclosure.lean	11	abbrev	FDStar.Row	-
+Disclosure.lean	13	def	FDStar.Starts	Quot.sound propext
+Disclosure.lean	16	def	FDStar.edgeRow	Quot.sound
+Disclosure.lean	19	def	FDStar.tracked	Quot.sound propext
+Disclosure.lean	22	def	FDStar.small	Classical.choice Quot.sound propext
+Disclosure.lean	25	def	FDStar.possible	Classical.choice Quot.sound propext
+Disclosure.lean	32	def	FDStar.atIndex	Classical.choice Quot.sound propext
+Disclosure.lean	36	lemma	FDStar.index_inj	Classical.choice Quot.sound propext
+Disclosure.lean	42	def	FDStar.recall	Classical.choice Quot.sound propext
+Disclosure.lean	46	lemma	FDStar.recall_ok	Classical.choice Quot.sound propext
+Disclosure.lean	54	abbrev	FDStar.Ticket	Quot.sound propext
+Disclosure.lean	58	def	FDStar.restore	Classical.choice Quot.sound propext
+Disclosure.lean	62	lemma	FDStar.save_set	Classical.choice Quot.sound propext
+Disclosure.lean	68	def	FDStar.Valid	Classical.choice Quot.sound propext
+Disclosure.lean	76	lemma	FDStar.issue	Classical.choice Quot.sound propext
+Disclosure.lean	98	lemma	FDStar.decode	Classical.choice Quot.sound propext
+Count.lean	7	lemma	FDStar.rename	Classical.choice Quot.sound propext
+Count.lean	32	def	FDStar.event	Classical.choice Quot.sound propext
+Count.lean	35	lemma	FDStar.count_tickets	Classical.choice Quot.sound propext
+Seeds.lean	7	lemma	FDStar.period	Quot.sound propext
+Seeds.lean	15	lemma	FDStar.periodic	Quot.sound propext
+Seeds.lean	19	lemma	FDStar.seeds	Classical.choice Quot.sound propext
+Seeds.lean	48	def	FDStar.short	Classical.choice Quot.sound propext
+Seeds.lean	50	lemma	FDStar.short_count	Classical.choice Quot.sound propext
+Seeds.lean	76	lemma	FDStar.few_seeds	Classical.choice Quot.sound propext
+Cut.lean	6	def	FDStar.live	Classical.choice Quot.sound propext
+Cut.lean	7	def	FDStar.select	Quot.sound propext
+Cut.lean	8	def	FDStar.heavy	Classical.choice Quot.sound propext
+Cut.lean	9	def	FDStar.tailSum	Classical.choice Quot.sound propext
+Cut.lean	12	lemma	FDStar.cut_step	Classical.choice Quot.sound propext
+Cut.lean	21	lemma	FDStar.find_cut	Classical.choice Quot.sound propext
+Cut.lean	48	def	FDStar.follows	Quot.sound
+Cut.lean	51	lemma	FDStar.exits	Classical.choice Quot.sound propext
+Cut.lean	78	lemma	FDStar.enters	Classical.choice Quot.sound propext
+Cases.lean	9	def	FDStar.lump	Classical.choice Quot.sound propext
+Cases.lean	12	lemma	FDStar.compress	Classical.choice Quot.sound propext
+Cases.lean	57	lemma	FDStar.small_cut	Classical.choice Quot.sound propext
+Cases.lean	81	lemma	FDStar.big_cut	Classical.choice Quot.sound propext
+Rare.lean	6	lemma	FDStar.factorial_log	Classical.choice Quot.sound propext
+Rare.lean	14	def	FDStar.affordable	Classical.choice Quot.sound propext
+Rare.lean	17	lemma	FDStar.shrink	Classical.choice Quot.sound propext
+Rare.lean	42	lemma	FDStar.small_cost	Classical.choice Quot.sound propext
+Rare.lean	56	lemma	FDStar.large_cost	Classical.choice Quot.sound propext
+Rare.lean	70	def	FDStar.many	Classical.choice Quot.sound propext
+Rare.lean	73	lemma	FDStar.rare	Classical.choice Quot.sound propext
+Sieve.lean	6	def	FDStar.N	propext
+Sieve.lean	7	def	FDStar.cap	propext
+Sieve.lean	8	lemma	FDStar.size	Classical.choice Quot.sound propext
+Sieve.lean	9	lemma	FDStar.cap_log	Classical.choice Quot.sound propext
+Sieve.lean	25	lemma	FDStar.label_info	Classical.choice Quot.sound propext
+Sieve.lean	46	def	FDStar.bad	Classical.choice Quot.sound propext
+Sieve.lean	49	lemma	FDStar.alternatives	Classical.choice Quot.sound propext
+Sieve.lean	74	lemma	FDStar.finite_bad	Classical.choice Quot.sound propext
+Probability.lean	9	lemma	FDStar.Ngrow	Classical.choice Quot.sound propext
+Probability.lean	16	lemma	FDStar.eventual_bad	Classical.choice Quot.sound propext
+Probability.lean	45	def	FDStar.countOK	Classical.choice Quot.sound propext
+Probability.lean	51	lemma	FDStar.good_outside	Classical.choice Quot.sound propext
+Probability.lean	71	lemma	FDStar.error_zero	Classical.choice Quot.sound propext
+Probability.lean	77	theorem	FDStar.theorem_C	Classical.choice Quot.sound propext
+Threshold.lean	5	def	FDBlock.quota	Classical.choice Quot.sound propext
+Threshold.lean	6	def	FDBlock.curve	Classical.choice Quot.sound propext
+Threshold.lean	8	lemma	FDBlock.quota_low	Classical.choice Quot.sound propext
+Threshold.lean	14	theorem	FDBlock.below	Classical.choice Quot.sound propext
+Threshold.lean	28	lemma	FDBlock.quota_high	Classical.choice Quot.sound propext
+Threshold.lean	55	lemma	FDBlock.high_bounds	Classical.choice Quot.sound propext
+Threshold.lean	81	theorem	FDBlock.above	Classical.choice Quot.sound propext
+Minimal.lean	9	abbrev	FDBlock.Letter.Mini.X	Classical.choice Quot.sound propext
+Minimal.lean	10	abbrev	FDBlock.Letter.Mini.Y	-
+Minimal.lean	11	abbrev	FDBlock.Letter.Mini.S	Classical.choice Quot.sound propext
+Minimal.lean	12	def	FDBlock.Letter.Mini.incl	Classical.choice Quot.sound propext
+Minimal.lean	13	def	FDBlock.Letter.Mini.inc	Classical.choice Quot.sound propext
+Minimal.lean	14	def	FDBlock.Letter.Mini.obs	Classical.choice Quot.sound propext
+Minimal.lean	15	def	FDBlock.Letter.Mini.out	Classical.choice Quot.sound propext
+Minimal.lean	16	def	FDBlock.Letter.Mini.rep	Classical.choice Quot.sound propext
+Minimal.lean	19	lemma	FDBlock.Letter.Mini.obs_rep	Classical.choice Quot.sound propext
+Minimal.lean	20	def	FDBlock.Letter.Mini.name	Classical.choice Quot.sound propext
+Minimal.lean	21	def	FDBlock.Letter.Mini.retract	Classical.choice Quot.sound propext
+Minimal.lean	25	def	FDBlock.Letter.Mini.move	Classical.choice Quot.sound propext
+Minimal.lean	26	def	FDBlock.Letter.Mini.member	Classical.choice Quot.sound propext
+Minimal.lean	28	lemma	FDBlock.Letter.Mini.start	Classical.choice Quot.sound propext
+Minimal.lean	34	theorem	FDBlock.Letter.Mini.history_small	Classical.choice Quot.sound propext
+Minimal.lean	61	lemma	FDBlock.Letter.Mini.strip	Classical.choice Quot.sound propext
+Minimal.lean	67	theorem	FDBlock.Letter.Mini.small_lower	Classical.choice Quot.sound propext
+Minimal.lean	97	theorem	FDBlock.Letter.Mini.one_bit	Classical.choice Quot.sound propext
+Bits.lean	6	lemma	FDBlock.log_round	Classical.choice Quot.sound propext
+Bits.lean	19	theorem	FDBlock.bit_limit	Classical.choice Quot.sound propext
+Bits.lean	36	lemma	FDBlock.history_power	Classical.choice Quot.sound propext
+Bits.lean	58	theorem	FDBlock.one_bit_width	Classical.choice Quot.sound propext

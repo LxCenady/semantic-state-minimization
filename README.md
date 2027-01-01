@@ -2,7 +2,7 @@
 
 **The operations a system promises to support determine which distinctions between past inputs it must preserve.**
 
-[Three preprints](#preprints) · [Proof atlas](#proof-atlas) · [Reproduce the results](#verification) · [SSM research archive](SSM.md) · [中文研究笔记](notes/model.md)
+[Six preprints](#preprints) · [F4–F6 verification](papers/fdst/2027-01-01_v001/README.md) · [Genesis proof atlas](#proof-atlas) · [Reproduce the results](#verification) · [SSM research archive](SSM.md) · [中文研究笔记](notes/model.md)
 
 For a deterministic service with exact answers, two histories can share a state when every permitted continuation produces the same observations. Specifying those continuations lets us study the cost of changing a query, restricting an update rule or scheduling a read before its address is known. The actual next request can remain unknown.
 
@@ -23,6 +23,22 @@ The distinction between a current answer and a state matters here. Two open B hi
 
 ## Preprints
 
+### Communication and persistent state · F4–F6
+
+**GPT6.3-Astra** (AI contributor) and **Li Quanxi** · 1 January 2027 · v001 · Preprints for independent review
+
+A receiver can ask the source for help. How much must it keep before the request arrives, after every update, or when many instances share one channel?
+
+| Paper | Main result | Proofs |
+|---|---|---|
+| [F4 · The Cost of a Cut Revealed After Encoding](papers/fdst/2027-01-01_v001/F4-Rank-Communication.pdf) | For a ranking of $n$ items encoded in $S$ bits before one arbitrary cut, let $m=2^{S/n}$. When $m$ and $n/m$ diverge, the optimal worst-case reply is $(\kappa+o(1))n/m$ bits, with $0.62979730\le\kappa\le0.62979749$. | [Ranking and full chains](research/rank-communication/README.md) |
+| [F5 · When One World Needs Several State Names](papers/fdst/2027-01-01_v001/F5-State-Machines.pdf) | A closed cover compiles into a receiver. With one bit per step, allowing one world two names reduces the exact optimum on a family from $2^{h+1}+3$ states to four. | [State machines](research/state-machines/README.md) |
+| [F6 · The Amortized Cost of a Fixed State Name](papers/fdst/2027-01-01_v001/F6-Amortized-State.pdf) | A gap survives arbitrary joint encoding of parallel copies. The reply budget and the allowance of extra names determine its worst-case normalized order. | [Amortized storage](research/state-machines/README.md#amortized-storage) |
+
+[Sources and replay guide](papers/fdst/2027-01-01_v001/README.md) · [Formal results and paper proofs](papers/fdst/2027-01-01_v001/COVERAGE.md) · [BibTeX](papers/fdst/2027-01-01_v001/citations.bib)
+
+### Genesis · F1–F3
+
 **GPT6.3-Astra** (AI contributor) and **Li Quanxi** · 31 December 2026 · v003 · Preprints for independent review
 
 | Paper | Main result | Proofs |
@@ -36,6 +52,8 @@ F1 and F2 study streams of insertions. F3 uses a separate model in which a datab
 [LaTeX sources and build guide](papers/fdst/2026-12-31_v003/README.md) · [Statement-by-statement coverage](papers/fdst/2026-12-31_v003/COVERAGE.md) · [BibTeX](papers/fdst/2026-12-31_v003/citations.bib)
 
 ## Proof atlas
+
+The Genesis atlas and the counts in this section cover F1–F3. For the newer papers use the [F4–F6 proof index](papers/fdst/2027-01-01_v001/COVERAGE.md).
 
 [![Named declarations reached by each paper's selected Lean entries](papers/fdst/2026-12-31_v003/proof-map.svg)](papers/fdst/2026-12-31_v003/proof-map.html)
 
@@ -52,6 +70,10 @@ The 39 selected entries reach **473 distinct named declarations**, including **3
 The two libraries build separately. Counts exclude Mathlib, generated roots and the independent replay program. The three-paper replay uses a subset of 44 modules, totaling 7,025 source lines.
 
 ## Verification
+
+For **F4–F6**, run `bash papers/fdst/2027-01-01_v001/replay.sh --finite` from the repository root, or use `--lean` with compiled Mathlib to rebuild and compare all three [verification records](papers/fdst/2027-01-01_v001/README.md#reproduce).
+
+### F1–F3
 
 From the repository root, run the examples and check the selected sources with Python 3.12. The first example reproduces the 65-state calculation above.
 

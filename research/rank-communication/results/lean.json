@@ -1,0 +1,995 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "clean_build": true,
+  "modules": 77,
+  "total": {
+    "lines": 7343,
+    "statements": 791,
+    "constants": 2409,
+    "safe": 1760,
+    "safe_theorems": 1417
+  },
+  "generated": "E84Precision",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "audit_sha256": "f9db4d776e27787b255e95e5d4ed8c38cf9b5eaaf63809745f3e2b65bc0552ee",
+  "individually_printed": [
+    "E84.finite_converse",
+    "E84.sharp_limit",
+    "E84.sharp_operational",
+    "E84.variational",
+    "E84.Cert.kappa_decimal",
+    "E84.online_regret",
+    "E84.visible_iff",
+    "E84.rolling_wire",
+    "E84.certified_finite",
+    "E84.joint_endpoints",
+    "E84.refinement_bits",
+    "E84.defect_le",
+    "E84.Cert.kappa_precise",
+    "E84.Cert.kappa_original",
+    "E84.Three.optimal",
+    "E84.Three.no_cut",
+    "E84.one_bit_exact",
+    "E84.Bucket.minimax",
+    "E84.Bucket.relative_limit",
+    "E84.Bucket.saving_limit",
+    "E84.Arith.length_bound",
+    "E84.Arith.projection_packet",
+    "E84.Arith.sum_with_remainder",
+    "E84.union_answers",
+    "E84.Plan.nearest",
+    "E84.Plan.reservation_iff",
+    "E84.Plan.optimal_segments",
+    "E84.Forest.recurrence",
+    "E84.fixed_price",
+    "E84.exact_endpoints",
+    "E84.extension_ratio",
+    "E84.defer",
+    "E84.Order.order_is_all_cuts",
+    "E84.Order.ordered_price",
+    "E84.Order.combined",
+    "E84.Color.answer_count",
+    "E84.Color.minimax",
+    "E84.Color.opt_iff",
+    "E84.Color.relative",
+    "E84.Color.saving",
+    "E84.Sparse.finite_density",
+    "E84.Sparse.sparse_limit",
+    "E84.Arc.arc_upper",
+    "E84.Arc.arc_gap",
+    "E84.Arc.explicit_limit",
+    "E84.Arc.eventually_strict",
+    "E84.Plan.price_exact",
+    "E84.Plan.reserve_pay",
+    "E84.Arith.SplitFrame.field_fits",
+    "E84.Arith.SplitFrame.ledger",
+    "E84.Arith.SplitFrame.rolling",
+    "E84.Glue.join",
+    "E84.Glue.silent",
+    "E84.Glue.five",
+    "E84.Shape.band_price",
+    "E84.Shape.label_cost",
+    "E84.Sparse.block_witness",
+    "E84.Sparse.fixed",
+    "E84.Sparse.band_lower",
+    "E84.Sparse.remainder",
+    "E84.Arc.strict_band",
+    "E84.Arc.explicit_strict"
+  ],
+  "file": {
+    "E84Achieve": {
+      "sha256": "1e76edaaa2316c1b7a0609c499a22c21e11b8fa4d2f0df9d898a50ed8df8308c",
+      "imports": [
+        "E84Prefix",
+        "E84CountRate"
+      ],
+      "lines": 61,
+      "statements": 3,
+      "constants": 6,
+      "safe": 6,
+      "safe_theorems": 5
+    },
+    "E84All": {
+      "sha256": "5751f2c549a265c9dce72c9855647802eb8476bd211b21e57e309651414de534",
+      "imports": [
+        "E84Bellman",
+        "E84ColorOpt",
+        "E84Compare",
+        "E84Forest",
+        "E84Glue",
+        "E84Precision",
+        "E84Strict",
+        "E84Three",
+        "E84Trace"
+      ],
+      "lines": 12,
+      "statements": 0,
+      "constants": 0,
+      "safe": 0,
+      "safe_theorems": 0
+    },
+    "E84Arc": {
+      "sha256": "5fd4cfafbe93cfcb9bf70c7543491bba11eeda7f3400404727451a9d2567bf65",
+      "imports": [
+        "E84Kappa"
+      ],
+      "lines": 109,
+      "statements": 11,
+      "constants": 31,
+      "safe": 25,
+      "safe_theorems": 17
+    },
+    "E84ArcBound": {
+      "sha256": "97e5245721d694395ce18f3d7a8cc6f71da710bb99777833a378c5a42deb53df",
+      "imports": [
+        "E84Arc",
+        "E84Risk"
+      ],
+      "lines": 78,
+      "statements": 6,
+      "constants": 12,
+      "safe": 12,
+      "safe_theorems": 8
+    },
+    "E84ArcCert": {
+      "sha256": "758a45e57629c50503d5b4cf83764d4419228cea2ede7ab3f782553e37285f51",
+      "imports": [
+        "E84ArcBound",
+        "E84Nodes"
+      ],
+      "lines": 54,
+      "statements": 3,
+      "constants": 5,
+      "safe": 5,
+      "safe_theorems": 5
+    },
+    "E84ArcGap": {
+      "sha256": "3185bfb8499028c3a1594570b40043b06b24326df5ed7925ad42089a94895bb7",
+      "imports": [
+        "E84ArcCert",
+        "E84Constant"
+      ],
+      "lines": 138,
+      "statements": 18,
+      "constants": 42,
+      "safe": 42,
+      "safe_theorems": 42
+    },
+    "E84Arithmetic": {
+      "sha256": "1c6f037e892427fdcb13bd160acf44141fce0669223bcec19eaa626f0e01560a",
+      "imports": [
+        "E84Intervals60"
+      ],
+      "lines": 69,
+      "statements": 6,
+      "constants": 13,
+      "safe": 13,
+      "safe_theorems": 13
+    },
+    "E84BandLimit": {
+      "sha256": "4a0cfd50b9860771c1eb3a6ae47f9d9bda60d5da9ac5534947912031ba0d4d6a",
+      "imports": [
+        "E84Heavy",
+        "E84Design"
+      ],
+      "lines": 86,
+      "statements": 4,
+      "constants": 5,
+      "safe": 5,
+      "safe_theorems": 5
+    },
+    "E84Base": {
+      "sha256": "59eec2f3d1a6b6e39ac4d7da9d5cd9fd560e24e8bf3144718dcd5ffbae6d0235",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+        "Mathlib.Analysis.SpecialFunctions.Integrals",
+        "Mathlib.Analysis.Convex.Integral",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Data.Fintype.BigOperators"
+      ],
+      "lines": 79,
+      "statements": 8,
+      "constants": 13,
+      "safe": 11,
+      "safe_theorems": 10
+    },
+    "E84Bellman": {
+      "sha256": "a4ea4e6be134b6d41bca6abba3330e4b103f582123c7c50541de6695b396671d",
+      "imports": [
+        "E84Plan",
+        "E84Codec"
+      ],
+      "lines": 66,
+      "statements": 4,
+      "constants": 9,
+      "safe": 9,
+      "safe_theorems": 9
+    },
+    "E84Bucket": {
+      "sha256": "5201b459e15b67daa02b7aad372593fd1e8103cab44d0de8726997db4f2ce3f1",
+      "imports": [
+        "E84Intervals",
+        "E84LowerLimit"
+      ],
+      "lines": 97,
+      "statements": 8,
+      "constants": 28,
+      "safe": 22,
+      "safe_theorems": 19
+    },
+    "E84Certificate": {
+      "sha256": "b19be86d3899fc41e0a11818e165e040d66df356681bd7560f2b4a8e359c8478",
+      "imports": [
+        "E84Nodes",
+        "E84Quadrature"
+      ],
+      "lines": 106,
+      "statements": 3,
+      "constants": 20,
+      "safe": 13,
+      "safe_theorems": 10
+    },
+    "E84Chains": {
+      "sha256": "951e8a5eb0035a2a7764a4090ebffc4703006c090b04a8045877c1aae8ec4d20",
+      "imports": [
+        "E84Communication",
+        "Mathlib.Data.Nat.Fib.Basic"
+      ],
+      "lines": 101,
+      "statements": 12,
+      "constants": 43,
+      "safe": 29,
+      "safe_theorems": 23
+    },
+    "E84Codec": {
+      "sha256": "82c70958da290b0c2dd108b36d194f06436dd89a100c6583cf107ab61ab2c4a9",
+      "imports": [
+        "E84Arithmetic"
+      ],
+      "lines": 120,
+      "statements": 8,
+      "constants": 47,
+      "safe": 45,
+      "safe_theorems": 18
+    },
+    "E84Color": {
+      "sha256": "06ae3024cb90e0c287f58fe65bd3679c9f9c79e79b660d22030906e88e9a0040",
+      "imports": [
+        "E84Delay",
+        "E84Ratio",
+        "Mathlib.Data.Fin.Tuple.Sort"
+      ],
+      "lines": 76,
+      "statements": 7,
+      "constants": 100,
+      "safe": 25,
+      "safe_theorems": 19
+    },
+    "E84ColorCuts": {
+      "sha256": "5fa947bb84bdfc31817da12c85a01cea3f6b9335c276e57955b4c5260c278e9b",
+      "imports": [
+        "E84Color"
+      ],
+      "lines": 74,
+      "statements": 7,
+      "constants": 25,
+      "safe": 16,
+      "safe_theorems": 15
+    },
+    "E84ColorOpt": {
+      "sha256": "3f6a7fd05aa0a190302a8b5b73937556b796c4d3ebc5737b08188822d50c2dd6",
+      "imports": [
+        "E84ColorCuts"
+      ],
+      "lines": 91,
+      "statements": 7,
+      "constants": 17,
+      "safe": 15,
+      "safe_theorems": 13
+    },
+    "E84Communication": {
+      "sha256": "a5d0bdd810bf41c4701619e5e362962518eaa90853d695ffc04781a8a436541c",
+      "imports": [
+        "E84Protocol",
+        "E84Projection",
+        "E84Sharp"
+      ],
+      "lines": 91,
+      "statements": 5,
+      "constants": 11,
+      "safe": 8,
+      "safe_theorems": 6
+    },
+    "E84Compare": {
+      "sha256": "907201ba42fff484cb7ce8a0ba5aa0cd94f640f5d7e71372fc66a029e1b2e3ea",
+      "imports": [
+        "E84Sparse",
+        "E84ArcGap"
+      ],
+      "lines": 79,
+      "statements": 5,
+      "constants": 13,
+      "safe": 13,
+      "safe_theorems": 9
+    },
+    "E84Constant": {
+      "sha256": "387bd2adb4f015fcf5016d8c1df6368f3259d4f545bd8f85d59553050d73c5f8",
+      "imports": [
+        "E84Certificate"
+      ],
+      "lines": 49,
+      "statements": 4,
+      "constants": 6,
+      "safe": 6,
+      "safe_theorems": 6
+    },
+    "E84Converse": {
+      "sha256": "fce80fa138cfc9fe19fc7edd1d77adb5e3fa2d7b72283b704f9486cc9ba69bfd",
+      "imports": [
+        "E84History"
+      ],
+      "lines": 95,
+      "statements": 5,
+      "constants": 25,
+      "safe": 25,
+      "safe_theorems": 16
+    },
+    "E84CountRate": {
+      "sha256": "5f180de84e4a4b1662944ed1c4260fc9dc8e34b759e117d74e4340a3f559cb5f",
+      "imports": [
+        "E84Types",
+        "E84Risk"
+      ],
+      "lines": 62,
+      "statements": 5,
+      "constants": 5,
+      "safe": 5,
+      "safe_theorems": 5
+    },
+    "E84Cover": {
+      "sha256": "b6aef904d27935399c6f11137708e61de5708bfc7dabd09f4c4ae4e9178e7db9",
+      "imports": [
+        "E84Risk"
+      ],
+      "lines": 86,
+      "statements": 4,
+      "constants": 4,
+      "safe": 4,
+      "safe_theorems": 4
+    },
+    "E84Defect": {
+      "sha256": "cb8a389b86de6404502c169b4baf22f123b679d2aeebff5e76ba30be303573fb",
+      "imports": [
+        "E84Mode",
+        "E84Communication"
+      ],
+      "lines": 69,
+      "statements": 3,
+      "constants": 8,
+      "safe": 8,
+      "safe_theorems": 7
+    },
+    "E84Delay": {
+      "sha256": "6785953a5d382f97a48f48486456dafd2127cc4933d91da903927a52d70b18c0",
+      "imports": [
+        "E84Order"
+      ],
+      "lines": 69,
+      "statements": 4,
+      "constants": 5,
+      "safe": 5,
+      "safe_theorems": 5
+    },
+    "E84Density": {
+      "sha256": "9369708cfdfbb993b89ab16d265912123494f19a3ef5af6db3a6f044bcbadce3",
+      "imports": [
+        "E84TimeGrid",
+        "E84LowerLimit"
+      ],
+      "lines": 58,
+      "statements": 2,
+      "constants": 8,
+      "safe": 8,
+      "safe_theorems": 6
+    },
+    "E84Design": {
+      "sha256": "77e1d890db862614df567103828248b2dd0eb58012c3503515504983df92bf84",
+      "imports": [
+        "E84Subdivision",
+        "E84Grid"
+      ],
+      "lines": 110,
+      "statements": 7,
+      "constants": 18,
+      "safe": 18,
+      "safe_theorems": 16
+    },
+    "E84Endpoints": {
+      "sha256": "54edf335b103bef5cfba995b20186b8716b2236839c2d65fa2ec2a1773541648",
+      "imports": [
+        "E84Defect"
+      ],
+      "lines": 120,
+      "statements": 7,
+      "constants": 30,
+      "safe": 21,
+      "safe_theorems": 18
+    },
+    "E84Envelope": {
+      "sha256": "bc1cce919ffc35dd02a9e36f32340b87f3bbb47d9ae5f5640140b4098797f275",
+      "imports": [
+        "E84Window",
+        "E84Achieve"
+      ],
+      "lines": 81,
+      "statements": 4,
+      "constants": 13,
+      "safe": 13,
+      "safe_theorems": 12
+    },
+    "E84Families": {
+      "sha256": "4f41ac7410bd3544909f296af10423574391088bfa87f4eca98f18250c1392de",
+      "imports": [
+        "E84Density"
+      ],
+      "lines": 78,
+      "statements": 7,
+      "constants": 50,
+      "safe": 11,
+      "safe_theorems": 8
+    },
+    "E84FibBound": {
+      "sha256": "60eeb2ea65e23c76f668fc9afe45dc1e9fdfe64c3243b4ff8cf82c3dd0bda520",
+      "imports": [
+        "E84Chains"
+      ],
+      "lines": 132,
+      "statements": 6,
+      "constants": 26,
+      "safe": 17,
+      "safe_theorems": 16
+    },
+    "E84FibExample": {
+      "sha256": "4a9404f04a239a9b0c2adb0efd49956e80a8ce26f57ed59b558d17a087d64798",
+      "imports": [
+        "E84FibBound"
+      ],
+      "lines": 149,
+      "statements": 12,
+      "constants": 31,
+      "safe": 20,
+      "safe_theorems": 17
+    },
+    "E84Finite": {
+      "sha256": "af4e604edab25121721c1bc0541fd35eb771f4ddd340437f12a9b15e038ce3f5",
+      "imports": [
+        "E84Converse"
+      ],
+      "lines": 113,
+      "statements": 7,
+      "constants": 12,
+      "safe": 12,
+      "safe_theorems": 8
+    },
+    "E84Forest": {
+      "sha256": "276a8793a909bf25a96bb3412d6f8f9222f9935b9b76117bc049b84c459a3474",
+      "imports": [
+        "E84Plan"
+      ],
+      "lines": 75,
+      "statements": 7,
+      "constants": 37,
+      "safe": 32,
+      "safe_theorems": 17
+    },
+    "E84Glue": {
+      "sha256": "8eaaaf37cae7297b35d60bc6431463ccff59d3077811a2ef2c1b5d710b1073b3",
+      "imports": [
+        "E84Three",
+        "E84ColorOpt"
+      ],
+      "lines": 157,
+      "statements": 8,
+      "constants": 31,
+      "safe": 29,
+      "safe_theorems": 27
+    },
+    "E84Grid": {
+      "sha256": "5e1bb01d86794cd28e145d489cf3d98329957c3357762c5e53d2aede892a8c9a",
+      "imports": [
+        "E84LowerLimit",
+        "E84Quadrature"
+      ],
+      "lines": 125,
+      "statements": 8,
+      "constants": 20,
+      "safe": 20,
+      "safe_theorems": 17
+    },
+    "E84Heavy": {
+      "sha256": "bb8746ed8c55a5a7501afc88956502b55b6859c0dd3e43796196d4f36e659ec6",
+      "imports": [
+        "E84Envelope",
+        "E84Families"
+      ],
+      "lines": 110,
+      "statements": 3,
+      "constants": 6,
+      "safe": 6,
+      "safe_theorems": 5
+    },
+    "E84History": {
+      "sha256": "547ac5e7c9aa6c53805a642340cf3327b3c8644debaae711d225ede26b233b9d",
+      "imports": [
+        "E84Letter"
+      ],
+      "lines": 99,
+      "statements": 10,
+      "constants": 48,
+      "safe": 28,
+      "safe_theorems": 24
+    },
+    "E84Integral": {
+      "sha256": "090635043f20a3ac1159c56c9272182820995d1c0ef17624909912cf768e0ff4",
+      "imports": [
+        "E84Kappa"
+      ],
+      "lines": 84,
+      "statements": 5,
+      "constants": 9,
+      "safe": 9,
+      "safe_theorems": 8
+    },
+    "E84Intervals": {
+      "sha256": "a17f8e763682f5bcb90a831d49e28ece99aa47090700669e3eb3d3283b2af90f",
+      "imports": [
+        "E84Refine"
+      ],
+      "lines": 68,
+      "statements": 7,
+      "constants": 29,
+      "safe": 20,
+      "safe_theorems": 17
+    },
+    "E84Intervals60": {
+      "sha256": "22a994893a405b148219e88ed7373812208166cdd7676992148cfe0c69067ab0",
+      "imports": [
+        "E84Base"
+      ],
+      "lines": 77,
+      "statements": 8,
+      "constants": 47,
+      "safe": 34,
+      "safe_theorems": 17
+    },
+    "E84Kappa": {
+      "sha256": "e60cfc4bf282987de9ebeb2e946a7dede45347b803f2b6397d621b93ca9b6912",
+      "imports": [
+        "E84Base"
+      ],
+      "lines": 106,
+      "statements": 23,
+      "constants": 31,
+      "safe": 31,
+      "safe_theorems": 28
+    },
+    "E84Labels": {
+      "sha256": "681d0ba7450152a6e82cb75255792e4b1fefcde8428ee1f8044ab8b23796198d",
+      "imports": [
+        "E84Protocol",
+        "E84Shape"
+      ],
+      "lines": 94,
+      "statements": 4,
+      "constants": 79,
+      "safe": 13,
+      "safe_theorems": 7
+    },
+    "E84Letter": {
+      "sha256": "dbbd2a4602264d8ebfcc47f5d79c9d475846e8c7812800172a502a8f81a7abfe",
+      "imports": [
+        "E84Tangent",
+        "E84Risk"
+      ],
+      "lines": 51,
+      "statements": 4,
+      "constants": 15,
+      "safe": 12,
+      "safe_theorems": 10
+    },
+    "E84LogBounds": {
+      "sha256": "6301410d110835eb6540bd0a451891807b548f954d71a4c2666c8f752faf5784",
+      "imports": [
+        "E84Kappa"
+      ],
+      "lines": 127,
+      "statements": 10,
+      "constants": 45,
+      "safe": 25,
+      "safe_theorems": 17
+    },
+    "E84Lower": {
+      "sha256": "83e4509cefe6cd3cfd78cdd2ec7d5e3e8143fc47afe3aa20de3d91ed1d8307b7",
+      "imports": [
+        "E84CountRate",
+        "E84Protocol"
+      ],
+      "lines": 67,
+      "statements": 4,
+      "constants": 9,
+      "safe": 9,
+      "safe_theorems": 7
+    },
+    "E84LowerLimit": {
+      "sha256": "475168ba7ab9f530f7ab20e77f59c64ba26587fb6d896a7f131cca2c5a73516c",
+      "imports": [
+        "E84Lower"
+      ],
+      "lines": 94,
+      "statements": 9,
+      "constants": 14,
+      "safe": 12,
+      "safe_theorems": 9
+    },
+    "E84Mode": {
+      "sha256": "182f211f57f13635027136e9ddcce84459e160c50ee4f93d22a2e572499f9ce6",
+      "imports": [
+        "E84Orbit",
+        "Mathlib.Data.Sym.Card"
+      ],
+      "lines": 86,
+      "statements": 7,
+      "constants": 54,
+      "safe": 14,
+      "safe_theorems": 11
+    },
+    "E84Nodes": {
+      "sha256": "7cb7aa0757179a68e072f16a4be8256d820c1d9a5a4a4af5aee787a7db651ac9",
+      "imports": [
+        "E84LogBounds"
+      ],
+      "lines": 90,
+      "statements": 3,
+      "constants": 19,
+      "safe": 9,
+      "safe_theorems": 6
+    },
+    "E84Orbit": {
+      "sha256": "ba56275c986079faea2a0892d8d901b113ba5a9ba16ab4f06ed019f07568a044",
+      "imports": [
+        "E84Types"
+      ],
+      "lines": 64,
+      "statements": 5,
+      "constants": 10,
+      "safe": 7,
+      "safe_theorems": 6
+    },
+    "E84Order": {
+      "sha256": "f5dabd321c1213712f7b6792890bda713e867cf229a7b8ed622e6d2f8cb9d9ad",
+      "imports": [
+        "E84Endpoints"
+      ],
+      "lines": 105,
+      "statements": 6,
+      "constants": 62,
+      "safe": 33,
+      "safe_theorems": 26
+    },
+    "E84Plan": {
+      "sha256": "e21ae0e2c7b7c2cc64547824089075ee619ca0f87377ffac0b5e50d0398508f9",
+      "imports": [
+        "E84Intervals"
+      ],
+      "lines": 126,
+      "statements": 12,
+      "constants": 89,
+      "safe": 63,
+      "safe_theorems": 25
+    },
+    "E84Precision": {
+      "sha256": "216d78cbe8ab9ccdbd06affb57492e79a24abccddcf03508983f65dc9561b4ec",
+      "imports": [
+        "E84Constant"
+      ],
+      "lines": 613,
+      "statements": 294,
+      "constants": 440,
+      "safe": 440,
+      "safe_theorems": 440
+    },
+    "E84Prefix": {
+      "sha256": "68c0e26c886a4d48ff79eb1656d810d21a073df7d026b0f555aa394fc44fe623",
+      "imports": [
+        "E84Labels",
+        "E84Cover"
+      ],
+      "lines": 130,
+      "statements": 6,
+      "constants": 16,
+      "safe": 14,
+      "safe_theorems": 13
+    },
+    "E84Price": {
+      "sha256": "7c213d52053f525ef9534c1c319e4e81013beae1c8a5516950cd11bcc030dec0",
+      "imports": [
+        "E84Achieve",
+        "E84Round"
+      ],
+      "lines": 64,
+      "statements": 4,
+      "constants": 6,
+      "safe": 6,
+      "safe_theorems": 6
+    },
+    "E84Projection": {
+      "sha256": "a92987d146d734ec89a06528d457cf49ffc53c727cc52247b2106b60fb55aa9f",
+      "imports": [
+        "E84Base"
+      ],
+      "lines": 134,
+      "statements": 9,
+      "constants": 60,
+      "safe": 30,
+      "safe_theorems": 27
+    },
+    "E84Protocol": {
+      "sha256": "0159aa9641e9c683b19a0ecd7257b85950331fad5d9eca5cd7d53874b01c51ad",
+      "imports": [
+        "E84Finite",
+        "E84Types"
+      ],
+      "lines": 112,
+      "statements": 9,
+      "constants": 29,
+      "safe": 22,
+      "safe_theorems": 16
+    },
+    "E84Quadrature": {
+      "sha256": "e601e369e0352475dc838bc888c324d4fceb07c3715a11585fe010e5a88227b9",
+      "imports": [
+        "E84Kappa"
+      ],
+      "lines": 82,
+      "statements": 6,
+      "constants": 6,
+      "safe": 6,
+      "safe_theorems": 6
+    },
+    "E84Ratio": {
+      "sha256": "8c5584c90eff253301748653c0bda1846b8b140e75a412c79fffbe99e5673f9e",
+      "imports": [
+        "E84Bucket",
+        "E84Sharp"
+      ],
+      "lines": 60,
+      "statements": 5,
+      "constants": 16,
+      "safe": 12,
+      "safe_theorems": 10
+    },
+    "E84Refine": {
+      "sha256": "73b841f386294a91211b6d539f570b09ffcc771ea3530ac90583ba5d0dbcf57a",
+      "imports": [
+        "E84Projection",
+        "Mathlib.Data.Nat.Choose.Vandermonde"
+      ],
+      "lines": 98,
+      "statements": 9,
+      "constants": 37,
+      "safe": 25,
+      "safe_theorems": 12
+    },
+    "E84Risk": {
+      "sha256": "40ec244d96cbe9b983f99c27b4e49fdfc2376980162ccf590284ee436831bd77",
+      "imports": [
+        "E84Kappa"
+      ],
+      "lines": 87,
+      "statements": 12,
+      "constants": 18,
+      "safe": 18,
+      "safe_theorems": 16
+    },
+    "E84Round": {
+      "sha256": "3338f8bdbc34809b6d0103a25d5056f169a5694761eba301d15d1840a9bae628",
+      "imports": [
+        "E84LowerLimit"
+      ],
+      "lines": 93,
+      "statements": 11,
+      "constants": 23,
+      "safe": 19,
+      "safe_theorems": 15
+    },
+    "E84Shape": {
+      "sha256": "934a50a54b1201ae8c7cb5455c1cf5cc7fe72ae0aa6b60f4e69d2d75d5c951b8",
+      "imports": [
+        "E84Types",
+        "E84Kappa"
+      ],
+      "lines": 95,
+      "statements": 5,
+      "constants": 37,
+      "safe": 37,
+      "safe_theorems": 20
+    },
+    "E84Sharp": {
+      "sha256": "615c06d82f5ca593d9b3bc9e92fdb6aa5233337f41a7c8ac015dda2e4b0aa461",
+      "imports": [
+        "E84Price",
+        "E84Design"
+      ],
+      "lines": 47,
+      "statements": 2,
+      "constants": 2,
+      "safe": 2,
+      "safe_theorems": 2
+    },
+    "E84Sparse": {
+      "sha256": "db90775b50757fb1ca0cc665deae24b0d5471a2857c066e9716c124c0a86dcf8",
+      "imports": [
+        "E84Square"
+      ],
+      "lines": 60,
+      "statements": 2,
+      "constants": 2,
+      "safe": 2,
+      "safe_theorems": 2
+    },
+    "E84Square": {
+      "sha256": "332226fc1cddd33f80cab445029ceae9148261fb8254ab094557be0b0eb4c7ad",
+      "imports": [
+        "E84Value",
+        "E84Families"
+      ],
+      "lines": 75,
+      "statements": 5,
+      "constants": 6,
+      "safe": 6,
+      "safe_theorems": 6
+    },
+    "E84Strict": {
+      "sha256": "7e3af7af558d84ddb907c1b399f8a6933f5a820963f53232697c7fd7a1af21ab",
+      "imports": [
+        "E84BandLimit",
+        "E84Compare"
+      ],
+      "lines": 64,
+      "statements": 4,
+      "constants": 4,
+      "safe": 4,
+      "safe_theorems": 4
+    },
+    "E84Strip": {
+      "sha256": "415573299a793f29fbc220f4983d1cfeabbedeb91b45f3827eb275f59f3c9fdd",
+      "imports": [
+        "E84Protocol"
+      ],
+      "lines": 76,
+      "statements": 3,
+      "constants": 6,
+      "safe": 6,
+      "safe_theorems": 6
+    },
+    "E84Subdivision": {
+      "sha256": "a701f9d1e8fb153a21f2dcaa1813c0a94ea1e6094bf6b37316323dca33df061b",
+      "imports": [
+        "E84Shape",
+        "Mathlib.Data.Fin.Tuple.Sort"
+      ],
+      "lines": 89,
+      "statements": 11,
+      "constants": 61,
+      "safe": 37,
+      "safe_theorems": 21
+    },
+    "E84Tangent": {
+      "sha256": "386281759dcc7db8672973b7d0be12301daa5f07e33937c5a2299ca2f4104dc3",
+      "imports": [
+        "E84Integral"
+      ],
+      "lines": 73,
+      "statements": 5,
+      "constants": 19,
+      "safe": 15,
+      "safe_theorems": 12
+    },
+    "E84Three": {
+      "sha256": "f4b52097f2e8ffd32a62426a37f97dd959574737bcb475e8815dc5fa1962c4ac",
+      "imports": [
+        "E84FibExample"
+      ],
+      "lines": 76,
+      "statements": 4,
+      "constants": 35,
+      "safe": 29,
+      "safe_theorems": 26
+    },
+    "E84TimeGrid": {
+      "sha256": "fe82bbeca5e5bf49d8fda34cbb4c58cae85a1bac7fd5ccb134eed2633d5e1d67",
+      "imports": [
+        "E84Strip"
+      ],
+      "lines": 90,
+      "statements": 4,
+      "constants": 57,
+      "safe": 13,
+      "safe_theorems": 8
+    },
+    "E84Trace": {
+      "sha256": "8f5cba603c1457100682f03e84dfead7c6ce4f043b1b460d8f62a64ef2fbdcd0",
+      "imports": [
+        "E84Wire"
+      ],
+      "lines": 69,
+      "statements": 5,
+      "constants": 42,
+      "safe": 36,
+      "safe_theorems": 16
+    },
+    "E84Types": {
+      "sha256": "27c6128e251e46308d5e6244c29c7d71257ccce4f8df867bea1765a4230617ad",
+      "imports": [
+        "E84Base",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Data.Fintype.Pi"
+      ],
+      "lines": 111,
+      "statements": 9,
+      "constants": 58,
+      "safe": 14,
+      "safe_theorems": 11
+    },
+    "E84Value": {
+      "sha256": "a289fc7b4d59b9e23b32b1431867136cdc3e6ba0511ffb2c00f1c32b11bb2489",
+      "imports": [
+        "E84Sharp",
+        "E84Constant"
+      ],
+      "lines": 64,
+      "statements": 4,
+      "constants": 6,
+      "safe": 6,
+      "safe_theorems": 5
+    },
+    "E84Window": {
+      "sha256": "f46bd431f07cdf309f4c961db80ba8497879088452aae3fdf56e921293cf385c",
+      "imports": [
+        "E84Shape"
+      ],
+      "lines": 104,
+      "statements": 11,
+      "constants": 36,
+      "safe": 24,
+      "safe_theorems": 22
+    },
+    "E84Wire": {
+      "sha256": "999080690a7c19535f43531ffbc865ceb3799adf94122216c96c0818ce48dddc",
+      "imports": [
+        "E84Codec",
+        "E84Refine"
+      ],
+      "lines": 114,
+      "statements": 7,
+      "constants": 52,
+      "safe": 44,
+      "safe_theorems": 21
+    }
+  }
+}
